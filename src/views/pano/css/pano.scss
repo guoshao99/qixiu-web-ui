@@ -49,6 +49,8 @@ $bgc: rgba(
   }
   
   .pano_top_logo {
+    width: 60px;
+    height: 60px;
     position: absolute;
     margin-top: 20px;
     left: 10px;
@@ -90,7 +92,7 @@ $bgc: rgba(
   }
 
   .pano_bottom_imgBox {
-    view {
+    div {
       margin: 5px;
       position: relative;
       border: 2px solid #fff;
@@ -177,9 +179,8 @@ $bgc: rgba(
 }
 
 .introduction-c{
-  height: 530px; 
+  min-height: 400px; 
   overflow: auto; 
-  margin-top: 50px
 }
 
 .line {
@@ -336,13 +337,13 @@ $bgc: rgba(
 
 .share_pc_copy_content {
   box-sizing: border-box;
-  padding: 34px 45px 0;
-  width: 100%
+  width: 100%;
+  padding: 45px;
+  
 }
 
 .share_pc_copy_content_C {
   box-sizing: border-box;
-  height: 150px;
   padding-left: 182px;
   position: relative;
   width: 100%
@@ -374,9 +375,9 @@ $bgc: rgba(
 }
 
 .share_pc_copy_code .copy_code p {
+  text-align: left;
   color: #3d3d3d;
   font-size: 14px;
-  padding-bottom: 10px;
   position: relative
 }
 

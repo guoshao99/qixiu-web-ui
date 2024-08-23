@@ -208,7 +208,7 @@
           @click.stop="handleShowSceneClick"
         >
           <img :src="vrPanoramaSetting.sceneSelectionLogo" alt="icon" />
-          <div>场景选择</div>
+          <div style="text-wrap: nowrap;">场景选择</div>
         </div>
         <div></div>
         <div class="bottom_svgBox_rigth">
@@ -263,6 +263,7 @@
       :border-radius="10"
       :closable="true"
       :footer="null"
+      style="bottom: 0"
     >
       <div class="share-line" >
         <div class="popup-title">分享作品</div>
