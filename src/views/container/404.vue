@@ -15,8 +15,8 @@
 import { getCurrentInstance, ref, onUnmounted } from 'vue';
 import { useRouter, useRoute, createWebHistory } from 'vue-router';
 
-import BackButton from '/@/components/BackButton/index.vue';
-import Header from '/@/components/Header/index.vue';
+import BackButton from '@/components/BackButton/index.vue';
+import Header from '@/components/Header/index.vue';
 
 const router = useRouter();
 

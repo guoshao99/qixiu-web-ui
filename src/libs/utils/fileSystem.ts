@@ -1,4 +1,4 @@
-import * as FileApi from '/@/serve/api/fileSystem';
+import * as FileApi from '@/serve/api/fileSystem';
 
 /**
  * 获取文件集合并格式化为级联选项集合

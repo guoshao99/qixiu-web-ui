@@ -27,7 +27,7 @@ import { sql } from '@codemirror/lang-sql';
 import { rust } from '@codemirror/lang-rust';
 import { vue } from '@codemirror/lang-vue';
 import { xml } from '@codemirror/lang-xml';
-import { saveTextAsFile } from '/@/libs/utils/download';
+import { saveTextAsFile } from '@/libs/utils/download';
 const props = defineProps({
   fileText: {
     type: String,

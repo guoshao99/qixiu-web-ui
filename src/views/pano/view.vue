@@ -1,14 +1,14 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-  <view class="pano">
-    <view v-show="currentSceneImage" id="panoramaViewer" class="pano_canvas"></view>
-    <view class="pano_top mt-20">
-      <view class="pano_top_left">
-        <view class="pano_top_title" :style="'color:' + pageColorConfig?.fontDefaultColor">
+  <div class="pano">
+    <div v-show="currentSceneImage" id="panoramaViewer" class="pano_canvas"></div>
+    <div class="pano_top mt-20">
+      <div class="pano_top_left">
+        <div class="pano_top_title" :style="'color:' + pageColorConfig?.fontDefaultColor">
           <span v-show="vrPanoramaSetting.showCreatorNickname">创作者: {{ vrPanorama?.author }}</span
           ><span v-show="vrPanoramaSetting.pageViewSwitch">人气：{{ vrPanorama?.pageView }} </span>
-        </view>
-        <view v-if="customLogoConfig.logoType != 'NOT_DISPLAY'" class="pano_top_logo">
+        </div>
+        <div v-if="customLogoConfig.logoType != 'NOT_DISPLAY'" class="pano_top_logo">
           <img
             v-if="customLogoConfig.logoType == 'CUSTOM_LOGO'"
             :src="customLogoConfig.cusLogo"
@@ -16,9 +16,9 @@
             @click="handleLogoOperation"
           />
           <img v-else :src="systemTmLogo" style="transform: scale(0.1)" />
-        </view>
-      </view>
-      <view class="pano_top_rigth">
+        </div>
+      </div>
+      <div class="pano_top_rigth">
         <ul class="pano_top_icon">
           <li
             v-show="vrPanoramaSetting.fullScreenSwitch && !isIos()"
@@ -139,12 +139,12 @@
           </li>
           <!-- <li><img src="../../static/images/login/account.png" alt="icon" /></li> -->
         </ul>
-      </view>
-    </view>
-    <view class="pano_bottom">
-      <view v-show="showSceneSelect">
-        <view class="pano_bottom_imgBox" :style="'background:' + pageColorConfig?.backgroundColor">
-          <view
+      </div>
+    </div>
+    <div class="pano_bottom">
+      <div v-show="showSceneSelect">
+        <div class="pano_bottom_imgBox" :style="'background:' + pageColorConfig?.backgroundColor">
+          <div
             v-for="(item, index) in panoSceneData"
             :key="index"
             :class="panoSceneSelectIndex == index ? 'CheckImg' : ''"
@@ -158,14 +158,14 @@
           >
             <img :src="item.sceneCover" alt="" />
             <span :style="'color: ' + pageColorConfig.fontDefaultColor">{{ item.sceneName }}</span>
-          </view>
-          <!-- <view class="bottom_imgBox">
+          </div>
+          <!-- <div class="bottom_imgBox">
             <img src="https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/665e7d641c67db9db097386c.jpg" alt="" />
             <span>spahere</span>
-          </view> -->
-        </view>
-        <view class="pano_bottom_groupTow" :style="'background:' + pageColorConfig?.backgroundColor">
-          <view
+          </div> -->
+        </div>
+        <div class="pano_bottom_groupTow" :style="'background:' + pageColorConfig?.backgroundColor">
+          <div
             v-for="(item, index) in childrenGroups"
             :key="index"
             :class="index == panoTwoGroupSelectIndex ? 'Check' : ''"
@@ -179,11 +179,11 @@
             @click.stop="handleGroupClick(item, index)"
           >
             {{ item.groupName }}
-          </view>
-          <!-- <view class="pd_5">二级分组</view> -->
-        </view>
-        <view class="pano_bottom_group" :style="'background:' + pageColorConfig?.backgroundColor">
-          <view
+          </div>
+          <!-- <div class="pd_5">二级分组</div> -->
+        </div>
+        <div class="pano_bottom_group" :style="'background:' + pageColorConfig?.backgroundColor">
+          <div
             v-for="(item, index) in panoramaData.vrPanoramaGroup"
             :key="index"
             class="pd_5"
@@ -197,42 +197,42 @@
             @click.stop="handleGroupClick(item, index)"
           >
             {{ item.groupName }}
-          </view>
-        </view>
-      </view>
-      <view class="pano_bottom_svgBox">
-        <view
+          </div>
+        </div>
+      </div>
+      <div class="pano_bottom_svgBox">
+        <div
           v-show="vrPanoramaSetting.sceneSelectionSwitch"
           class="bottom_svgBox_left"
           :style="'color:' + pageColorConfig?.fontDefaultColor"
           @click.stop="handleShowSceneClick"
         >
           <img :src="vrPanoramaSetting.sceneSelectionLogo" alt="icon" />
-          <view>场景选择</view>
-        </view>
-        <view></view>
-        <view class="bottom_svgBox_rigth">
+          <div>场景选择</div>
+        </div>
+        <div></div>
+        <div class="bottom_svgBox_rigth">
           <ul class="bottom_svgBox_icon" :style="'color:' + pageColorConfig?.fontDefaultColor">
             <li v-show="vrPanoramaSetting.introductionSwitch" @click.stop="handleIntroductionClick">
               <img :src="vrPanoramaSetting.introductionLogo" alt="icon" />
-              <view>简介</view>
+              <div>简介</div>
             </li>
             <li v-show="vrPanoramaSetting.shareSwitch" @click.stop="handleShareClick">
               <img :src="vrPanoramaSetting.shareLogo" alt="icon" />
-              <view>分享</view>
+              <div>分享</div>
             </li>
             <li v-show="vrPanoramaSetting.likeSwitch" @click.stop="handleLikeClick">
               <img :src="vrPanoramaSetting.likeLogo" alt="icon" />
-              <view>{{ likeCount > 0 ? likeCount : '点赞' }}</view>
+              <div>{{ likeCount > 0 ? likeCount : '点赞' }}</div>
             </li>
             <li v-show="vrPanoramaSetting.messageSwitch" @click.stop="handleMessageClick">
               <img :src="vrPanoramaSetting.messageLogo" alt="icon" />
-              <view>留言</view>
+              <div>留言</div>
             </li>
           </ul>
-        </view>
-      </view>
-    </view>
+        </div>
+      </div>
+    </div>
     <!---作品简介-->
     <Modal
       v-model:open="showIntroduction"
@@ -244,14 +244,14 @@
       :closeable="true"
       :footer="null"
     >
-      <view class="line" >
-        <view class="popup-title">简介</view>
-      </view>
-      <view class="introduction">
-        <view class="introduction-c">
-          <view class="content">{{ vrPanorama.introduction }}</view>
-        </view>
-      </view>
+      <div class="line" >
+        <div class="popup-title">简介</div>
+      </div>
+      <div class="introduction">
+        <div class="introduction-c">
+          <div class="content">{{ vrPanorama.introduction }}</div>
+        </div>
+      </div>
     </Modal>
     <!---分享-->
     <Modal
@@ -264,60 +264,60 @@
       :closable="true"
       :footer="null"
     >
-      <view class="share-line" >
-        <view class="popup-title">分享作品</view>
-      </view>
-      <view class="share-content">
-        <view class="share-content-1">
-          <view class="share-mobile-qrcode">
-            <view class="share-mobile-choose">
-              <view
+      <div class="share-line" >
+        <div class="popup-title">分享作品</div>
+      </div>
+      <div class="share-content">
+        <div class="share-content-1">
+          <div class="share-mobile-qrcode">
+            <div class="share-mobile-choose">
+              <div
                 class="choose-mobile-item radius-left-tb5"
                 :class="shareMobileChooseType == 'WORK' ? 'choose-mobile-item-active' : ''"
                 @click.stop="handleShareMobileChoose('WORK')"
-                >分享本作品</view
+                >分享本作品</div
               >
-              <view
+              <div
                 class="choose-mobile-item radius-right-tb5"
                 :class="shareMobileChooseType == 'SCENE' ? 'choose-mobile-item-active' : ''"
                 @click.stop="handleShareMobileChoose('SCENE')"
-                >分享当前场景</view
+                >分享当前场景</div
               >
-            </view>
-          </view>
-          <view v-show="isMobile()">
-            <view class="qr-mobile-content">
+            </div>
+          </div>
+          <div v-show="isMobile()">
+            <div class="qr-mobile-content">
               <img class="qrImg-mobile" :src="shareQRCodeImage" />
-            </view>
+            </div>
             <p class="q-mobile-mark">长按保存二维码</p>
-            <view class="share-click">
-              <view class="share-btn" @click.stop="handleCopyShareLink('LINK')">复制地址 </view>
-            </view>
-          </view>
+            <div class="share-click">
+              <div class="share-btn" @click.stop="handleCopyShareLink('LINK')">复制地址 </div>
+            </div>
+          </div>
           <!---pc分享-->
-          <view v-show="!isMobile()" class="share_pc_copy_content">
-            <view class="share_pc_copy_content_C">
-              <view class="qr_content"><span>加载中</span><img class="qrImg" :src="shareQRCodeImage" /></view>
-              <view class="share_pc_copy_code">
-                <view class="copy_code">
+          <div v-show="!isMobile()" class="share_pc_copy_content">
+            <div class="share_pc_copy_content_C">
+              <div class="qr_content"><span>加载中</span><img class="qrImg" :src="shareQRCodeImage" /></div>
+              <div class="share_pc_copy_code">
+                <div class="copy_code">
                   <p class="" @click.stop="handleCopyShareLink('LINK')">作品地址<span>复制地址</span></p>
-                  <view class="copy_code_btn_input">
+                  <div class="copy_code_btn_input">
                     <input class="input_txt" :value="panoLink" />
-                  </view>
-                </view>
-                <view class="copy_code" style="padding-top: 30px">
+                  </div>
+                </div>
+                <div class="copy_code" style="padding-top: 30px">
                   <p class="" @click.stop="handleCopyShareLink('CODE')">嵌入网站代码<span>复制地址</span></p>
-                  <view class="copy_code_btn_input">
+                  <div class="copy_code_btn_input">
                     <input class="input_txt" :value="panoIframeLink" />
-                  </view>
-                </view>
-              </view>
-            </view>
-          </view>
-        </view>
-      </view>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </Modal>
-  </view>
+  </div>
 </template>
 
 <script setup lang="ts">
