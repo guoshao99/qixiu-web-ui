@@ -329,6 +329,7 @@ import { usePanoInfoState } from '@/store/modules/pano'
 import { isMobile, isIos } from '@/utils/is'
 import { Viewer, Cache } from '@photo-sphere-viewer/core'
 import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin'
+import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import '@photo-sphere-viewer/core/index.css'
 import QRCode from 'qrcode'
 import localTMLogoUrl from '@/assets/logo.png'
@@ -340,7 +341,7 @@ const { createMessage } = useMessage();
 
 const panoInfoState = usePanoInfoState()
 
-const recordId = ref(0)
+const recordId = ref('')
 // 数据属性
 const panoramaData = ref({})
 const vrPanorama = ref({})
@@ -391,14 +392,15 @@ let innerAudioContext: HTMLAudioElement | null = null;
 let musicIsPlay = ref(false)
 let isWithMusic = ref(false)
 //全景viewer 实例
-let viewerInstance: Viewer | null = null
+let viewer: Viewer | null = null
+let markersPlugin = ref(null);
 Cache.enabled = true
 Cache.ttl = 300
 Cache.maxItems = 3
 
 onMounted(() => {
   const route = useRoute();
-  recordId.value = Number(route.params.recordId);
+  recordId.value = route.params.recordId;
   console.log(route.query.recordId);
 
   initData()
@@ -749,7 +751,7 @@ function handleMessageClick() {
 
 // 全景图展示 begin
 function initPanoramaViewer() {
-  viewerInstance = new Viewer({
+  viewer = new Viewer({
     container: document.querySelector('#panoramaViewer'),
     panorama: currentSceneImage.value,
     // panorama: 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/666eea2aa17940a71ec36ee8.jpg',
@@ -776,22 +778,41 @@ function initPanoramaViewer() {
       // ],
     ],
   })
+  markersPlugin.value = viewer.getPlugin(MarkersPlugin);
   panoramaEventListener()
 }
 function panoramaEventListener() {
   //双击时缩放到光标位置。
-  viewerInstance.addEventListener('dblclick', ({ data }) => {
-    viewerInstance.animate({
+  viewer.addEventListener('dblclick', ({ data }) => {
+    viewer.animate({
       yaw: data.yaw,
       pitch: data.pitch,
       zoom: 100,
       speed: 1000,
     })
   })
+
+  //当全景图像已经加载并且观看者准备好执行第一次渲染时触发一次。
+  viewer.addEventListener(
+    'ready',
+    () => {
+      initSceneHotMarker();
+    },
+    { once: true },
+  );
+
 }
+
+/**
+ * 初始化场景热点标记
+ */
+  function initSceneHotMarker() {
+    
+  }
+
 function viewerDestroy() {
-  if (viewerInstance) {
-    viewerInstance.destroy()
+  if (viewer) {
+    viewer.destroy()
   }
 }
 /**

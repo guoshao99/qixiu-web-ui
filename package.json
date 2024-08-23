@@ -59,6 +59,7 @@
   "devDependencies": {
     "@photo-sphere-viewer/autorotate-plugin": "^5.8.0",
     "@photo-sphere-viewer/core": "^5.8.0",
+    "@photo-sphere-viewer/markers-plugin": "^5.8.2",
     "@types/lodash-es": "^4.17.12",
     "@types/qs": "^6.9.11",
     "@vitejs/plugin-vue": "^4.2.3",

@@ -2,7 +2,7 @@ import { RouteRecordRaw, createRouter, createWebHashHistory, createWebHistory } 
 
 const routes: RouteRecordRaw[] = [
   {
-    path: '/',
+    path: '/vr',
     redirect: '/index',
   },
   {
@@ -31,7 +31,7 @@ const routes: RouteRecordRaw[] = [
 
 const router = createRouter({
   // history: createWebHashHistory(),
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.VITE_PUBLIC_PATH),
   routes,
 });
 
