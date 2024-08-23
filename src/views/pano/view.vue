@@ -242,8 +242,9 @@
       :height="introductionPopup.height"
       :border-radius="10"
       :closeable="true"
+      :footer="null"
     >
-      <view class="line" :style="'width:' + introductionPopup.width">
+      <view class="line" >
         <view class="popup-title">简介</view>
       </view>
       <view class="introduction">
@@ -263,7 +264,7 @@
       :closable="true"
       :footer="null"
     >
-      <view class="share-line" :style="'width:' + sharePopup.width">
+      <view class="share-line" >
         <view class="popup-title">分享作品</view>
       </view>
       <view class="share-content">
@@ -803,4 +804,9 @@ function restViewer() {
 </script>
 <style scoped lang="scss">
 @import './css/pano.scss';
+
+:global(.ant-modal-content){
+  padding: 0 !important;
+}
+
 </style>

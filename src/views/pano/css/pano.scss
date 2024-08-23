@@ -168,6 +168,7 @@ $bgc: rgba(
 }
 
 .introduction{
+  display: block;
   color: #000000;
   padding: 12px;
   .content {
@@ -183,7 +184,7 @@ $bgc: rgba(
 
 .line {
   max-width: 100%;
-  position: fixed;
+  position: relative;
   background: #fff;
   height: 50px;
   align-items: center;
@@ -203,21 +204,19 @@ $bgc: rgba(
 }
 
 .popup-title {
-  margin-left: 10px;
-  flex: 1;
+  padding-left: 10px;
   font-weight: 500;
-  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 
 .share-line {
-  max-width: 100%;
-  position: fixed;
+  position: relative;
+  width: 100%;
   background: #fff;
   height: 50px;
-  align-items: center;
+  line-height: 50px;
   color: #1a1a1a;
   display: flex;
   border-top-left-radius: 10px;
@@ -233,15 +232,12 @@ $bgc: rgba(
   background-color: #dcdcdc;
 }
 .share-content {
-  flex: 1;
-  overflow: hidden;
-  padding: 15px;
-  height: 100%
+  display: block;
+  margin-top: 10px;
+  text-align: center;
 }
 
 .share-content-1 {
-  height: 100%;
-  overflow: auto;
   margin-top: 50px;
 }
 
