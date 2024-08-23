@@ -15,6 +15,10 @@ import 'moment/dist/locale/zh-cn';
 moment.locale('cn');
 </script>
 <style>
+*{
+  margin: 0;
+  padding: 0;
+}
   html,body{
     overflow: hidden;
   }
