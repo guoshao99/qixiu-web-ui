@@ -331,11 +331,13 @@ import { Viewer, Cache } from '@photo-sphere-viewer/core'
 import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin'
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import '@photo-sphere-viewer/core/index.css'
+import '@photo-sphere-viewer/markers-plugin/index.css';
 import QRCode from 'qrcode'
 import localTMLogoUrl from '@/assets/logo.png'
 import localYDLogoUrl from '@/assets/logo-r.png'
 import { useMessage } from '@/hooks/web/useMessage'
 import { Modal } from 'ant-design-vue';
+import { MarkerWay, MarkerType, LinkOpenType } from '@/enums/panoramaEnum';
 
 const { createMessage } = useMessage();
 
@@ -394,6 +396,7 @@ let isWithMusic = ref(false)
 //全景viewer 实例
 let viewer: Viewer | null = null
 let markersPlugin = ref(null);
+const currHotMarker = ref(null);
 Cache.enabled = true
 Cache.ttl = 300
 Cache.maxItems = 3
@@ -776,6 +779,14 @@ function initPanoramaViewer() {
       //     autorotateSpeed: '0.5rpm',
       //   },
       // ],
+      [
+        MarkersPlugin,
+        {
+          markers: [
+            
+          ],
+        },
+      ],
     ],
   })
   markersPlugin.value = viewer.getPlugin(MarkersPlugin);
@@ -801,14 +812,110 @@ function panoramaEventListener() {
     { once: true },
   );
 
+  //点击热点标记
+  markersPlugin.value.addEventListener('select-marker', ({ marker }) => {
+    let currentMarker = markersPlugin.value.getCurrentMarker();
+    currHotMarker.value = currentMarker.config.data.mk;
+    handerHotMarkerOperate();
+  });
+}
+
+/**
+ * 点击热点标记事件
+ */
+function handerHotMarkerOperate() {
+  console.log(currHotMarker.value);
+  const marker = currHotMarker.value;
+  if (marker.markerType === MarkerType.SCENE_CHANGE) {
+
+  } else if (marker.markerType === MarkerType.PRE_SCENE) {
+    if (panoSceneData.value.length == 0) {
+      return;
+    }
+    if (panoSceneSelectIndex.value == 0) {
+      return;
+    }
+  } else if (marker.markerType === MarkerType.NEXT_SCENE) {
+    if (panoSceneSelectIndex.value + 1 == panoSceneData.value.length) {
+      return;
+    }
+    console.log('下一个')
+    panoSceneSelectIndex.value = panoSceneSelectIndex.value + 1;
+    restViewer();
+  } else if (marker.markerType === MarkerType.HYPER_LINK) {
+
+  } else if (marker.markerType === MarkerType.PHONE) {
+
+  } else if (marker.markerType === MarkerType.TEXT) {
+
+  } else if (marker.markerType === MarkerType.ARTICLE) {
+
+  } else if (marker.markerType === MarkerType.VIDEO) {
+
+  }
 }
 
 /**
  * 初始化场景热点标记
  */
-  function initSceneHotMarker() {
-    
+function initSceneHotMarker() {
+  const markers = panoSceneData.value[panoSceneSelectIndex.value]?.markers;
+  console.log('当前热点',markers)
+  markers.forEach(item => {
+    console.log(item)
+    const mk = setMarker(item);
+    markersPlugin.value.addMarker(mk);
+    if (!item.showTitle) {
+      markersPlugin.value.hideMarkerTooltip(item.elementId);
+    } else {
+      markersPlugin.value.showMarkerTooltip(item.elementId);
+    }
+  });
+}
+
+/**
+ * 设置热点标记
+ * @param currMarker 热点标记
+ */
+function setMarker(currMarker: Object) {
+  let mk = {
+    id: currMarker.elementId,
+    position: {
+      yaw: currMarker.yaw,
+      pitch: currMarker.pitch,
+    },
+    // image: currMarker.markerWayValue,
+    size: { width: currMarker.width, height: currMarker.height },
+    anchor: 'center center',
+    tooltip: {
+      content: currMarker.title,
+      position: 'top center',
+    },
+    // style: {
+    //   backgroundColor: 'rgba(1, 0, 0, 0.5)',
+    //   border: '1px solid rgb(250 100 0)'
+    // },
+    scale: {
+      //最小缩放比例，最大缩放比例
+      zoom: [currMarker.scale / 100, 1],
+    },
+    visible: currMarker.visible,
+    data: {
+      generated: true,
+      mk: currMarker,
+    },
+  };
+
+  if (currMarker.markerWay == MarkerWay.SYSTEM_ICON || currMarker.markerWay == MarkerWay.IMAGE) {
+    mk.image = currMarker.markerWayValue;
+  } else if (currMarker.markerWay == MarkerWay.TEXT) {
+    mk.html = '<div>' + currMarker.markerWayValue + '</div>';
+  } else if (currMarker.markerWay == MarkerWay.VIDEO) {
+    mk.videoLayer = currMarker.markerWayValue || 'xgy.mp4';
   }
+
+  return mk;
+}
 
 function viewerDestroy() {
   if (viewer) {
