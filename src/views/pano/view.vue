@@ -1,0 +1,806 @@
+<!-- eslint-disable vue/multi-word-component-names -->
+<template>
+  <view class="pano">
+    <view v-show="currentSceneImage" id="panoramaViewer" class="pano_canvas"></view>
+    <view class="pano_top mt-20">
+      <view class="pano_top_left">
+        <view class="pano_top_title" :style="'color:' + pageColorConfig?.fontDefaultColor">
+          <span v-show="vrPanoramaSetting.showCreatorNickname">创作者: {{ vrPanorama?.author }}</span
+          ><span v-show="vrPanoramaSetting.pageViewSwitch">人气：{{ vrPanorama?.pageView }} </span>
+        </view>
+        <view v-if="customLogoConfig.logoType != 'NOT_DISPLAY'" class="pano_top_logo">
+          <img
+            v-if="customLogoConfig.logoType == 'CUSTOM_LOGO'"
+            :src="customLogoConfig.cusLogo"
+            :style="'transform: scale(' + customLogoConfig.scaleRatio / 100 + ');'"
+            @click="handleLogoOperation"
+          />
+          <img v-else :src="systemTmLogo" style="transform: scale(0.1)" />
+        </view>
+      </view>
+      <view class="pano_top_rigth">
+        <ul class="pano_top_icon">
+          <li
+            v-show="vrPanoramaSetting.fullScreenSwitch && !isIos()"
+            :style="'background-color: ' + pageColorConfig?.backgroundColor"
+            @click.stop="handleFullScreenClick"
+          >
+            <svg
+              t="1718957699198"
+              class="icon"
+              viewBox="0 0 1024 1024"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              p-id="2543"
+              width="24"
+              height="24"
+            >
+              <path
+                d="M547.4 197.4v46l200.3 0.1L546.1 444l32.4 32.6 201.9-200.7v200.9h46V197.5zM471.4 584.4l-32.6-32.6L243.6 747V547.9h-46v278.7h279v-46H275z"
+                p-id="2544"
+                :fill="pageColorConfig?.iconDefaultColor"
+              ></path>
+            </svg>
+          </li>
+          <li
+            v-show="vrPanorama.id && isWithMusic"
+            :style="'background-color: ' + pageColorConfig?.backgroundColor"
+            @click.stop="handleMusicClick"
+          >
+            <svg
+              v-if="musicIsPlay"
+              t="1719019564696"
+              class="icon"
+              viewBox="0 0 1024 1024"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              p-id="8445"
+              width="24"
+              height="24"
+            >
+              <path
+                d="M881.66796875 695.77929688c-1.23046875-12.65625-5.18554688-24.52148438-11.07421875-35.41992188h1.14257813V188.2109375c0-20.30273438-9.84375-39.63867188-26.98242188-53.0859375C823.74804688 118.77734375 795.0078125 113.06445312 767.76171875 119.83203125L394.578125 213.61132812c-35.06835938 8.7890625-58.62304688 36.2109375-58.62304688 68.29101563v414.58007813c-24.2578125-12.04101563-53.52539063-17.84179688-84.46289062-14.85351563-74.97070313 7.3828125-131.04492188 63.28125-125.06835938 124.8046875 5.625 56.953125 62.578125 98.87695313 130.60546876 98.87695313 5.36132813 0 10.81054688-0.26367188 16.25976562-0.79101563 74.97070313-7.3828125 131.04492188-63.28125 125.06835938-124.71679688 0-0.26367188-0.08789063-0.52734375-0.08789063-0.79101562h0.79101562V452.84960937l409.74609376-101.51367187V607.80078125c-22.06054688-8.7890625-47.37304688-12.74414063-73.91601563-10.10742188-74.97070313 7.3828125-131.04492188 63.28125-125.06835938 124.80468751 5.625 56.953125 62.578125 98.87695313 130.60546876 98.87695312 5.36132813 0 10.81054688-0.26367188 16.25976562-0.79101562 74.8828125-7.3828125 130.95703125-63.36914063 124.98046875-124.8046875zM267.13671875 841.85351563c-39.7265625 3.8671875-75.41015625-15.1171875-77.95898438-41.48437501-2.54882813-26.3671875 28.74023438-51.94335938 68.46679688-55.8984375 3.42773438-0.3515625 6.85546875-0.52734375 10.28320313-0.52734375 35.33203125 0 65.30273438 17.9296875 67.67578124 42.01171875 2.54882813 26.3671875-28.74023438 51.94335938-68.46679687 55.8984375z m131.8359375-451.84570313v-108.10546875c0-0.79101563 2.8125-5.09765625 10.8984375-7.11914063l373.27148438-93.69140624c9.31640625-2.37304688 18.28125 0.17578125 22.85156249 3.77929687 1.84570313 1.49414063 2.72460938 2.8125 2.72460938 3.33984375v100.28320313L398.97265625 390.0078125z m351.47460938 367.734375c-39.81445313 3.8671875-75.41015625-15.1171875-77.95898438-41.484375-2.54882813-26.3671875 28.74023438-51.94335938 68.46679688-55.8984375 3.42773438-0.3515625 6.85546875-0.52734375 10.28320312-0.52734375 35.33203125 0 65.30273438 17.9296875 67.67578125 42.01171875 2.54882813 26.45507813-28.74023438 52.03125-68.46679688 55.8984375z"
+                :fill="pageColorConfig?.iconDefaultColor"
+                p-id="8446"
+              ></path>
+            </svg>
+            <svg
+              v-else
+              id="mx_n_1719106970442"
+              t="1719106970442"
+              class="icon"
+              viewBox="0 0 1024 1024"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              p-id="1705"
+              width="24"
+              height="24"
+            >
+              <path
+                d="M970.9568 77.2096a27.648 27.648 0 0 0-19.456-7.7824 26.4192 26.4192 0 0 0-19.2512 8.3968l-800.5632 819.2a28.2624 28.2624 0 0 0-7.9872 20.48 27.8528 27.8528 0 0 0 8.3968 19.456 27.0336 27.0336 0 0 0 19.2512 7.7824 27.648 27.648 0 0 0 20.48-8.192l800.5632-819.2a28.0576 28.0576 0 0 0 7.7824-20.48 27.648 27.648 0 0 0-9.216-19.6608zM356.9664 607.8464l49.152-50.3808v-158.72l180.224-25.8048 56.32-57.7536L406.1184 348.16v-126.976l380.928-54.6816 56.5248-57.7536-462.848 66.9696h-2.6624a24.3712 24.3712 0 0 0-20.48 24.1664zM139.4688 798.72c0-35.84 44.4416-66.1504 99.1232-69.4272l45.2608-46.2848a202.3424 202.3424 0 0 0-35.6352-3.2768C159.5392 679.5264 90.112 731.7504 90.112 798.72a98.304 98.304 0 0 0 20.48 61.44l35.2256-36.0448A47.104 47.104 0 0 1 139.4688 798.72zM843.5712 336.0768v307.2a189.2352 189.2352 0 0 0-108.7488-32.1536c-88.6784 0-158.1056 52.224-158.1056 118.9888s69.4272 118.9888 158.1056 118.9888 157.9008-52.224 157.9008-118.9888V255.3856l-83.5584 85.6064zM734.8224 800.768c-58.9824 0-108.7488-31.9488-108.7488-69.8368s49.7664-69.632 108.7488-69.632 108.7488 31.9488 108.7488 69.632-49.7664 69.8368-108.7488 69.8368zM304.5376 857.7024L245.76 917.504h2.048c88.4736 0 157.9008-52.224 157.9008-118.9888V753.664l-49.3568 50.9952a75.776 75.776 0 0 1-51.8144 53.0432z"
+                :fill="pageColorConfig?.iconDefaultColor"
+                p-id="1706"
+              ></path>
+            </svg>
+          </li>
+          <li
+            v-show="vrPanoramaSetting.vrModeSwitch"
+            :style="'background-color: ' + pageColorConfig?.backgroundColor"
+            @click.stop="handleVrModeClick"
+          >
+            <svg
+              t="1718958305235"
+              class="icon"
+              viewBox="0 0 1024 1024"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              p-id="2549"
+              width="24"
+              height="24"
+            >
+              <path
+                d="M960.512 430.08c-1.024-7.168-2.048-14.336-4.096-21.504-8.192-53.248-52.224-95.232-105.472-101.376-234.496-27.648-443.392-27.648-678.912 0-54.272 6.144-97.28 48.128-105.472 101.376-1.024 8.192-3.072 15.36-4.096 21.504C55.296 475.136 51.2 497.664 51.2 567.296c0 69.632 4.096 92.16 12.288 137.216 1.024 6.144 2.048 13.312 4.096 21.504 10.24 54.272 53.248 95.232 106.496 101.376 62.464 8.192 104.448 12.288 128 14.336h3.072c45.056 4.096 97.28-39.936 172.032-142.336 1.024-1.024 2.048-3.072 4.096-4.096 12.288-13.312 22.528-19.456 31.744-19.456 9.216 0 19.456 6.144 31.744 19.456 1.024 2.048 2.048 3.072 4.096 4.096 70.656 97.28 124.928 143.36 167.936 143.36h4.096c21.504-2.048 64.512-6.144 131.072-14.336 55.296-7.168 98.304-48.128 106.496-101.376 1.024-8.192 3.072-15.36 4.096-21.504 8.192-45.056 12.288-67.584 12.288-137.216-2.048-70.656-6.144-93.184-14.336-138.24zM308.224 800.768h-3.072c-22.528-2.048-65.536-6.144-126.976-14.336-35.84-4.096-64.512-31.744-71.68-68.608-1.024-7.168-2.048-14.336-4.096-21.504-7.168-43.008-10.24-63.488-10.24-129.024 0-65.536 3.072-86.016 11.264-130.048 1.024-7.168 2.048-14.336 4.096-22.528 5.12-34.816 34.816-62.464 70.656-66.56C285.696 334.848 389.12 328.704 491.52 327.68c-1.024 250.88-26.624 321.536-43.008 342.016l-3.072 3.072-1.024 1.024C358.4 791.552 320.512 801.792 308.224 800.768z m612.352-103.424c-1.024 7.168-2.048 14.336-4.096 22.528-6.144 35.84-34.816 62.464-71.68 67.584-64.512 8.192-107.52 12.288-128 14.336-13.312 1.024-51.2-10.24-137.216-128l-1.024-1.024-3.072-3.072c-16.384-19.456-41.984-91.136-43.008-342.016 102.4 1.024 205.824 7.168 314.368 20.48 35.84 4.096 64.512 31.744 70.656 66.56 1.024 8.192 3.072 15.36 4.096 22.528 7.168 44.032 10.24 64.512 10.24 130.048 0 65.536-3.072 86.016-11.264 130.048z m-786.432-450.56c10.24-23.552 31.744-39.936 57.344-43.008 9.216-1.024 17.408-2.048 24.576-3.072 8.192-1.024 14.336-2.048 20.48-2.048C322.56 189.44 412.672 184.32 512 184.32c95.232 0 187.392 4.096 275.456 13.312 6.144 1.024 15.36 2.048 24.576 3.072 6.144 1.024 13.312 2.048 20.48 2.048 25.6 3.072 47.104 19.456 57.344 43.008 4.096 10.24 0 22.528-10.24 26.624-10.24 4.096-22.528 0-26.624-10.24-4.096-10.24-14.336-17.408-24.576-18.432-7.168-1.024-14.336-2.048-21.504-2.048-9.216-1.024-17.408-2.048-23.552-3.072C696.32 229.376 605.184 225.28 512 225.28c-97.28 0-186.368 5.12-271.36 14.336-6.144 1.024-12.288 1.024-19.456 2.048s-15.36 2.048-25.6 3.072c-10.24 1.024-20.48 8.192-24.576 18.432-3.072 8.192-11.264 12.288-19.456 12.288-3.072 0-5.12 0-8.192-2.048-9.216-4.096-14.336-15.36-9.216-26.624zM291.84 450.56C221.184 450.56 163.84 507.904 163.84 578.56S221.184 706.56 291.84 706.56c7.168 0 14.336-4.096 17.408-10.24 15.36-26.624 30.72-48.128 45.056-62.464 13.312-13.312 31.744-25.6 54.272-36.864 7.168-3.072 11.264-10.24 11.264-18.432C419.84 507.904 362.496 450.56 291.84 450.56z m33.792 154.624c-14.336 14.336-29.696 34.816-45.056 59.392-43.008-5.12-75.776-41.984-75.776-86.016 0-48.128 38.912-87.04 87.04-87.04 44.032 0 79.872 32.768 86.016 74.752-20.48 12.288-37.888 24.576-52.224 38.912zM732.16 450.56C661.504 450.56 604.16 507.904 604.16 578.56c0 8.192 5.12 15.36 12.288 18.432 20.48 9.216 38.912 22.528 58.368 39.936 15.36 15.36 28.672 33.792 39.936 57.344 3.072 7.168 10.24 12.288 18.432 12.288C802.816 706.56 860.16 649.216 860.16 578.56S802.816 450.56 732.16 450.56z m12.288 214.016c-11.264-22.528-25.6-41.984-41.984-57.344-18.432-17.408-36.864-30.72-56.32-40.96 6.144-41.984 41.984-74.752 86.016-74.752 48.128 0 87.04 38.912 87.04 87.04 0 44.032-32.768 79.872-74.752 86.016z"
+                p-id="2550"
+                :fill="pageColorConfig?.iconDefaultColor"
+              ></path>
+            </svg>
+          </li>
+          <li
+            v-show="vrPanoramaSetting.viewpointSwitch"
+            :style="'background-color: ' + pageColorConfig?.backgroundColor"
+            @click.stop="handleViewpointClick"
+          >
+            <svg
+              t="1718958395814"
+              class="icon"
+              viewBox="0 0 1024 1024"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              p-id="3645"
+              width="24"
+              height="24"
+            >
+              <path
+                d="M751.889872 435.980334a339.823009 339.823009 0 0 0-479.779744 0l-50.34415 50.34415a37.00295 37.00295 0 0 0 0 52.357915l50.34415 50.34415a339.823009 339.823009 0 0 0 479.779744 0l50.34415-50.34415a37.00295 37.00295 0 0 0 0-52.357915z m28.444445 80.550639l-50.34415 50.34415a309.113078 309.113078 0 0 1-436.483776 0l-50.344149-50.34415a6.544739 6.544739 0 0 1-1.762045-4.530973 6.293019 6.293019 0 0 1 2.013766-4.530973l50.344149-50.34415a308.609636 308.609636 0 0 1 436.483776 0l50.344149 50.34415a6.293019 6.293019 0 0 1 2.013766 4.530973 6.041298 6.041298 0 0 1-2.265486 4.530973z"
+                :fill="pageColorConfig?.iconDefaultColor"
+                p-id="3646"
+              ></path>
+              <path
+                d="M512 427.92527a84.07473 84.07473 0 1 0 84.07473 83.823009A83.823009 83.823009 0 0 0 512 427.92527z m0 142.725664a58.902655 58.902655 0 1 1 58.902655-58.902655 58.902655 58.902655 0 0 1-58.902655 59.154376z"
+                :fill="pageColorConfig?.iconDefaultColor"
+                p-id="3647"
+              ></path>
+              <path
+                d="M512 0a512 512 0 1 0 512.251721 512A512.755162 512.755162 0 0 0 512 0z m0 998.827925a486.827925 486.827925 0 1 1 487.079646-486.827925 487.331367 487.331367 0 0 1-487.079646 486.827925z"
+                :fill="pageColorConfig?.iconDefaultColor"
+                p-id="3648"
+              ></path>
+            </svg>
+          </li>
+          <!-- <li><img src="../../static/images/login/account.png" alt="icon" /></li> -->
+        </ul>
+      </view>
+    </view>
+    <view class="pano_bottom">
+      <view v-show="showSceneSelect">
+        <view class="pano_bottom_imgBox" :style="'background:' + pageColorConfig?.backgroundColor">
+          <view
+            v-for="(item, index) in panoSceneData"
+            :key="index"
+            :class="panoSceneSelectIndex == index ? 'CheckImg' : ''"
+            class="bottom_imgBox"
+            :style="
+              panoSceneSelectIndex == index
+                ? 'border-color: ' + pageColorConfig.fontSelectColor
+                : 'border-color: ' + pageColorConfig.fontDefaultColor
+            "
+            @click.stop="handleSceneClick(item, index)"
+          >
+            <img :src="item.sceneCover" alt="" />
+            <span :style="'color: ' + pageColorConfig.fontDefaultColor">{{ item.sceneName }}</span>
+          </view>
+          <!-- <view class="bottom_imgBox">
+            <img src="https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/665e7d641c67db9db097386c.jpg" alt="" />
+            <span>spahere</span>
+          </view> -->
+        </view>
+        <view class="pano_bottom_groupTow" :style="'background:' + pageColorConfig?.backgroundColor">
+          <view
+            v-for="(item, index) in childrenGroups"
+            :key="index"
+            :class="index == panoTwoGroupSelectIndex ? 'Check' : ''"
+            class="pd_5"
+            :style="
+              'color: ' +
+              pageColorConfig.fontDefaultColor +
+              ';' +
+              (panoTwoGroupSelectIndex == index ? 'border-bottom-color :' + pageColorConfig.fontSelectColor : '')
+            "
+            @click.stop="handleGroupClick(item, index)"
+          >
+            {{ item.groupName }}
+          </view>
+          <!-- <view class="pd_5">二级分组</view> -->
+        </view>
+        <view class="pano_bottom_group" :style="'background:' + pageColorConfig?.backgroundColor">
+          <view
+            v-for="(item, index) in panoramaData.vrPanoramaGroup"
+            :key="index"
+            class="pd_5"
+            :style="
+              'color: ' +
+              pageColorConfig.fontDefaultColor +
+              ';' +
+              (panoFirstGroupSelectIndex == index ? 'border-bottom-color :' + pageColorConfig.fontSelectColor : '')
+            "
+            :class="index == panoFirstGroupSelectIndex ? 'Check' : ''"
+            @click.stop="handleGroupClick(item, index)"
+          >
+            {{ item.groupName }}
+          </view>
+        </view>
+      </view>
+      <view class="pano_bottom_svgBox">
+        <view
+          v-show="vrPanoramaSetting.sceneSelectionSwitch"
+          class="bottom_svgBox_left"
+          :style="'color:' + pageColorConfig?.fontDefaultColor"
+          @click.stop="handleShowSceneClick"
+        >
+          <img :src="vrPanoramaSetting.sceneSelectionLogo" alt="icon" />
+          <view>场景选择</view>
+        </view>
+        <view></view>
+        <view class="bottom_svgBox_rigth">
+          <ul class="bottom_svgBox_icon" :style="'color:' + pageColorConfig?.fontDefaultColor">
+            <li v-show="vrPanoramaSetting.introductionSwitch" @click.stop="handleIntroductionClick">
+              <img :src="vrPanoramaSetting.introductionLogo" alt="icon" />
+              <view>简介</view>
+            </li>
+            <li v-show="vrPanoramaSetting.shareSwitch" @click.stop="handleShareClick">
+              <img :src="vrPanoramaSetting.shareLogo" alt="icon" />
+              <view>分享</view>
+            </li>
+            <li v-show="vrPanoramaSetting.likeSwitch" @click.stop="handleLikeClick">
+              <img :src="vrPanoramaSetting.likeLogo" alt="icon" />
+              <view>{{ likeCount > 0 ? likeCount : '点赞' }}</view>
+            </li>
+            <li v-show="vrPanoramaSetting.messageSwitch" @click.stop="handleMessageClick">
+              <img :src="vrPanoramaSetting.messageLogo" alt="icon" />
+              <view>留言</view>
+            </li>
+          </ul>
+        </view>
+      </view>
+    </view>
+    <!---作品简介-->
+    <Modal
+      v-model:open="showIntroduction"
+      :mask="introductionPopup.mask"
+      :mode="introductionPopup.mode"
+      :width="introductionPopup.width"
+      :height="introductionPopup.height"
+      :border-radius="10"
+      :closeable="true"
+    >
+      <view class="line" :style="'width:' + introductionPopup.width">
+        <view class="popup-title">简介</view>
+      </view>
+      <view class="introduction">
+        <view class="introduction-c">
+          <view class="content">{{ vrPanorama.introduction }}</view>
+        </view>
+      </view>
+    </Modal>
+    <!---分享-->
+    <Modal
+      v-model:open="showShare"
+      :mask="sharePopup.mask"
+      :mode="sharePopup.mode"
+      :width="sharePopup.width"
+      :height="sharePopup.height"
+      :border-radius="10"
+      :closable="true"
+      :footer="null"
+    >
+      <view class="share-line" :style="'width:' + sharePopup.width">
+        <view class="popup-title">分享作品</view>
+      </view>
+      <view class="share-content">
+        <view class="share-content-1">
+          <view class="share-mobile-qrcode">
+            <view class="share-mobile-choose">
+              <view
+                class="choose-mobile-item radius-left-tb5"
+                :class="shareMobileChooseType == 'WORK' ? 'choose-mobile-item-active' : ''"
+                @click.stop="handleShareMobileChoose('WORK')"
+                >分享本作品</view
+              >
+              <view
+                class="choose-mobile-item radius-right-tb5"
+                :class="shareMobileChooseType == 'SCENE' ? 'choose-mobile-item-active' : ''"
+                @click.stop="handleShareMobileChoose('SCENE')"
+                >分享当前场景</view
+              >
+            </view>
+          </view>
+          <view v-show="isMobile()">
+            <view class="qr-mobile-content">
+              <img class="qrImg-mobile" :src="shareQRCodeImage" />
+            </view>
+            <p class="q-mobile-mark">长按保存二维码</p>
+            <view class="share-click">
+              <view class="share-btn" @click.stop="handleCopyShareLink('LINK')">复制地址 </view>
+            </view>
+          </view>
+          <!---pc分享-->
+          <view v-show="!isMobile()" class="share_pc_copy_content">
+            <view class="share_pc_copy_content_C">
+              <view class="qr_content"><span>加载中</span><img class="qrImg" :src="shareQRCodeImage" /></view>
+              <view class="share_pc_copy_code">
+                <view class="copy_code">
+                  <p class="" @click.stop="handleCopyShareLink('LINK')">作品地址<span>复制地址</span></p>
+                  <view class="copy_code_btn_input">
+                    <input class="input_txt" :value="panoLink" />
+                  </view>
+                </view>
+                <view class="copy_code" style="padding-top: 30px">
+                  <p class="" @click.stop="handleCopyShareLink('CODE')">嵌入网站代码<span>复制地址</span></p>
+                  <view class="copy_code_btn_input">
+                    <input class="input_txt" :value="panoIframeLink" />
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </Modal>
+  </view>
+</template>
+
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { vrPanoViewApi, vrPanoLikeApi } from '@/api/pano/VrPanoramaApi'
+import { getOneByTypeLogoApi } from '@/api/pano/VrdefaultLogoApi'
+import { usePanoInfoState } from '@/store/modules/pano'
+import { isMobile, isIos } from '@/utils/is'
+import { Viewer, Cache } from '@photo-sphere-viewer/core'
+import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin'
+import '@photo-sphere-viewer/core/index.css'
+import QRCode from 'qrcode'
+import localTMLogoUrl from '@/assets/logo.png'
+import localYDLogoUrl from '@/assets/logo-r.png'
+import { useMessage } from '@/hooks/web/useMessage'
+import { Modal } from 'ant-design-vue';
+
+const { createMessage } = useMessage();
+
+const panoInfoState = usePanoInfoState()
+
+const recordId = ref(0)
+// 数据属性
+const panoramaData = ref({})
+const vrPanorama = ref({})
+const vrPanoramaSetting = ref({})
+const vrPanoramaScene = ref({})
+const vrPanoramaGroup = ref({})
+
+const childrenGroups = ref([])
+
+const customLogoConfig = ref({})
+const pageColorConfig = ref({})
+const panoFirstGroupSelectIndex = ref(0)
+const panoTwoGroupSelectIndex = ref(0)
+
+const panoSceneData = ref([])
+const panoSceneSelectIndex = ref(0)
+
+const currentSceneImage = ref('')
+
+//底部图标属性
+const showSceneSelect = ref(false)
+const likeCount = ref(0)
+
+const showIntroduction = ref(false)
+const introductionPopup = reactive({
+  mode: 'center',
+  width: '70%',
+  height: '480px',
+  mask: false,
+})
+//枚举 作品：WORK  场景：SCENE
+const shareMobileChooseType = ref('WORK')
+const showShare = ref(false)
+const sharePopup = reactive({
+  mode: 'center',
+  width: '50%',
+  height: '480px',
+  mask: false,
+})
+const panoLink = ref('')
+const panoIframeLink = ref('')
+const shareQRCodeImage = ref('')
+const systemTmLogo = ref('') //透明logo
+const systemYDLogo = ref('') //有底logo
+
+//音频实例
+let innerAudioContext: HTMLAudioElement | null = null;
+let musicIsPlay = ref(false)
+let isWithMusic = ref(false)
+//全景viewer 实例
+let viewerInstance: Viewer | null = null
+Cache.enabled = true
+Cache.ttl = 300
+Cache.maxItems = 3
+
+onMounted(() => {
+  const route = useRoute();
+  recordId.value = Number(route.query.recordId);
+  console.log(route.query.recordId);
+
+  initData()
+
+  if (isMobile()) {
+    introductionPopup.mode = 'bottom'
+    introductionPopup.width = '100%'
+    sharePopup.mode = 'bottom'
+    sharePopup.width = '100%'
+  }
+  panoLink.value = window.location.href
+  panoIframeLink.value =
+    '<iframe src="' + panoLink.value + '" frameborder=0 allowfullscreen height="100%" width="100%"></iframe>'
+})
+
+onMounted(() => {
+  window.onresize = () => {
+    if (isMobile()) {
+      introductionPopup.mode = 'bottom'
+      introductionPopup.width = '100%'
+
+      sharePopup.mode = 'bottom'
+      sharePopup.width = '100%'
+    } else {
+      introductionPopup.mode = 'center'
+      introductionPopup.width = '70%'
+
+      sharePopup.mode = 'center'
+      sharePopup.width = '50%'
+    }
+  }
+})
+
+async function initData() {
+  panoramaData.value = await vrPanoViewApi(recordId.value)
+  vrPanorama.value = panoramaData.value.vrPanorama
+  vrPanoramaScene.value = panoramaData.value.vrPanoramaScene
+  vrPanoramaGroup.value = panoramaData.value.vrPanoramaGroup
+  vrPanoramaSetting.value = panoramaData.value.vrPanoramaSetting
+  customLogoConfig.value = panoramaData.value.vrPanoramaSetting?.customLogoConfig
+  pageColorConfig.value = panoramaData.value.vrPanoramaSetting?.pageColorConfig
+
+  likeCount.value = vrPanorama.value?.likeCount
+  showSceneSelect.value = vrPanoramaSetting.value.sceneSelectionSwitch && vrPanoramaSetting.value.sceneSelectionBar
+
+  let data = panoramaData.value
+  let isExists = data.vrPanoramaGroup.length > 0
+  let isExistsChildren = false
+  //一级分组存在
+  if (isExists) {
+    isExistsChildren = data.vrPanoramaGroup[0].children.length > 0
+  }
+  if (isExists && isExistsChildren) {
+    childrenGroups.value = data.vrPanoramaGroup[0].children
+  }
+  //获取默认场景
+  if (isExists) {
+    let groupId = null
+    if (isExistsChildren) {
+      groupId = data.vrPanoramaGroup[0].children[0].id
+    } else {
+      groupId = data.vrPanoramaGroup[0].id
+    }
+    panoSceneData.value = data.vrPanoramaScene.filter((item: { groupId: any }) => item.groupId == groupId)
+    currentSceneImage.value = panoSceneData.value[0].sceneImage
+  }
+
+  //设置网页标题
+  document.title = vrPanorama?.value.title;
+
+  setLogo()
+
+  initMusic()
+  panoInfoState.setPanoData(panoramaData.value)
+
+  nextTick(() => {
+    initPanoramaViewer()
+  })
+}
+
+/**
+ * 获取logo
+ */
+async function setLogo() {
+  systemTmLogo.value = localTMLogoUrl
+  if (customLogoConfig.value.logoType === 'DEFAULT_LOGO') {
+    //无底的logo
+    let logoRes = await getOneByTypeLogoApi('DEFAULT_LOGO')
+    systemTmLogo.value = logoRes
+  }
+
+  //有底的logo
+  let logoYDRes = await getOneByTypeLogoApi('DEFAULT_LOGO_YD')
+  systemYDLogo.value = logoYDRes || localYDLogoUrl
+}
+//初始化bgm begin
+
+function initMusic() {
+  //销毁当前实例
+  if (innerAudioContext) {
+    try {
+      innerAudioContext.pause()
+      innerAudioContext.destroy()
+      innerAudioContext = null
+    } catch (e) {
+      console.log('bgm error')
+    }
+  }
+  const sceneData = panoSceneData.value[panoSceneSelectIndex.value]
+  if (sceneData && sceneData.audio) {
+    innerAudioContext = new Audio(sceneData.audio);
+    innerAudioContext.autoplay = sceneData.audioAutoPlay;
+    innerAudioContext.loop = sceneData.audioLoopPlay
+    isWithMusic.value = true
+
+    if (innerAudioContext && innerAudioContext.paused) {
+      innerAudioContext.play() //没有就播放
+    }
+
+    // 开始播放事件监听
+    innerAudioContext.addEventListener('play', () => {
+      console.log('开始播放');
+      musicIsPlay.value = true
+    });
+
+    // 暂停事件监听
+    innerAudioContext.addEventListener('pause', () => {
+      console.log('暂停播放');
+      musicIsPlay.value = false
+    });
+
+    // 播放错误事件监听
+    innerAudioContext.addEventListener('error', () => {
+      console.log('播放错误');
+      musicIsPlay.value = false
+    });
+
+    // 停止播放事件监听
+    innerAudioContext.addEventListener('ended', () => {
+      console.log('停止播放');
+      musicIsPlay.value = false
+    });
+  } else {
+    isWithMusic.value = false
+  }
+}
+
+document.addEventListener('click', function (event) {
+  // console.log('页面被点击了')
+  //没有播放则点击任何一处无事件地方都进播放
+  if (innerAudioContext && innerAudioContext.paused && innerAudioContext.src) {
+    innerAudioContext.play()
+  }
+})
+
+//初始化bgm end
+
+function handleGroupClick(item: object, index: number) {
+  let scenes = vrPanoramaScene.value
+  let groups = vrPanoramaGroup.value[index]
+  if (item.level == 1) {
+    if (panoFirstGroupSelectIndex.value == index) {
+      return
+    }
+    panoFirstGroupSelectIndex.value = index
+    panoTwoGroupSelectIndex.value = 0
+    childrenGroups.value = vrPanoramaGroup.value[index].children
+    if (childrenGroups.value.length > 0) {
+      let groupId = childrenGroups.value[0].id
+      panoSceneData.value = scenes.filter((item: { groupId: any }) => item.groupId == groupId)
+    } else {
+      let groupId = groups.id
+      panoSceneData.value = scenes.filter((item: { groupId: any }) => item.groupId == groupId)
+    }
+  } else {
+    if (panoTwoGroupSelectIndex.value == index) {
+      return
+    }
+    panoTwoGroupSelectIndex.value = index
+    if (childrenGroups.value.length > 0) {
+      let groupId = childrenGroups.value[index].id
+      panoSceneData.value = scenes.filter((item: { groupId: any }) => item.groupId == groupId)
+    } else {
+      panoSceneData.value = []
+    }
+  }
+
+  panoSceneSelectIndex.value = 0
+  //处理全景业务
+  currentSceneImage.value = panoSceneData.value.length > 0 ? panoSceneData.value[0].sceneImage : ''
+  viewerDestroy()
+  initPanoramaViewer()
+  initMusic()
+}
+
+//场景图点击事件
+function handleSceneClick(item: { sceneImage: string }, index: number) {
+  if (panoSceneSelectIndex.value == index) {
+    return
+  }
+  panoSceneSelectIndex.value = index
+  currentSceneImage.value = item.sceneImage
+  viewerDestroy()
+  initPanoramaViewer()
+  initMusic()
+}
+//点击分享类型
+function handleShareMobileChoose(type: string) {
+  shareMobileChooseType.value = type
+}
+
+async function generateQRCode() {
+  const qrCodeCanvas = document.createElement('canvas')
+  qrCodeCanvas.width = 240
+  qrCodeCanvas.height = 240
+  // 生成二维码到新的canvas元素
+  await QRCode.toCanvas(qrCodeCanvas, panoLink.value)
+  // 在二维码中间添加logo
+  const ctx = qrCodeCanvas.getContext('2d')
+  const logo = new Image()
+  // "anonymous" 解决跨域问题
+  logo.crossOrigin = 'anonymous'
+  //logo.src = 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/6667cb4f1c671670969db80b.jpg?x-image-process=style/style-200'
+  logo.src = systemYDLogo.value
+  logo.onload = await function () {
+    const logoSize = qrCodeCanvas.width * 0.26
+    const logoX = (qrCodeCanvas.width - logoSize) / 2
+    const logoY = (qrCodeCanvas.height - logoSize) / 2
+    // 绘制二维码
+    ctx.drawImage(logo, logoX, logoY, logoSize, logoSize)
+    // 将生成的二维码插入到页面中
+    shareQRCodeImage.value = qrCodeCanvas.toDataURL()
+  }
+}
+
+//复制链接
+async function handleCopyShareLink(type: string) {
+  let copyData = panoLink.value
+  if (type == 'CODE') {
+    copyData = panoIframeLink.value
+  }
+  
+  try {
+    await navigator.clipboard.writeText(copyData);
+    createMessage.success('复制成功')
+  } catch (err) {
+    createMessage.error('复制失败')
+  }
+}
+
+// 图标点击事件  begin
+function handleLogoOperation() {
+  console.log(1)
+  let logoOpertion = customLogoConfig.value
+  if (logoOpertion.logoClickOperation === 'OPEN_LINK') {
+    console.log(2)
+    if (logoOpertion.linkOpenType === 'NEW_WINDOW') {
+      window.open(logoOpertion.link, '_blank')
+    } else if (logoOpertion.linkOpenType === 'THIS_WINDOW') {
+      window.open(logoOpertion.link, '_self')
+      console.log(3)
+    }
+  }
+}
+
+function handleFullScreenClick() {
+  if (!document.fullscreenElement) {
+    enterFullScreen()
+  } else {
+    exitFullScreen()
+  }
+}
+
+function enterFullScreen() {
+  let element = document.documentElement
+  if (element.requestFullscreen) {
+    element.requestFullscreen()
+  } else if (element.mozRequestFullScreen) {
+    /* Firefox */
+    element.mozRequestFullScreen()
+  } else if (element.webkitRequestFullscreen) {
+    /* Chrome, Safari & Opera */
+    element.webkitRequestFullscreen()
+  } else if (element.msRequestFullscreen) {
+    /* IE/Edge */
+    element.msRequestFullscreen()
+  }
+}
+function exitFullScreen() {
+  if (document.exitFullscreen) {
+    document.exitFullscreen()
+  } else if (document.mozCancelFullScreen) {
+    /* Firefox */
+    document.mozCancelFullScreen()
+  } else if (document.webkitExitFullscreen) {
+    /* Chrome, Safari and Opera */
+    document.webkitExitFullscreen()
+  } else if (document.msExitFullscreen) {
+    /* IE/Edge */
+    document.msExitFullscreen()
+  }
+}
+
+function handleMusicClick() {
+  if (musicIsPlay.value) {
+    innerAudioContext.pause()
+  } else {
+    innerAudioContext.play()
+  }
+}
+
+function handleVrModeClick() {
+  createMessage.info('VR模式开发中');
+}
+
+function handleViewpointClick() {
+  createMessage.info('视角切换开发中');
+}
+
+function handleShowSceneClick() {
+  showSceneSelect.value = showSceneSelect.value ? false : true
+}
+
+function handleIntroductionClick() {
+  showIntroduction.value = showIntroduction.value ? false : true
+}
+
+function handleShareClick() {
+  showShare.value = true
+  generateQRCode()
+}
+
+async function handleLikeClick() {
+  const result = await vrPanoLikeApi(recordId.value)
+  if (result.code === 200) {
+    createMessage.success('点赞成功')
+    likeCount.value = likeCount.value + 1
+  } else {
+    createMessage.error('点赞失败')
+  }
+}
+
+function handleMessageClick() {
+  createMessage.info('留言开发中')
+}
+
+// 图标点击事件  end
+
+// 全景图展示 begin
+function initPanoramaViewer() {
+  viewerInstance = new Viewer({
+    container: document.querySelector('#panoramaViewer'),
+    panorama: currentSceneImage.value,
+    // panorama: 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/666eea2aa17940a71ec36ee8.jpg',
+    // caption: 'Parc national du Mercantour <b>&copy; Damien Sorel</b>',
+    minFov: 30,
+    maxFov: 90,
+    touchmoveTwoFingers: false,
+    mousewheelCtrlKey: false, //无需ctrl + 鼠标滚动缩放
+    navbar: false,
+    loadingImg: localTMLogoUrl,
+    loadingTxt: '加载中...',
+    lang: {
+      loadError: '无法加载全景图',
+      webglError: '您的浏览器似乎不支持WebGL',
+    },
+    plugins: [
+      // [
+      //   AutorotatePlugin,
+      //   {
+      //     autostartDelay: 2000,
+      //     autorotatePitch: '1deg',
+      //     autorotateSpeed: '0.5rpm',
+      //   },
+      // ],
+    ],
+  })
+  panoramaEventListener()
+}
+function panoramaEventListener() {
+  //双击时缩放到光标位置。
+  viewerInstance.addEventListener('dblclick', ({ data }) => {
+    viewerInstance.animate({
+      yaw: data.yaw,
+      pitch: data.pitch,
+      zoom: 100,
+      speed: 1000,
+    })
+  })
+}
+function viewerDestroy() {
+  if (viewerInstance) {
+    viewerInstance.destroy()
+  }
+}
+/**
+ * 重置全景
+ */
+function restViewer() {
+  viewerDestroy()
+  initPanoramaViewer()
+}
+// 全景图展示 end
+</script>
+<style scoped lang="scss">
+@import './css/pano.scss';
+</style>

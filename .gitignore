@@ -1,0 +1,14 @@
+node_modules
+.vscode
+.idea
+.DS_Store
+dist*
+*.local
+
+package-lock.json
+*.log
+yarn.lock
+yarn-error.log
+pnpm-lock.yaml
+auto-imports.d.ts
+auto-components.d.ts

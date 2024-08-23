@@ -1,0 +1,20 @@
+import type { VrPanoramaApiResult } from './model/VrPanoramaModel'
+import request from '@/utils/request'
+
+enum Api {
+  REST = '/api/v1/vrPano',
+}
+
+/**
+ * 全景详情
+ */
+export const vrPanoViewApi = (id: number | string) => {
+  return request.get(`${Api.REST}/view/${id}`)
+}
+
+/**
+ * 点赞
+ */
+export const vrPanoLikeApi = (id: number | string) => {
+  return request.post(`${Api.REST}/view/like/${id}`)
+}
