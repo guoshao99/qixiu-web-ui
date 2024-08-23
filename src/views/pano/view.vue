@@ -303,13 +303,13 @@
                 <div class="copy_code">
                   <p class="" @click.stop="handleCopyShareLink('LINK')">作品地址<span>复制地址</span></p>
                   <div class="copy_code_btn_input">
-                    <input class="input_txt" :value="panoLink" />
+                    <input class="input_txt" :value="panoLink" readonly/>
                   </div>
                 </div>
                 <div class="copy_code" style="padding-top: 30px">
                   <p class="" @click.stop="handleCopyShareLink('CODE')">嵌入网站代码<span>复制地址</span></p>
                   <div class="copy_code_btn_input">
-                    <input class="input_txt" :value="panoIframeLink" />
+                    <input class="input_txt" :value="panoIframeLink" readonly/>
                   </div>
                 </div>
               </div>
@@ -398,7 +398,7 @@ Cache.maxItems = 3
 
 onMounted(() => {
   const route = useRoute();
-  recordId.value = Number(route.query.recordId);
+  recordId.value = Number(route.params.recordId);
   console.log(route.query.recordId);
 
   initData()
