@@ -57,11 +57,11 @@ const props = defineProps({
   },
   title: {
     type: String,
-    default: '',
+    default: '标题',
   },
   position: {
     type: String,
-    default: 'bottom',
+    default: 'center',
     validator: (value: string) => ['top', 'center', 'bottom'].includes(value),
   },
   width: {
@@ -125,12 +125,13 @@ watch(
   }
 );
 
-// watch(
-//   () => props.position,
-//   (n) => {
-//     modalPosition.value = n;
-//   }
-// );
+watch(
+  () => props.position,
+  (n) => {
+    modalPosition.value = n;
+    modalPositionClass.value = getModalPositionClass();
+  }
+);
 
 const closeModal = () => {
   showModal.value = false;

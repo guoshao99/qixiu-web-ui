@@ -234,29 +234,31 @@
       </div>
     </div>
     <!---作品简介-->
-    <Modal
-      v-model:open="showIntroduction"
-      :mask="introductionPopup.mask"
+    <ModalComponent
+      :show="showIntroduction"
       :width="introductionPopup.width"
-      :height="introductionPopup.height"
-      :closeable="true"
-      :footer="null"
+      :position="introductionPopup.position"
+      :modalStyle="introductionModalStyle"
+      :showButtons="false"
+      @close="ModalComponentClose"
+      title="简介"
     >
-      <div class="line" >
+      <!-- <div class="line" >
         <div class="popup-title">简介</div>
-      </div>
+      </div> -->
       <div class="introduction">
         <div class="introduction-c">
           <div class="content">{{ vrPanorama.introduction }}</div>
         </div>
       </div>
-    </Modal>
+    </ModalComponent>
     <!---分享-->
     <ModalComponent
       :show="showShare"
       :width="sharePopup.width"
       :position="sharePopup.position"
       :modalStyle="shareModalStyle"
+      :showButtons="false"
       @close="ModalComponentClose"
       title="分享作品"
     >
@@ -387,11 +389,15 @@ const likeCount = ref(0)
 
 const showIntroduction = ref(false)
 const introductionPopup = reactive({
-  mode: 'center',
+  position: 'center',
   width: '70%',
   height: '480px',
-  mask: false,
 })
+const introductionModalStyle = ref({
+  borderBottomRightRadius: '5px',
+  borderBottomLeftRadius: '5px'
+})
+
 //枚举 作品：WORK  场景：SCENE
 const shareMobileChooseType = ref('WORK')
 const showShare = ref(false)
@@ -433,12 +439,14 @@ onMounted(() => {
   initData()
 
   if (isMobile()) {
-    introductionPopup.mode = 'bottom'
+    introductionPopup.position = 'bottom'
     introductionPopup.width = '100%'
     sharePopup.position = 'bottom'
     sharePopup.width = '100%'
     shareModalStyle.value.borderBottomLeftRadius = '0px';
     shareModalStyle.value.borderBottomRightRadius = '0px';
+    introductionModalStyle.value.borderBottomLeftRadius = '0px';
+    introductionModalStyle.value.borderBottomRightRadius = '0px';
   }
   panoLink.value = window.location.href
   panoIframeLink.value =
@@ -448,21 +456,27 @@ onMounted(() => {
 onMounted(() => {
   window.onresize = () => {
     if (isMobile()) {
-      introductionPopup.mode = 'bottom'
+      introductionPopup.position = 'bottom'
       introductionPopup.width = '100%'
 
       sharePopup.position = 'bottom'
       sharePopup.width = '100%'
       shareModalStyle.value.borderBottomLeftRadius = '0px';
       shareModalStyle.value.borderBottomRightRadius = '0px';
+
+      introductionModalStyle.value.borderBottomLeftRadius = '0px';
+      introductionModalStyle.value.borderBottomRightRadius = '0px';
     } else {
-      introductionPopup.mode = 'center'
+      introductionPopup.position = 'center'
       introductionPopup.width = '70%'
 
       sharePopup.position = 'center'
       sharePopup.width = '50%'
       shareModalStyle.value.borderBottomLeftRadius = '5px';
       shareModalStyle.value.borderBottomRightRadius = '5px';
+
+      introductionModalStyle.value.borderBottomLeftRadius = '5px';
+      introductionModalStyle.value.borderBottomRightRadius = '5px';
     }
   }
 })
@@ -647,6 +661,7 @@ function handleShareMobileChoose(type: string) {
 
 function ModalComponentClose() {
   showShare.value = false;
+  showIntroduction.value = false;
 }
 
 async function generateQRCode() {
