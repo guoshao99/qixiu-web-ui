@@ -16,5 +16,5 @@ export const vrPanoViewApi = (id: number | string) => {
  * 点赞
  */
 export const vrPanoLikeApi = (id: number | string) => {
-  return request.post(`${Api.REST}/view/like/${id}`)
+  return request.post(`${Api.REST}/view/like/${id}`, null,{isOriginalData: true})
 }

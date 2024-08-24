@@ -50,6 +50,12 @@ http.interceptors.response.use(
     if (!response) {
       throw new Error('请求错误');
     }
+    console.log(response)
+    // 自定义属性：isOriginalData 不进行任何处理，直接返回
+    // 用于页面代码可能需要直接获取code，data，message这些信息时开启
+    if (response.config.isOriginalData) {
+      return response.data;
+    }
 
     const { code, data, msg } = response.data;
     const status = response.status;

@@ -885,6 +885,7 @@ function handleShareClick() {
 
 async function handleLikeClick() {
   const result = await vrPanoLikeApi(recordId.value)
+  console.log(result)
   if (result.code === 200) {
     createMessage.success('点赞成功')
     likeCount.value = likeCount.value + 1
