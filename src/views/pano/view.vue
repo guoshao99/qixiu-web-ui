@@ -368,8 +368,8 @@ const recordId = ref('')
 const panoramaData = ref({})
 const vrPanorama = ref({})
 const vrPanoramaSetting = ref({})
-const vrPanoramaScene = ref({})
-const vrPanoramaGroup = ref({})
+const vrPanoramaScene = ref([])
+const vrPanoramaGroup = ref([])
 
 const childrenGroups = ref([])
 
@@ -605,6 +605,12 @@ document.addEventListener('click', function (event) {
 
 //初始化bgm end
 
+/**
+ * 分组点击|场景跳转
+ * @param item  分组
+ * @param index  下标
+ * @param type 类型 1分组点击
+ */
 function handleGroupClick(item: object, index: number) {
   let scenes = vrPanoramaScene.value
   let groups = vrPanoramaGroup.value[index]
@@ -635,12 +641,46 @@ function handleGroupClick(item: object, index: number) {
     }
   }
 
-  panoSceneSelectIndex.value = 0
   //处理全景业务
+  panoSceneSelectIndex.value = 0
   currentSceneImage.value = panoSceneData.value.length > 0 ? panoSceneData.value[0].sceneImage : ''
-  viewerDestroy()
-  initPanoramaViewer()
+  
+  restViewer()
   initMusic()
+}
+
+/**
+ * 查询分组
+ * @param id 分组ID
+ */
+function findGroupById(groupId: number | string) {
+  
+  let foundGroup: any = null;
+  let firstIndex = -1;
+  let twoIndex = -1;
+  const panoGroups = vrPanoramaGroup.value;
+  
+  for (let i = 0; i < panoGroups.length; i++) {
+    const group = panoGroups[i];
+    if (group.id === groupId) {
+      foundGroup = group;
+      firstIndex = i;
+      break;
+    }
+    if (group.children) {
+      for (let j = 0; j < group.children.length; j++) {
+        const childGroup = group.children[j];
+        if (childGroup.id === groupId) {
+          foundGroup = childGroup;
+          twoIndex = j;
+          firstIndex = i;
+          break;
+        }
+      }
+    }
+  }
+
+  return {foundGroup, firstIndex, twoIndex};
 }
 
 //场景图点击事件
@@ -654,6 +694,60 @@ function handleSceneClick(item: { sceneImage: string }, index: number) {
   initPanoramaViewer()
   initMusic()
 }
+
+/**
+ * 查询场景下标
+ * @param groupId 分组ID
+ * @param sceneId 场景ID
+ */
+function findSceneIndexByGroupAndScene(groupId, sceneId) {
+  const scenes = vrPanoramaScene.value.filter((item: { groupId: any }) => item.groupId == groupId);
+  const sceneIndex = scenes.findIndex(item => sceneId === sceneId);
+  return sceneIndex;
+}
+
+/**
+ * 查询场景
+ * @param groupId 分组ID
+ */
+ function findSceneByGroupId(groupId) {
+  const scenes = vrPanoramaScene.value.filter((item: { groupId: any }) => item.groupId == groupId);
+  return scenes;
+}
+
+/**
+ * 通过场景ID跳转到指定场景
+ * @param jumpSceneId 场景ID
+ */
+function jumpSceneBySceneId(jumpSceneId:string | number) {
+  if (!jumpSceneId) {
+    return;
+  }
+  let jumpSceneIndex = panoSceneData.value.findIndex(scene => scene.id == jumpSceneId)
+  
+  if(jumpSceneIndex >= 0) {
+    const jumpScene = panoSceneData.value[jumpSceneIndex];
+    handleSceneClick(jumpScene, jumpSceneIndex);
+    return;
+  }
+
+  const jumpScene = vrPanoramaScene.value.find(scene => scene.id == jumpSceneId)
+  console.log('跳转场景', jumpScene)
+  const group = findGroupById(jumpScene.groupId);
+
+  if (!group) {
+    return;
+  }
+  panoFirstGroupSelectIndex.value = group.firstIndex;
+  panoTwoGroupSelectIndex.value = group.twoIndex;
+  panoSceneData.value = findSceneByGroupId(group.foundGroup.id);
+  panoSceneSelectIndex.value = findSceneIndexByGroupAndScene(group.foundGroup.id, jumpSceneId);
+  childrenGroups.value = vrPanoramaGroup.value[group.firstIndex].children;
+  currentSceneImage.value = panoSceneData.value.length > 0 ? panoSceneData.value[0].sceneImage : ''
+  restViewer()
+  initMusic()
+}
+
 //点击分享类型
 function handleShareMobileChoose(type: string) {
   shareMobileChooseType.value = type
@@ -880,7 +974,8 @@ function handerHotMarkerOperate() {
   console.log(currHotMarker.value);
   const marker = currHotMarker.value;
   if (marker.markerType === MarkerType.SCENE_CHANGE) {
-
+    console.log('当前标记', marker)
+    jumpSceneBySceneId(marker.jumpSceneId);
   } else if (marker.markerType === MarkerType.PRE_SCENE) {
     if (panoSceneData.value.length == 0) {
       return;
@@ -917,9 +1012,7 @@ function ModalComponentClosePhone() {
  */
 function initSceneHotMarker() {
   const markers = panoSceneData.value[panoSceneSelectIndex.value]?.markers;
-  console.log('当前热点',markers)
   markers.forEach(item => {
-    console.log(item)
     const mk = setMarker(item);
     markersPlugin.value.addMarker(mk);
     if (!item.showTitle) {
