@@ -2,7 +2,7 @@
 
 ```html
 <template>
-  <div>
+  <div v-if="showModal">
     <div class="modal-container" :style="{ zIndex: zIndex }" v-if="showModal">
       <div class="modal-overlay" v-show="mask" @click="onModalContainerClick"></div>
       <div class="modal" :class="[modalPositionClass]" :style="mergedStyle">
@@ -124,6 +124,13 @@ watch(
     showModal.value = n;
   }
 );
+
+// watch(
+//   () => props.position,
+//   (n) => {
+//     modalPosition.value = n;
+//   }
+// );
 
 const closeModal = () => {
   showModal.value = false;

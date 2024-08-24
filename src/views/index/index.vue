@@ -17,6 +17,11 @@
       :showButtons="true"
       :cancelDisabled="true"
       :confirmDisabled="false"
+      :maskClosable="true"
+      containerClass="aaa"
+      :mask="true"
+      :zIndex="100"
+      :modalStyle = "{ borderBottomRightRadius: '0px', borderBottomLeftRadius: '0px'}"
       @close="ModalComponentClose"
     >
     这是自定义的弹出层内容，可以是任何 HTML 结构。
@@ -47,5 +52,12 @@ function ModalComponentClose() {
 </script>
 
 <style lang="less" scoped>
+.aaa {
+  background-color: aqua !important;
+  // border-top-left-radius: //左上角 
+  // border-top-right-radius: //右上角 
+  // border-bottom-right-radius: //右下角 
+  // border-bottom-left-radius: //左下角 
+}
 
 </style>

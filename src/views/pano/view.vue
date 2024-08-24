@@ -252,18 +252,17 @@
       </div>
     </Modal>
     <!---分享-->
-    <Modal
-      v-model:open="showShare"
-      :mask="sharePopup.mask"
+    <ModalComponent
+      :show="showShare"
       :width="sharePopup.width"
-      :height="sharePopup.height"
-      :closable="true"
-      :footer="null"
-      style="bottom: 0"
+      :position="sharePopup.position"
+      :modalStyle="shareModalStyle"
+      @close="ModalComponentClose"
+      title="分享作品"
     >
-      <div class="share-line" >
+      <!-- <div class="share-line" >
         <div class="popup-title">分享作品</div>
-      </div>
+      </div> -->
       <div class="share-content">
         <div class="share-content-1">
           <div class="share-mobile-qrcode">
@@ -313,7 +312,7 @@
           </div>
         </div>
       </div>
-    </Modal>
+    </ModalComponent>
   </div>
   <!-- 打电话-->
   <!-- <ModalComponent
@@ -397,10 +396,13 @@ const introductionPopup = reactive({
 const shareMobileChooseType = ref('WORK')
 const showShare = ref(false)
 const sharePopup = reactive({
-  mode: 'center',
   width: '50%',
   height: '480px',
-  mask: false,
+  position: 'center'
+})
+const shareModalStyle = ref({
+  borderBottomRightRadius: '5px',
+  borderBottomLeftRadius: '5px'
 })
 const panoLink = ref('')
 const panoIframeLink = ref('')
@@ -433,8 +435,10 @@ onMounted(() => {
   if (isMobile()) {
     introductionPopup.mode = 'bottom'
     introductionPopup.width = '100%'
-    sharePopup.mode = 'bottom'
+    sharePopup.position = 'bottom'
     sharePopup.width = '100%'
+    shareModalStyle.value.borderBottomLeftRadius = '0px';
+    shareModalStyle.value.borderBottomRightRadius = '0px';
   }
   panoLink.value = window.location.href
   panoIframeLink.value =
@@ -447,14 +451,18 @@ onMounted(() => {
       introductionPopup.mode = 'bottom'
       introductionPopup.width = '100%'
 
-      sharePopup.mode = 'bottom'
+      sharePopup.position = 'bottom'
       sharePopup.width = '100%'
+      shareModalStyle.value.borderBottomLeftRadius = '0px';
+      shareModalStyle.value.borderBottomRightRadius = '0px';
     } else {
       introductionPopup.mode = 'center'
       introductionPopup.width = '70%'
 
-      sharePopup.mode = 'center'
+      sharePopup.position = 'center'
       sharePopup.width = '50%'
+      shareModalStyle.value.borderBottomLeftRadius = '5px';
+      shareModalStyle.value.borderBottomRightRadius = '5px';
     }
   }
 })
@@ -635,6 +643,10 @@ function handleSceneClick(item: { sceneImage: string }, index: number) {
 //点击分享类型
 function handleShareMobileChoose(type: string) {
   shareMobileChooseType.value = type
+}
+
+function ModalComponentClose() {
+  showShare.value = false;
 }
 
 async function generateQRCode() {
