@@ -2,7 +2,7 @@
 
 ```html
 <template>
-  <div v-if="showModal">
+  <!-- <div v-if="showModal"> -->
     <div class="modal-container" :style="{ zIndex: zIndex }" v-if="showModal">
       <div class="modal-overlay" v-show="mask" @click="onModalContainerClick"></div>
       <div class="modal" :class="[modalPositionClass]" :style="mergedStyle">
@@ -42,7 +42,7 @@
         </div>
       </div>
     </div>
-  </div>
+  <!-- </div> -->
 </template>
 
 <script lang="ts" setup>
