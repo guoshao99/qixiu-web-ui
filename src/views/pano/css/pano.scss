@@ -479,3 +479,35 @@ $bgc: rgba(
     }
 }
 }
+
+//打电话css
+.contact-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+  }
+  .avatar img {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    margin-top: 10px;
+  }
+  .contact-info {
+    margin-left: 10px;
+  }
+  .image {
+    width: 50px;
+    height: 50px;
+    margin-left: 30px;
+  }
+  .image img {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    margin-top: 10px;
+  }
+}

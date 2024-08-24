@@ -237,10 +237,8 @@
     <Modal
       v-model:open="showIntroduction"
       :mask="introductionPopup.mask"
-      :mode="introductionPopup.mode"
       :width="introductionPopup.width"
       :height="introductionPopup.height"
-      :border-radius="10"
       :closeable="true"
       :footer="null"
     >
@@ -257,10 +255,8 @@
     <Modal
       v-model:open="showShare"
       :mask="sharePopup.mask"
-      :mode="sharePopup.mode"
       :width="sharePopup.width"
       :height="sharePopup.height"
-      :border-radius="10"
       :closable="true"
       :footer="null"
       style="bottom: 0"
@@ -319,6 +315,27 @@
       </div>
     </Modal>
   </div>
+  <!-- 打电话-->
+  <!-- <ModalComponent
+    :show="showModalPhone"
+    title="打电话"
+    :showButtons="false"
+    @close="ModalComponentClosePhone"
+    width="100%"
+  >
+    <div class="contact-container">
+      <div class="avatar">
+        <img :src="avatarImagePath" alt="Avatar">
+      </div>
+      <div class="contact-info">
+        <p>联系人：张三</p>
+        <p>联系号码：1234567890</p>
+      </div>
+      <div class="image">
+        <img :src="avatarImagePath" alt="Image">
+      </div>
+    </div>
+  </ModalComponent> -->
 </template>
 
 <script setup lang="ts">
@@ -327,6 +344,7 @@ import { vrPanoViewApi, vrPanoLikeApi } from '@/api/pano/VrPanoramaApi'
 import { getOneByTypeLogoApi } from '@/api/pano/VrdefaultLogoApi'
 import { usePanoInfoState } from '@/store/modules/pano'
 import { isMobile, isIos } from '@/utils/is'
+import { copyText } from '@/utils/copyTextToClipboard'
 import { Viewer, Cache } from '@photo-sphere-viewer/core'
 import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin'
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
@@ -338,6 +356,7 @@ import localYDLogoUrl from '@/assets/logo-r.png'
 import { useMessage } from '@/hooks/web/useMessage'
 import { Modal } from 'ant-design-vue';
 import { MarkerWay, MarkerType, LinkOpenType } from '@/enums/panoramaEnum';
+import ModalComponent from '@/components/Modal/index.vue';
 
 const { createMessage } = useMessage();
 
@@ -400,6 +419,9 @@ const currHotMarker = ref(null);
 Cache.enabled = true
 Cache.ttl = 300
 Cache.maxItems = 3
+
+const showModalPhone = ref(false);
+import avatarImagePath from '@/assets/images/common/contact-pic.png';
 
 onMounted(() => {
   const route = useRoute();
@@ -646,12 +668,7 @@ async function handleCopyShareLink(type: string) {
     copyData = panoIframeLink.value
   }
   
-  try {
-    await navigator.clipboard.writeText(copyData);
-    createMessage.success('复制成功')
-  } catch (err) {
-    createMessage.error('复制失败')
-  }
+  copyText(copyData);
 }
 
 // 图标点击事件  begin
@@ -659,13 +676,22 @@ function handleLogoOperation() {
   console.log(1)
   let logoOpertion = customLogoConfig.value
   if (logoOpertion.logoClickOperation === 'OPEN_LINK') {
-    console.log(2)
-    if (logoOpertion.linkOpenType === 'NEW_WINDOW') {
-      window.open(logoOpertion.link, '_blank')
-    } else if (logoOpertion.linkOpenType === 'THIS_WINDOW') {
-      window.open(logoOpertion.link, '_self')
-      console.log(3)
-    }
+    handleOpenLink(logoOpertion.linkOpenType, logoOpertion.link);
+  }
+}
+
+/**
+ * 链接跳转
+ * @param type 链接打开类型
+ * @param link 跳转地址
+ */
+function handleOpenLink(type: string, link: string) {
+  if (type === LinkOpenType.NEW_WINDOW) {
+    window.open(link, '_blank')
+  } else if (type === LinkOpenType.THIS_WINDOW) {
+    window.open(link, '_self')
+  } else if (type === LinkOpenType.POPUP_WINDOW) {
+    console.log('弹出层打开链接')
   }
 }
 
@@ -843,9 +869,9 @@ function handerHotMarkerOperate() {
     panoSceneSelectIndex.value = panoSceneSelectIndex.value + 1;
     restViewer();
   } else if (marker.markerType === MarkerType.HYPER_LINK) {
-
+    handleOpenLink(marker.linkOpenMethod, marker.link);
   } else if (marker.markerType === MarkerType.PHONE) {
-
+    window.location.href = 'tel://' + marker.telephone;
   } else if (marker.markerType === MarkerType.TEXT) {
 
   } else if (marker.markerType === MarkerType.ARTICLE) {
@@ -853,6 +879,10 @@ function handerHotMarkerOperate() {
   } else if (marker.markerType === MarkerType.VIDEO) {
 
   }
+}
+
+function ModalComponentClosePhone() {
+  showModalPhone.value = false;
 }
 
 /**
