@@ -1065,7 +1065,7 @@ function setMarker(currMarker: Object) {
     //   border: '1px solid rgb(250 100 0)'
     // },
     scale: {
-      //最小缩放比例，最大缩放比例
+      //最小缩放比例，最大缩放比例 根据缩放级别和/或水平角度偏移配置标记的缩放。这旨在在用户缩放和移动时给标记的大小一种自然的感觉。
       zoom: [currMarker.scale / 100, 1],
     },
     visible: currMarker.visible,
