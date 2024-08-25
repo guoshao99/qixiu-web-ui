@@ -213,7 +213,7 @@
         <div></div>
         <div class="bottom_svgBox_rigth">
           <ul class="bottom_svgBox_icon" :style="'color:' + pageColorConfig?.fontDefaultColor">
-            <li v-show="vrPanoramaSetting.introductionSwitch" @click.stop="handleIntroductionClick">
+            <li v-show="vrPanoramaSetting.introductionSwitch" @click.stop="handleShowContentClick('introduce')">
               <img :src="vrPanoramaSetting.introductionLogo" alt="icon" />
               <div>简介</div>
             </li>
@@ -233,7 +233,7 @@
         </div>
       </div>
     </div>
-    <!---作品简介-->
+    <!---作品简介|文本等内容展示-->
     <ModalComponent
       :show="showIntroduction"
       :width="introductionPopup.width"
@@ -241,14 +241,15 @@
       :modalStyle="introductionModalStyle"
       :showButtons="false"
       @close="ModalComponentClose"
-      title="简介"
+      :title="introductionPopup.title"
+      :maskClosable="true"
     >
       <!-- <div class="line" >
         <div class="popup-title">简介</div>
       </div> -->
       <div class="introduction">
         <div class="introduction-c">
-          <div class="content">{{ vrPanorama.introduction }}</div>
+          <div class="content">{{ introductionPopup.content }}</div>
         </div>
       </div>
     </ModalComponent>
@@ -260,6 +261,7 @@
       :modalStyle="shareModalStyle"
       :showButtons="false"
       @close="ModalComponentClose"
+      :maskClosable="true"
       title="分享作品"
     >
       <!-- <div class="share-line" >
@@ -386,12 +388,14 @@ const currentSceneImage = ref('')
 //底部图标属性
 const showSceneSelect = ref(false)
 const likeCount = ref(0)
-
+//简介，文本相关展示对象
 const showIntroduction = ref(false)
 const introductionPopup = reactive({
   position: 'center',
   width: '70%',
   height: '480px',
+  title: '简介',
+  content: null,
 })
 const introductionModalStyle = ref({
   borderBottomRightRadius: '5px',
@@ -898,6 +902,20 @@ function handleMessageClick() {
   createMessage.info('留言开发中')
 }
 
+/**
+ * 内容弹窗
+ */
+function handleShowContentClick(type: string) {
+  showIntroduction.value = showIntroduction.value ? false : true
+  if (type === 'introduce') {
+    introductionPopup.title = '简介';
+    introductionPopup.content = vrPanorama.value.introduction;
+  } else if (type === 'hot_marker_text') {
+    introductionPopup.title = currHotMarker.value.title;
+    introductionPopup.content = currHotMarker.value.popContent;
+  }
+}
+
 // 图标点击事件  end
 
 // 全景图展示 begin
@@ -996,7 +1014,7 @@ function handerHotMarkerOperate() {
   } else if (marker.markerType === MarkerType.PHONE) {
     window.location.href = 'tel://' + marker.telephone;
   } else if (marker.markerType === MarkerType.TEXT) {
-
+    handleShowContentClick('hot_marker_text');
   } else if (marker.markerType === MarkerType.ARTICLE) {
 
   } else if (marker.markerType === MarkerType.VIDEO) {

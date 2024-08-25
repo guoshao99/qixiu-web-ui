@@ -7,7 +7,7 @@
       <div class="modal-overlay" v-show="mask" @click="onModalContainerClick"></div>
       <div class="modal" :class="[modalPositionClass]" :style="mergedStyle">
         <div class="modal-header">
-          <span>{{ modalTitle }}</span>
+          <span>{{ title }}</span>
           <img v-if="closable"
             @click="closeModal"
             src="../../assets/images/common/close.png"
@@ -115,7 +115,6 @@ const props = defineProps({
 });
 
 const showModal = ref(props.show);
-const modalTitle = ref(props.title);
 const modalPosition = ref(props.position);
 
 watch(
