@@ -1009,7 +1009,7 @@ function handerHotMarkerOperate() {
     console.log('下一个')
     panoSceneSelectIndex.value = panoSceneSelectIndex.value + 1;
     restViewer();
-  } else if (marker.markerType === MarkerType.HYPER_LINK) {
+  } else if (marker.markerType === MarkerType.LINK) {
     handleOpenLink(marker.linkOpenMethod, marker.link);
   } else if (marker.markerType === MarkerType.PHONE) {
     window.location.href = 'tel://' + marker.telephone;

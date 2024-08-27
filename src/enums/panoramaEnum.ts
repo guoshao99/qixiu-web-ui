@@ -26,7 +26,7 @@ export enum MarkerType {
   SCENE_CHANGE = 'SCENE_CHANGE',
   PRE_SCENE = 'PRE_SCENE',
   NEXT_SCENE = 'NEXT_SCENE',
-  HYPER_LINK = 'HYPER_LINK',
+  LINK = 'LINK',
   PHONE = 'PHONE',
   TEXT = 'TEXT',
   ARTICLE = 'ARTICLE',
