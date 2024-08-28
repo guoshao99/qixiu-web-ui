@@ -5,6 +5,7 @@
  * @Date: 2024-07-26 17:18:53
  * @LastEditTime: 2024-07-30 19:14:03
  * @LastEditors: guoshao
+ * @contact info(联系微信|电话): 18175760278
  */
 // declare module '*.vue' {
 //   import { DefineComponent } from 'vue';

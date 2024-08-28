@@ -4,6 +4,7 @@
    @link：https://blog.csdn.net/qq_34523482/article/details/140058675
  * @LastEditTime: 2024-08-09 21:23:36
  * @LastEditors: guoshao
+ * @contact info(联系微信|电话): 18175760278
  */
 import { defineConfig, presetUno, presetAttributify, presetIcons } from 'unocss';
 
