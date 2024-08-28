@@ -317,6 +317,7 @@
         </div>
       </div>
     </ModalComponent>
+    <MyVideo @close="videoClose" :show="videoShow" :src="currHotMarker?.videoUrl" :title="currHotMarker?.title"></MyVideo>
   </div>
   <!-- 打电话-->
   <!-- <ModalComponent
@@ -357,9 +358,9 @@ import QRCode from 'qrcode'
 import localTMLogoUrl from '@/assets/logo.png'
 import localYDLogoUrl from '@/assets/logo-r.png'
 import { useMessage } from '@/hooks/web/useMessage'
-import { Modal } from 'ant-design-vue';
 import { MarkerWay, MarkerType, LinkOpenType } from '@/enums/panoramaEnum';
 import ModalComponent from '@/components/Modal/index.vue';
+import MyVideo from '@/components/MyVideo/index.vue';
 
 const { createMessage } = useMessage();
 
@@ -434,6 +435,8 @@ Cache.maxItems = 3
 
 const showModalPhone = ref(false);
 import avatarImagePath from '@/assets/images/common/contact-pic.png';
+
+const videoShow = ref(false);
 
 onMounted(() => {
   const route = useRoute();
@@ -762,6 +765,10 @@ function ModalComponentClose() {
   showIntroduction.value = false;
 }
 
+function videoClose() {
+  videoShow.value = false;
+}
+
 async function generateQRCode() {
   const qrCodeCanvas = document.createElement('canvas')
   qrCodeCanvas.width = 240
@@ -1018,7 +1025,12 @@ function handerHotMarkerOperate() {
   } else if (marker.markerType === MarkerType.ARTICLE) {
 
   } else if (marker.markerType === MarkerType.VIDEO) {
-
+    console.log(currHotMarker.videoUrl)
+    if(!marker.videoUrl) {
+      createMessage.error('视频不存在');
+      return;
+    }
+    videoShow.value = true;
   }
 }
 

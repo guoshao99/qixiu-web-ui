@@ -1,6 +1,4 @@
-以下是在现有模态框组件基础上增加遮罩层并实现点击遮罩层关闭模态框的方法：
 
-```html
 <template>
   <!-- <div v-if="showModal"> -->
     <div class="modal-container" :style="{ zIndex: zIndex }" v-if="showModal">
