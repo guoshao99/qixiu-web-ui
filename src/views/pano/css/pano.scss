@@ -91,6 +91,14 @@ $bgc: rgba(
     @include flex();
   }
 
+  .bottom_imgBox span{
+    font-size: 14px;
+  }
+  
+  .group-font-size{
+    font-size: 16px;
+  }
+
   .pano_bottom_imgBox {
     div {
       margin: 5px;
@@ -153,6 +161,14 @@ $bgc: rgba(
   }
 }
 
+@media (max-width:750px) {
+  .pano_bottom .pano_bottom_imgBox div img {
+    max-width: 60px;
+  }
+  .group-font-size {
+    font-size: 14px !important;
+  }
+}
 .pano_top_icon li{
   list-style-type: none;
 }
@@ -175,6 +191,8 @@ $bgc: rgba(
   // padding: 12px;
   .content {
     color: #000000;
+    word-wrap: break-word;
+    word-break: break-all;
   }
 }
 

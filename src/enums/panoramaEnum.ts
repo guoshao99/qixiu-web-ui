@@ -33,3 +33,13 @@ export enum MarkerType {
   VIDEO = 'VIDEO',
   NO_OPERATE = 'NO_OPERATE',
 }
+
+/**
+ * 模态框打开类型
+ */
+export enum ModalOpenType {
+  INTRODUCTION = 'INTRODUCTION',
+  SHARE_WORKS = 'SHARE_WORKS',
+  MARKER_ARTICLE = 'MARKER_ARTICLE',
+  MARKER_TEXT = 'MARKER_TEXT',
+}

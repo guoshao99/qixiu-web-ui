@@ -169,7 +169,7 @@
             v-for="(item, index) in childrenGroups"
             :key="index"
             :class="index == panoTwoGroupSelectIndex ? 'Check' : ''"
-            class="pd_5"
+            class="pd_5 group-font-size"
             :style="
               'color: ' +
               pageColorConfig.fontDefaultColor +
@@ -186,7 +186,7 @@
           <div
             v-for="(item, index) in panoramaData.vrPanoramaGroup"
             :key="index"
-            class="pd_5"
+            class="pd_5 group-font-size"
             :style="
               'color: ' +
               pageColorConfig.fontDefaultColor +
@@ -213,11 +213,11 @@
         <div></div>
         <div class="bottom_svgBox_rigth">
           <ul class="bottom_svgBox_icon" :style="'color:' + pageColorConfig?.fontDefaultColor">
-            <li v-show="vrPanoramaSetting.introductionSwitch" @click.stop="handleShowContentClick('introduce')">
+            <li v-show="vrPanoramaSetting.introductionSwitch" @click.stop="handleShowContentClick(ModalOpenType.INTRODUCTION)">
               <img :src="vrPanoramaSetting.introductionLogo" alt="icon" />
               <div>简介</div>
             </li>
-            <li v-show="vrPanoramaSetting.shareSwitch" @click.stop="handleShareClick">
+            <li v-show="vrPanoramaSetting.shareSwitch" @click.stop="handleShowContentClick(ModalOpenType.SHARE_WORKS)">
               <img :src="vrPanoramaSetting.shareLogo" alt="icon" />
               <div>分享</div>
             </li>
@@ -235,39 +235,27 @@
     </div>
     <!---作品简介|文本等内容展示-->
     <ModalComponent
-      :show="showIntroduction"
-      :width="introductionPopup.width"
-      :position="introductionPopup.position"
-      :modalStyle="introductionModalStyle"
+      :show="showModalComponent"
+      :width="modalComponentPopup.width"
+      :position="modalComponentPopup.position"
+      :modalStyle="modalComponentStyle"
       :showButtons="false"
       @close="ModalComponentClose"
-      :title="introductionPopup.title"
+      :title="modalComponentPopup.title"
       :maskClosable="true"
     >
-      <!-- <div class="line" >
-        <div class="popup-title">简介</div>
-      </div> -->
-      <div class="introduction">
+      <div class="introduction" v-if="modalComponentPopup.modalType === ModalOpenType.INTRODUCTION 
+      || modalComponentPopup.modalType === ModalOpenType.MARKER_TEXT">
         <div class="introduction-c">
-          <div class="content">{{ introductionPopup.content }}</div>
+          <div class="content">{{ modalComponentPopup.content }}</div>
         </div>
       </div>
-    </ModalComponent>
-    <!---分享-->
-    <ModalComponent
-      :show="showShare"
-      :width="sharePopup.width"
-      :position="sharePopup.position"
-      :modalStyle="shareModalStyle"
-      :showButtons="false"
-      @close="ModalComponentClose"
-      :maskClosable="true"
-      title="分享作品"
-    >
-      <!-- <div class="share-line" >
-        <div class="popup-title">分享作品</div>
-      </div> -->
-      <div class="share-content">
+      <div class="introduction" v-if="modalComponentPopup.modalType === ModalOpenType.MARKER_ARTICLE">
+        <div class="introduction-c">
+          <div class="content" v-html="modalComponentPopup.content"></div>
+        </div>
+      </div>
+      <div class="share-content" v-if="modalComponentPopup.modalType === ModalOpenType.SHARE_WORKS">
         <div class="share-content-1">
           <div class="share-mobile-qrcode">
             <div class="share-mobile-choose">
@@ -358,7 +346,7 @@ import QRCode from 'qrcode'
 import localTMLogoUrl from '@/assets/logo.png'
 import localYDLogoUrl from '@/assets/logo-r.png'
 import { useMessage } from '@/hooks/web/useMessage'
-import { MarkerWay, MarkerType, LinkOpenType } from '@/enums/panoramaEnum';
+import { MarkerWay, MarkerType, LinkOpenType, ModalOpenType } from '@/enums/panoramaEnum';
 import ModalComponent from '@/components/Modal/index.vue';
 import MyVideo from '@/components/MyVideo/index.vue';
 
@@ -390,31 +378,22 @@ const currentSceneImage = ref('')
 const showSceneSelect = ref(false)
 const likeCount = ref(0)
 //简介，文本相关展示对象
-const showIntroduction = ref(false)
-const introductionPopup = reactive({
+const showModalComponent = ref(false)
+const modalComponentPopup = reactive({
   position: 'center',
   width: '70%',
-  height: '480px',
+  height: '500px',
   title: '简介',
   content: null,
+  modalType: null,
 })
-const introductionModalStyle = ref({
+const modalComponentStyle = ref({
   borderBottomRightRadius: '5px',
   borderBottomLeftRadius: '5px'
 })
 
 //枚举 作品：WORK  场景：SCENE
 const shareMobileChooseType = ref('WORK')
-const showShare = ref(false)
-const sharePopup = reactive({
-  width: '50%',
-  height: '480px',
-  position: 'center'
-})
-const shareModalStyle = ref({
-  borderBottomRightRadius: '5px',
-  borderBottomLeftRadius: '5px'
-})
 const panoLink = ref('')
 const panoIframeLink = ref('')
 const shareQRCodeImage = ref('')
@@ -441,19 +420,14 @@ const videoShow = ref(false);
 onMounted(() => {
   const route = useRoute();
   recordId.value = route.params.recordId;
-  console.log(route.query.recordId);
 
   initData()
 
   if (isMobile()) {
-    introductionPopup.position = 'bottom'
-    introductionPopup.width = '100%'
-    sharePopup.position = 'bottom'
-    sharePopup.width = '100%'
-    shareModalStyle.value.borderBottomLeftRadius = '0px';
-    shareModalStyle.value.borderBottomRightRadius = '0px';
-    introductionModalStyle.value.borderBottomLeftRadius = '0px';
-    introductionModalStyle.value.borderBottomRightRadius = '0px';
+    modalComponentPopup.position = 'bottom'
+    modalComponentPopup.width = '100%'
+    modalComponentStyle.value.borderBottomLeftRadius = '0px';
+    modalComponentStyle.value.borderBottomRightRadius = '0px';
   }
   panoLink.value = window.location.href
   panoIframeLink.value =
@@ -463,27 +437,17 @@ onMounted(() => {
 onMounted(() => {
   window.onresize = () => {
     if (isMobile()) {
-      introductionPopup.position = 'bottom'
-      introductionPopup.width = '100%'
+      modalComponentPopup.position = 'bottom'
+      modalComponentPopup.width = '100%'
 
-      sharePopup.position = 'bottom'
-      sharePopup.width = '100%'
-      shareModalStyle.value.borderBottomLeftRadius = '0px';
-      shareModalStyle.value.borderBottomRightRadius = '0px';
-
-      introductionModalStyle.value.borderBottomLeftRadius = '0px';
-      introductionModalStyle.value.borderBottomRightRadius = '0px';
+      modalComponentStyle.value.borderBottomLeftRadius = '0px';
+      modalComponentStyle.value.borderBottomRightRadius = '0px';
     } else {
-      introductionPopup.position = 'center'
-      introductionPopup.width = '70%'
+      modalComponentPopup.position = 'center'
+      modalComponentPopup.width = '70%'
 
-      sharePopup.position = 'center'
-      sharePopup.width = '50%'
-      shareModalStyle.value.borderBottomLeftRadius = '5px';
-      shareModalStyle.value.borderBottomRightRadius = '5px';
-
-      introductionModalStyle.value.borderBottomLeftRadius = '5px';
-      introductionModalStyle.value.borderBottomRightRadius = '5px';
+      modalComponentStyle.value.borderBottomLeftRadius = '5px';
+      modalComponentStyle.value.borderBottomRightRadius = '5px';
     }
   }
 })
@@ -576,25 +540,21 @@ function initMusic() {
 
     // 开始播放事件监听
     innerAudioContext.addEventListener('play', () => {
-      console.log('开始播放');
       musicIsPlay.value = true
     });
 
     // 暂停事件监听
     innerAudioContext.addEventListener('pause', () => {
-      console.log('暂停播放');
       musicIsPlay.value = false
     });
 
     // 播放错误事件监听
     innerAudioContext.addEventListener('error', () => {
-      console.log('播放错误');
       musicIsPlay.value = false
     });
 
     // 停止播放事件监听
     innerAudioContext.addEventListener('ended', () => {
-      console.log('停止播放');
       musicIsPlay.value = false
     });
   } else {
@@ -603,7 +563,6 @@ function initMusic() {
 }
 
 document.addEventListener('click', function (event) {
-  // console.log('页面被点击了')
   //没有播放则点击任何一处无事件地方都进播放
   if (innerAudioContext && innerAudioContext.paused && innerAudioContext.src) {
     innerAudioContext.play()
@@ -739,7 +698,6 @@ function jumpSceneBySceneId(jumpSceneId:string | number) {
   }
 
   const jumpScene = vrPanoramaScene.value.find(scene => scene.id == jumpSceneId)
-  console.log('跳转场景', jumpScene)
   const group = findGroupById(jumpScene.groupId);
 
   if (!group) {
@@ -761,8 +719,7 @@ function handleShareMobileChoose(type: string) {
 }
 
 function ModalComponentClose() {
-  showShare.value = false;
-  showIntroduction.value = false;
+  showModalComponent.value = false;
 }
 
 function videoClose() {
@@ -805,7 +762,6 @@ async function handleCopyShareLink(type: string) {
 
 // 图标点击事件  begin
 function handleLogoOperation() {
-  console.log(1)
   let logoOpertion = customLogoConfig.value
   if (logoOpertion.logoClickOperation === 'OPEN_LINK') {
     handleOpenLink(logoOpertion.linkOpenType, logoOpertion.link);
@@ -885,18 +841,8 @@ function handleShowSceneClick() {
   showSceneSelect.value = showSceneSelect.value ? false : true
 }
 
-function handleIntroductionClick() {
-  showIntroduction.value = showIntroduction.value ? false : true
-}
-
-function handleShareClick() {
-  showShare.value = true
-  generateQRCode()
-}
-
 async function handleLikeClick() {
   const result = await vrPanoLikeApi(recordId.value)
-  console.log(result)
   if (result.code === 200) {
     createMessage.success('点赞成功')
     likeCount.value = likeCount.value + 1
@@ -913,13 +859,20 @@ function handleMessageClick() {
  * 内容弹窗
  */
 function handleShowContentClick(type: string) {
-  showIntroduction.value = showIntroduction.value ? false : true
-  if (type === 'introduce') {
-    introductionPopup.title = '简介';
-    introductionPopup.content = vrPanorama.value.introduction;
-  } else if (type === 'hot_marker_text') {
-    introductionPopup.title = currHotMarker.value.title;
-    introductionPopup.content = currHotMarker.value.popContent;
+  modalComponentPopup.modalType = type;
+  showModalComponent.value = showModalComponent.value ? false : true
+  if (type === ModalOpenType.INTRODUCTION) {
+    modalComponentPopup.title = '简介';
+    modalComponentPopup.content = vrPanorama.value.introduction;
+  }  else if (type === ModalOpenType.SHARE_WORKS) {
+    modalComponentPopup.title = '分享作品'
+    generateQRCode();
+  } else if (type === ModalOpenType.MARKER_TEXT) {
+    modalComponentPopup.title = currHotMarker.value.title;
+    modalComponentPopup.content = currHotMarker.value.popContent;
+  } else if (type === ModalOpenType.MARKER_ARTICLE) {
+    modalComponentPopup.title = currHotMarker.value.articleTitle;
+    modalComponentPopup.content = currHotMarker.value.popContent;
   }
 }
 
@@ -997,10 +950,8 @@ function panoramaEventListener() {
  * 点击热点标记事件
  */
 function handerHotMarkerOperate() {
-  console.log(currHotMarker.value);
   const marker = currHotMarker.value;
   if (marker.markerType === MarkerType.SCENE_CHANGE) {
-    console.log('当前标记', marker)
     jumpSceneBySceneId(marker.jumpSceneId);
   } else if (marker.markerType === MarkerType.PRE_SCENE) {
     if (panoSceneData.value.length == 0) {
@@ -1013,7 +964,6 @@ function handerHotMarkerOperate() {
     if (panoSceneSelectIndex.value + 1 == panoSceneData.value.length) {
       return;
     }
-    console.log('下一个')
     panoSceneSelectIndex.value = panoSceneSelectIndex.value + 1;
     restViewer();
   } else if (marker.markerType === MarkerType.LINK) {
@@ -1021,11 +971,10 @@ function handerHotMarkerOperate() {
   } else if (marker.markerType === MarkerType.PHONE) {
     window.location.href = 'tel://' + marker.telephone;
   } else if (marker.markerType === MarkerType.TEXT) {
-    handleShowContentClick('hot_marker_text');
+    handleShowContentClick(ModalOpenType.MARKER_TEXT);
   } else if (marker.markerType === MarkerType.ARTICLE) {
-
+    handleShowContentClick(ModalOpenType.MARKER_ARTICLE);
   } else if (marker.markerType === MarkerType.VIDEO) {
-    console.log(currHotMarker.videoUrl)
     if(!marker.videoUrl) {
       createMessage.error('视频不存在');
       return;
