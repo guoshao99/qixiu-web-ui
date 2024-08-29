@@ -960,6 +960,8 @@ function handerHotMarkerOperate() {
     if (panoSceneSelectIndex.value == 0) {
       return;
     }
+    panoSceneSelectIndex.value = panoSceneSelectIndex.value - 1;
+    restViewer();
   } else if (marker.markerType === MarkerType.NEXT_SCENE) {
     if (panoSceneSelectIndex.value + 1 == panoSceneData.value.length) {
       return;
