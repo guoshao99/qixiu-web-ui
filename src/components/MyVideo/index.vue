@@ -17,7 +17,13 @@
       <div class="video-title xgy-videoqrg">
         <div class="xgy-video-title">{{ title }}</div>
       </div>
-      <video class="xgy-videotag" :autoplay="autoplay" controls preload="auto" :src="src"
+      <video class="xgy-videotag" :autoplay="autoplay" poster="" controls="" preload="auto" :src="src"
+        muted  
+        x5-video-player-fullscreen="true"
+        webkit-playsinline="true"
+        x-webkit-airplay="true"
+        playsinline="true"
+        x5-playsinline=""
         controlslist="nodownload noremoteplayback"></video>
     </div>
   </div>
@@ -160,6 +166,12 @@ const closeVideo = () => {
   transform: translate(-50%, -50%)
 }
 
+@media (max-width:750px) {
+  .xgy-videotag {
+    max-height: 400px;
+    max-width: 300px;
+  }
+}
 
 @media (max-width: 1024px) {
   .close-t {
@@ -174,16 +186,9 @@ const closeVideo = () => {
   }
 }
 
-@media (max-width: 1000px) {
-  .xgy-videotag {
-    max-height: 80vh;
-    max-width: 100vw
-  }
-}
-
 @media (max-width: 1024px) {
   .xgy-videotag {
-    max-height: 80vh;
+    max-height: 70vh;
     max-width: 100vw
   }
 }
