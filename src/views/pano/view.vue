@@ -885,8 +885,10 @@ function initPanoramaViewer() {
     return;
   }
 
+  //获取图片的前缀和名称
   const lastSlashIndex = sceneInfo.sceneImage.lastIndexOf('/');
   const panoCutBase = sceneInfo.sceneImage.slice(0, lastSlashIndex);
+  const panoBaseImage = sceneInfo.sceneImage.slice(lastSlashIndex, sceneInfo.sceneImage.length);
 
   viewer = new Viewer({
     container: document.querySelector('#panoramaViewer'),
@@ -900,7 +902,7 @@ function initPanoramaViewer() {
       width: sceneInfo.width,
       cols: sceneInfo.cols,
       rows: sceneInfo.rows,
-      baseUrl: sceneInfo.previewUrl,
+      baseUrl: `${panoCutBase}${panoBaseImage}`,
       tileUrl: (col, row) => {
         return `${panoCutBase}/piece_${row}_${col}.jpg`;
       },
@@ -919,14 +921,14 @@ function initPanoramaViewer() {
       webglError: '您的浏览器似乎不支持WebGL',
     },
     plugins: [
-      // [
-      //   AutorotatePlugin,
-      //   {
-      //     autostartDelay: 2000,
-      //     autorotatePitch: '1deg',
-      //     autorotateSpeed: '0.5rpm',
-      //   },
-      // ],
+      [
+        AutorotatePlugin,
+        {
+          autostartDelay: 2000,
+          autorotatePitch: '1deg',
+          autorotateSpeed: '0.5rpm',
+        },
+      ],
       [
         MarkersPlugin,
         {
