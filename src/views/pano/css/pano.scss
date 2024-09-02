@@ -124,6 +124,9 @@ $bgc: rgba(
 
       img {
         max-width: 80px;
+        max-height: 80px;
+        height: 80px;
+        width: 80px;
       }
     }
   }
@@ -164,6 +167,7 @@ $bgc: rgba(
 @media (max-width:750px) {
   .pano_bottom .pano_bottom_imgBox div img {
     max-width: 60px;
+    max-height: 60px;
   }
   .group-font-size {
     font-size: 14px !important;

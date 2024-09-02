@@ -1,7 +1,7 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <div class="pano">
-    <div v-show="currentSceneImage" id="panoramaViewer" class="pano_canvas"></div>
+    <div v-show="panoSceneData?.length > 0" id="panoramaViewer" class="pano_canvas"></div>
     <div class="pano_top mt-20">
       <div class="pano_top_left">
         <div class="pano_top_title" :style="'color:' + pageColorConfig?.fontDefaultColor">
@@ -338,6 +338,7 @@ import { usePanoInfoState } from '@/store/modules/pano'
 import { isMobile, isIos } from '@/utils/is'
 import { copyText } from '@/utils/copyTextToClipboard'
 import { Viewer, Cache } from '@photo-sphere-viewer/core'
+import { EquirectangularTilesAdapter } from '@photo-sphere-viewer/equirectangular-tiles-adapter';
 import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin'
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import '@photo-sphere-viewer/core/index.css'
@@ -371,8 +372,6 @@ const panoTwoGroupSelectIndex = ref(0)
 
 const panoSceneData = ref([])
 const panoSceneSelectIndex = ref(0)
-
-const currentSceneImage = ref('')
 
 //底部图标属性
 const showSceneSelect = ref(false)
@@ -483,7 +482,6 @@ async function initData() {
       groupId = data.vrPanoramaGroup[0].id
     }
     panoSceneData.value = data.vrPanoramaScene.filter((item: { groupId: any }) => item.groupId == groupId)
-    currentSceneImage.value = panoSceneData.value[0].sceneImage
   }
 
   //设置网页标题
@@ -609,7 +607,6 @@ function handleGroupClick(item: object, index: number) {
 
   //处理全景业务
   panoSceneSelectIndex.value = 0
-  currentSceneImage.value = panoSceneData.value.length > 0 ? panoSceneData.value[0].sceneImage : ''
   
   restViewer()
   initMusic()
@@ -655,7 +652,6 @@ function handleSceneClick(item: { sceneImage: string }, index: number) {
     return
   }
   panoSceneSelectIndex.value = index
-  currentSceneImage.value = item.sceneImage
   viewerDestroy()
   initPanoramaViewer()
   initMusic()
@@ -708,7 +704,6 @@ function jumpSceneBySceneId(jumpSceneId:string | number) {
   panoSceneData.value = findSceneByGroupId(group.foundGroup.id);
   panoSceneSelectIndex.value = findSceneIndexByGroupAndScene(group.foundGroup.id, jumpSceneId);
   childrenGroups.value = vrPanoramaGroup.value[group.firstIndex].children;
-  currentSceneImage.value = panoSceneData.value.length > 0 ? panoSceneData.value[0].sceneImage : ''
   restViewer()
   initMusic()
 }
@@ -880,9 +875,36 @@ function handleShowContentClick(type: string) {
 
 // 全景图展示 begin
 function initPanoramaViewer() {
+  let sceneInfo = null;
+  if (panoSceneData.value.length > 0) {
+    sceneInfo = panoSceneData.value[panoSceneSelectIndex.value];
+  }
+
+  if (!sceneInfo) {
+    // createMessage.error('获取场景信息失败');
+    return;
+  }
+
+  const lastSlashIndex = sceneInfo.sceneImage.lastIndexOf('/');
+  const panoCutBase = sceneInfo.sceneImage.slice(0, lastSlashIndex);
+
   viewer = new Viewer({
     container: document.querySelector('#panoramaViewer'),
-    panorama: currentSceneImage.value,
+    adapter: [
+      EquirectangularTilesAdapter,
+      {
+        baseBlur: true,
+        interpolateBackground: true,
+    }],
+    panorama: {
+      width: sceneInfo.width,
+      cols: sceneInfo.cols,
+      rows: sceneInfo.rows,
+      baseUrl: sceneInfo.previewUrl,
+      tileUrl: (col, row) => {
+        return `${panoCutBase}/piece_${row}_${col}.jpg`;
+      },
+    },
     // panorama: 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/666eea2aa17940a71ec36ee8.jpg',
     // caption: 'Parc national du Mercantour <b>&copy; Damien Sorel</b>',
     minFov: 30,
