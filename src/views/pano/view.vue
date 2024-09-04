@@ -337,7 +337,7 @@ import { getOneByTypeLogoApi } from '@/api/pano/VrdefaultLogoApi'
 import { usePanoInfoState } from '@/store/modules/pano'
 import { isMobile, isIos } from '@/utils/is'
 import { copyText } from '@/utils/copyTextToClipboard'
-import { Viewer, Cache } from '@photo-sphere-viewer/core'
+import { Viewer, Cache, utils } from '@photo-sphere-viewer/core'
 import { EquirectangularTilesAdapter } from '@photo-sphere-viewer/equirectangular-tiles-adapter';
 import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin'
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
@@ -406,6 +406,7 @@ let isWithMusic = ref(false)
 //全景viewer 实例
 let viewer: Viewer | null = null
 let markersPlugin = ref(null);
+const autorotate = ref(null);
 const currHotMarker = ref(null);
 Cache.enabled = true
 Cache.ttl = 300
@@ -874,6 +875,51 @@ function handleShowContentClick(type: string) {
 // 图标点击事件  end
 
 // 全景图展示 begin
+
+let isInitPano = true;
+let animatedValues = {
+  pitch: { start: -Math.PI / 2, end: 0 },
+  yaw: { start: Math.PI / 2, end: 0 },
+  zoom: { start: 0, end: 50 },
+  maxFov: { start: 90, end: 90 },
+  fisheye: { start: 2, end: 0 },
+};
+
+const defaultPanoValues = {
+  pitch: { start: 0, end: 0 },
+  yaw: { start: 0, end: 0 },
+  zoom: { start: 50, end: 50 },
+  maxFov: { start: 90, end: 90 },
+  fisheye: { start: 1, end: 0 },
+};
+
+let panoValues = { ...animatedValues };
+
+function intro(pitch, yaw) {
+  autorotate.value.stop();
+  new utils.Animation({
+    properties: {
+      ...panoValues,
+      pitch: { start: panoValues.pitch.start, end: pitch },
+      yaw: { start: panoValues.yaw.start, end: yaw },
+    },
+    duration: 2000,
+    easing: 'inOutQuad',
+    onTick: (properties) => {
+      viewer.setOptions({
+        fisheye: properties.fisheye,
+        maxFov: properties.maxFov,
+      });
+      viewer.rotate({ yaw: properties.yaw, pitch: properties.pitch });
+      viewer.zoom(properties.zoom);
+    },
+  }).then(() => {
+    autorotate.value.start();
+    isInitPano = false;
+    panoValues = defaultPanoValues;
+  });
+}
+
 function initPanoramaViewer() {
   let sceneInfo = null;
   if (panoSceneData.value.length > 0) {
@@ -909,8 +955,11 @@ function initPanoramaViewer() {
     },
     // panorama: 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/666eea2aa17940a71ec36ee8.jpg',
     // caption: 'Parc national du Mercantour <b>&copy; Damien Sorel</b>',
-    minFov: 30,
-    maxFov: 90,
+    defaultPitch: panoValues.pitch.start,
+    defaultYaw: panoValues.yaw.start,
+    defaultZoomLvl: panoValues.zoom.start,
+    maxFov: panoValues.maxFov.start,
+    fisheye: panoValues.fisheye.start,
     touchmoveTwoFingers: false,
     mousewheelCtrlKey: false, //无需ctrl + 鼠标滚动缩放
     navbar: false,
@@ -924,7 +973,7 @@ function initPanoramaViewer() {
       [
         AutorotatePlugin,
         {
-          autostartDelay: 2000,
+          autostartDelay: null,
           autorotatePitch: '1deg',
           autorotateSpeed: '0.5rpm',
         },
@@ -940,6 +989,7 @@ function initPanoramaViewer() {
     ],
   })
   markersPlugin.value = viewer.getPlugin(MarkersPlugin);
+  autorotate.value = viewer.getPlugin(AutorotatePlugin);
   panoramaEventListener()
 }
 function panoramaEventListener() {
@@ -957,6 +1007,13 @@ function panoramaEventListener() {
   viewer.addEventListener(
     'ready',
     () => {
+      setTimeout(() => {
+        if (isInitPano) {
+          intro(panoValues.pitch.end, panoValues.pitch.end);
+        } else {
+          autorotate.value.start();
+        }
+      }, 1000);
       initSceneHotMarker();
     },
     { once: true },
