@@ -1,8 +1,10 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <div class="pano">
-    <div class="notice-container">
-       <div class="notice-text">这个是测试字幕这个是测试字幕这个是测试字幕这个是测试字幕这个是测试字幕这个是测试字幕这个是测试字幕这AAAAAAA</div>
+    <div class="notice-container" v-if="panoSceneData[panoSceneSelectIndex]?.showCaptions">
+       <div class="notice-text">
+        {{ panoSceneData[panoSceneSelectIndex].captions || panoSceneData[panoSceneSelectIndex].sceneName }}
+       </div>
     </div>
     <div v-show="panoSceneData?.length > 0" id="panoramaViewer" class="pano_canvas"></div>
     <div class="pano_top mt-35">
