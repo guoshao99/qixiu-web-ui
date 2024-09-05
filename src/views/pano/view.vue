@@ -885,6 +885,7 @@ let animatedValues = {
   zoom: { start: 0, end: 50 },
   maxFov: { start: 90, end: 90 },
   fisheye: { start: 2, end: 0 },
+  autostartDelay: null,
 };
 
 const defaultPanoValues = {
@@ -893,12 +894,12 @@ const defaultPanoValues = {
   zoom: { start: 50, end: 50 },
   maxFov: { start: 90, end: 90 },
   fisheye: { start: 1, end: 0 },
+  autostartDelay: 2000,
 };
 
 let panoValues = { ...animatedValues };
 
 function intro(pitch, yaw) {
-  autorotate.value.stop();
   new utils.Animation({
     properties: {
       ...panoValues,
@@ -916,7 +917,6 @@ function intro(pitch, yaw) {
       viewer.zoom(properties.zoom);
     },
   }).then(() => {
-    autorotate.value.start();
     isInitPano = false;
     panoValues = defaultPanoValues;
   });
@@ -975,7 +975,7 @@ function initPanoramaViewer() {
       [
         AutorotatePlugin,
         {
-          autostartDelay: null,
+          autostartDelay: 5000,
           autorotatePitch: '1deg',
           autorotateSpeed: '0.5rpm',
         },
@@ -1012,8 +1012,6 @@ function panoramaEventListener() {
       setTimeout(() => {
         if (isInitPano) {
           intro(panoValues.pitch.end, panoValues.pitch.end);
-        } else {
-          autorotate.value.start();
         }
       }, 1000);
       initSceneHotMarker();
