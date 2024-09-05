@@ -2,7 +2,7 @@
 <template>
   <div class="pano">
     <div class="notice-container" v-if="panoSceneData[panoSceneSelectIndex]?.showCaptions">
-       <div class="notice-text">
+       <div class="notice-text" :style="noticeTextStyle">
         {{ panoSceneData[panoSceneSelectIndex].captions || panoSceneData[panoSceneSelectIndex].sceneName }}
        </div>
     </div>
@@ -421,6 +421,7 @@ const showModalPhone = ref(false);
 import avatarImagePath from '@/assets/images/common/contact-pic.png';
 
 const videoShow = ref(false);
+const noticeTextStyle = ref(null);
 
 onMounted(() => {
   const route = useRoute();
@@ -492,6 +493,14 @@ async function initData() {
 
   //设置网页标题
   document.title = vrPanorama?.value.title;
+  
+  //计算顶部字幕滚动的秒数
+  if (panoSceneData.value[panoSceneSelectIndex.value]?.showCaptions) {
+    const captionsLength = panoSceneData.value[panoSceneSelectIndex.value]?.captions?.length;
+    const second = Math.max(30, 10 + captionsLength / 5);
+    noticeTextStyle.value = {'animation-duration': second + 's'};
+  }
+  
 
   setLogo()
 
