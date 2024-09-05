@@ -1,8 +1,11 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <div class="pano">
+    <div class="notice-container">
+       <div class="notice-text">这个是测试字幕这个是测试字幕这个是测试字幕这个是测试字幕这个是测试字幕这个是测试字幕这个是测试字幕这AAAAAAA</div>
+    </div>
     <div v-show="panoSceneData?.length > 0" id="panoramaViewer" class="pano_canvas"></div>
-    <div class="pano_top mt-20">
+    <div class="pano_top mt-35">
       <div class="pano_top_left">
         <div class="pano_top_title" :style="'color:' + pageColorConfig?.fontDefaultColor">
           <span v-show="vrPanoramaSetting.showCreatorNickname">创作者: {{ vrPanorama?.author }}</span
@@ -520,7 +523,6 @@ function initMusic() {
   if (innerAudioContext) {
     try {
       innerAudioContext.pause()
-      innerAudioContext.destroy()
       innerAudioContext = null
     } catch (e) {
       console.log('bgm error')
@@ -928,6 +930,7 @@ function initPanoramaViewer() {
 
   if (!sceneInfo) {
     // createMessage.error('获取场景信息失败');
+    viewer = null;
     return;
   }
 
@@ -942,7 +945,6 @@ function initPanoramaViewer() {
       EquirectangularTilesAdapter,
       {
         baseBlur: true,
-        interpolateBackground: true,
     }],
     panorama: {
       width: sceneInfo.width,
