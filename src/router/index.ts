@@ -24,6 +24,11 @@ const routes: RouteRecordRaw[] = [
     name: '星光云全景',
   },
   {
+    path: '/album/view/:recordId',
+    component: () => import('@/views/album/view.vue'),
+    name: '星光云电子画册',
+  },
+  {
     path: '/:pathMatch(.*)*',
     redirect: '/404',
   },

@@ -1,0 +1,341 @@
+﻿
+
+.tmpContainer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #333;
+}
+
+.bookContainer {
+    // position: absolute !important;
+    // top: 50% !important;
+    // left: 50% !important;
+    // transform: translate(-50%, -50%) !important;
+}
+
+.flip_button_left {
+    position: absolute;
+    cursor: pointer;
+    right: auto;
+    z-index: 10;
+}
+
+/* CSS */
+.centered {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+.flip_button_right {
+    position: absolute;
+    cursor: pointer;
+    left: auto;
+    z-index: 10;
+}
+
+.flip_button_first {
+    position: absolute;
+    cursor: pointer;
+    right: auto;
+    z-index: 10;
+    opacity: .2;
+}
+
+.flip_button_last {
+    position: absolute;
+    cursor: pointer;
+    left: auto;
+    opacity: .2;
+    z-index: 10;
+}
+
+.toolbar_head {
+    position: absolute;
+    width: 100px;
+    height: 82px;
+    top: 70px;
+    left: 0;
+    z-index: 1000;
+}
+
+.toolbar_head .btn {
+    cursor: pointer;
+    width: 48px;
+    display: inline-block;
+    margin-left: 20px;
+    position: relative;
+    padding-left: 40px;
+    font-size: 14px;
+    top: 0;
+    height: 32px;
+    line-height: 32px;
+    vertical-align: middle;
+    background: #fff;
+}
+
+.toolbar_head .btn img {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: 8px;
+    left: 20px;
+}
+
+.toolbar_head .btn:hover {
+    opacity: .8;
+}
+
+.neat_menu .slider {
+    position: absolute;
+    cursor: pointer;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: hsla(0, 0%, 100%, 0.4);
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+
+
+.topRightBar {
+    z-index: 99;
+    position: absolute;
+    right: 12px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topRightButton {
+    z-index: 99;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topRightBar .topRightButton {
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: initial;
+    top: initial;
+    right: initial;
+}
+
+.fbToolBar .topRightButton {
+    top: initial;
+    right: 12px;
+    height: 100%;
+}
+
+.fbTopBar .topRightButton {
+    top: initial;
+    right: 12px;
+    height: 100%;
+}
+
+
+.fbTopBar {
+    position: absolute;
+    overflow: hidden;
+    z-index: 99;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 46px;
+}
+
+.fbTopBar .button {
+    position: static;
+    display: inline;
+    width: 42px;
+    height: 46px;
+}
+
+.fbTopBar .button img {
+    width: 22px;
+    height: 22px;
+    margin-left: 10px;
+    margin-top: 12px;
+}
+
+.fbTopBar .button span {
+    display: none;
+}
+
+.fbToolBar {
+    position: absolute;
+    overflow: hidden;
+    z-index: 99;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 46px;
+}
+
+.pageNumber {
+    position: absolute;
+}
+
+.pageNumber input {
+    top: 0;
+    border: transparent;
+    text-align: center;
+    vertical-align: top;
+    height: 25px;
+    line-height: 27px;
+    font-family: Arial;
+}
+
+.pageNumber input:focus {
+    outline: none;
+}
+
+.logoBar {
+    position: absolute;
+    left: 5px;
+    top: 0;
+    height: 100%;
+    z-index: 1;
+}
+
+.searchBar {
+    background-color: gray;
+    padding-left: 10px;
+    padding-right: 5px;
+}
+
+.preSearch {
+    background-color: gray;
+    display: inline;
+    float: left;
+}
+
+.preSearch input {
+    background-color: gray;
+    color: #AAA;
+    font-family: Arial;
+    display: inline;
+    float: left;
+    border: 0 solid transparent;
+    height: 18px;
+    margin-top: 5px;
+}
+
+.preSearch input:focus {
+    outline: none;
+}
+
+.searchBar .button {
+    position: static;
+    display: inline;
+    width: 30px;
+    height: 30px;
+}
+
+.searchBar .button img {
+    width: 22px;
+    height: 22px;
+    margin-left: 5px;
+    margin-top: 5px;
+}
+
+.searchBar .button span {
+    display: none;
+}
+
+.buttonBar {
+    display: inline;
+    height: 100%;
+}
+
+.buttonBar.left {
+    float: left;
+}
+
+.buttonBar.right {
+    float: right;
+}
+
+.pageBar {
+    display: inline;
+    float: left;
+    height: 100%;
+}
+
+.buttonBar .button {
+    position: static;
+    display: inline;
+    width: 42px;
+    height: 46px;
+}
+
+.button.left {
+    float: left;
+}
+
+.button.right {
+    float: right;
+}
+
+.buttonBar .button img {
+    width: 22px;
+    height: 22px;
+    margin-left: 10px;
+    margin-top: 12px;
+}
+
+.button span {
+    font-family: "Tahoma", "sans-serif", "Arial";
+    font-size: 12px;
+}
+
+.buttonBar .button span {
+    display: none;
+}
+
+.pageBar .button {
+    position: absolute;
+    width: 42px;
+    height: 46px;
+}
+
+.pageBar .button img {
+    width: 22px;
+    height: 22px;
+    margin-left: 10px;
+    margin-top: 12px;
+}
+
+.pageBar .button span {
+    display: none;
+}
+
+.floatPageButton {
+    position: absolute;
+    z-index: 100;
+    width: 63px;
+    height: 160px;
+    opacity: .95;
+}
+
+.floatPageButton img {
+    width: 22px;
+    height: 22px;
+    margin-left: 19px;
+    margin-top: 56px;
+}
+
+.floatPageButton span {
+    display: none;
+}

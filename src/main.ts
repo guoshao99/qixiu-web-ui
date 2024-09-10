@@ -9,7 +9,9 @@ import '@/assets/styles/views/app.less';
 import '@/assets/styles/ant/base.less';
 
 import 'uno.css'
+import $ from 'jquery';
 
+window.$ = window.jQuery = $;
 const app = createApp(App);
 app.config.globalProperties.window = window;
 

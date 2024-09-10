@@ -74,6 +74,7 @@ export default ({ mode }: ConfigEnv): UserConfig => {
         '@ant-design/icons-vue',
         'echarts',
         'papaparse',
+        'jquery',
       ],
     },
     css: {
