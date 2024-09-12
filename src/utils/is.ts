@@ -91,3 +91,8 @@ export const isAndroid = () => {
   const userAgent = navigator.userAgent || navigator.vendor || window.opera
   return /android/i.test(userAgent)
 }
+
+// http://code.google.com/p/chromium/issues/detail?id=128488
+export const isChrome = () => {
+  return navigator.userAgent.indexOf('Chrome') != -1;
+}

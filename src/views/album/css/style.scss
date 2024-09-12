@@ -1,18 +1,9 @@
-﻿
-
-.tmpContainer {
+﻿.tmpContainer {
     position: absolute;
     width: 100%;
     height: 100%;
     z-index: -1;
     background: #333;
-}
-
-.bookContainer {
-    // position: absolute !important;
-    // top: 50% !important;
-    // left: 50% !important;
-    // transform: translate(-50%, -50%) !important;
 }
 
 .flip_button_left {
@@ -28,6 +19,14 @@
     top: 50% !important;
     left: 50% !important;
     transform: translate(-50%, -50%) !important;
+}
+
+.arrow:hover {
+    // background-color: currentColor;
+}
+
+.hidden {
+    display: none;
 }
 
 .flip_button_right {
@@ -155,6 +154,15 @@
     height: 46px;
 }
 
+.button {
+    cursor: pointer;
+}
+
+.fbToolBar .button:hover {
+    background-color: currentColor;
+
+}
+
 .fbTopBar .button {
     position: static;
     display: inline;
@@ -181,6 +189,16 @@
     left: 0;
     width: 100%;
     height: 46px;
+}
+
+.fbToolBar .bottomBorder {
+    position: absolute;
+    bottom: 0px;
+    width: 42px;
+    height: 2px;
+    background-color: rgb(255, 255, 255);
+    pointer-events: none;
+    display: none;
 }
 
 .pageNumber {

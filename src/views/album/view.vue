@@ -1,31 +1,18 @@
 <template>
 
   <div id="tmpContainer" class="tmpContainer">
-    <div id="bookContainer" ref="bookContainer" class="bookContainer">
-      <div class="page page-cover page-cover-top" data-density="hard">
-        <div class="page-content">
-            <h2>书标题</h2>
+    <div class="magazine-viewport">
+      <div class="container">
+        <div class="magazine" ref="magazine">
+          <!-- <div class="hard"> Turn.js </div>
+          <div class="hard"></div> -->
+          <div v-for="(item, index) in imgs">
+            <div class="gradient"></div>
+            <img :src="item" style="width: 100%; height: 100%;" />
+          </div>
+          <!-- <div class="hard"></div>
+          <div class="hard"></div> -->
         </div>
-      </div>
-        <!-- <div class="page">
-            <div class="page-content">
-                <h2 class="page-header">Page header 1</h2>
-                <div class="page-image" style="background-image: url(images/html/1.jpg)"></div>
-                <div class="page-text">Lorem ipsum dolor sit amet</div>
-                <div class="page-footer">2</div>
-            </div>
-        </div> -->
-      <div class="page" v-for="(item, index) in imgs">
-          <div class="page-content">
-              <h2 class="page-header">第 {{ index + 1 }} 页</h2>
-              <div class="page-image" :style="'background-image: url(' + item + ')'"></div>
-              <div class="page-footer">{{ index + 1 }}</div>
-          </div>
-      </div>
-      <div class="page page-cover page-cover-bottom" data-density="hard">
-          <div class="page-content">
-              <h2>结束</h2>
-          </div>
       </div>
     </div>
 
@@ -33,116 +20,143 @@
     <div class="fbTopBar" id="fbTopBar" style="background-color: rgba(249, 249, 249, 0.2);">
       <div id="logoBar" class="logoBar" style="display: block; left: 0px; width: 193.548px;"><img
           style="position: absolute; left: 0px; top: 3px; height: 40px;" src="@/assets/logo.png"></div>
-      <div class="topRightBar" id="topRightBar">
+      <!-- <div class="topRightBar" id="topRightBar">
         <div class="searchBar" style="background-color: rgb(255, 255, 255); display: block; right: 10px;">
           <div class="preSearch" id="preSearchContent" style="background-color: rgb(255, 255, 255);"><label><input
                 type="text" size="30" placeholder="Search" value=""
                 style="background-color: rgb(255, 255, 255); color: rgb(204, 204, 204);"></label></div>
-          <div class="button right" title="" style="cursor: pointer; opacity: 1;"><img style="pointer-events:none;"
-              width="auto" height="auto" alt="search"
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAATFJREFUSEvVlL0uRFEUhb+VEC9AMcGTMF5BMRQoRKEZCo2nkElI0ChEMwoq3sDPmwgS3kCxzE4uGTP3uCeZuRKnOsk999vrrLP2FjUt1cTl78G2F4EdoAnM9PZvwH1vfyLpoeqmQ4ptTwBHQLsA3QLPQANYBqLgKbAn6SNVoAx8BqwDm5KuB3+0vQJcAF1J21lg2wtAXHO1DPoFKeBXoV7SYxn8h2LbXWBeUvj667Idfj9JWssBvwIdSQcZ4P3C59kcsIENSaG8SnG8w7mkqRxwbYovgbk6PI6MxqNUpaIFRBSbqWYpy/ExsJWR4/B3NyvHccj2JHBYdN4dcAO89HVeRDE6ry0pOWuSH/pmxRIwDbwDUeh7Vth2Cj7ydEvBRwYX9g0pHwu4DD428GA6/h/4EyXXhBc6QlIYAAAAAElFTkSuQmCC"><span
+          <div class="button right" style="opacity: 1;"><img width="auto" height="auto" alt="search"
+              src="@/assets/images/album/search.png"><span
               style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Search</span></div>
         </div>
-      </div>
+      </div> -->
     </div>
     <!--- 底部工具栏-->
     <div id="fbToolBar" class="fbToolBar" style="background-color: rgba(249, 249, 249, 0.2);">
       <div class="buttonBar left">
-        <div class="button left" title="" style="cursor: pointer;"><img style="pointer-events:none;" width="auto"
-            height="auto" alt="ZoomIn"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAT5JREFUSEu9lL8uBFEYxX8nIV6AQvAkrFdQoEAhCs1SaDyFSEjQKESzCirewJ83ESS8geLYL5nZjNmZzI3dcaubzNzfd+655/tES0stcfl/sO0lYA/oADP9/Sfw1N+fS3puuumQYtsTwCnQzUAPwBswC6wAUfACOJD0XVegCnwJbALbku7KB22vAddAT9JuEtj2IhDXXK+C5pAMfhvqJb1UwX8ptt0DFiSFr4Nl25LK/4bfr5I2UsAfwLGkowTwYebzXArYwJakUE4oLR/KlduOd7iSNJUCbk3xDTDfhseR0XiUplSsAhHFTl2zVOX4DNhJyHH4u5+U4+zBJoGTrPMegXvgvdB5EcXovG45gsUitUOoMCuWgWngC4hCg1lRle8cPvJ0q4OPDM7zXrZlLOAq+NjAQx3aNLD/+r01xT+sYJgXKCEnrQAAAABJRU5ErkJggg=="><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Zoom In</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none;">
+        <Tooltip title="放大/缩小" placement="top">
+          <div class="button left">
+            <img width="auto" height="auto" alt="ZoomIn" src="@/assets/images/album/amplify.png"><span
+              style="font-size: 12px; color: rgb(255, 255, 255);">放大/缩小</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
-        <div class="button left" title="" style="cursor: pointer;"><img style="pointer-events:none;" width="auto"
-            height="auto" alt="thumbnails"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAFpJREFUSEtjZKARYKSRuQz0Mfj/////cfmAkZER7Ahi1IDUobgYpAlmALIFyOLEqBk1GCUY6RfGNEkV1MwsoxkEHgL0SxWjWRqchIkpEolRg1G6Db0MQk0XAwBEu8AX/3eQcwAAAABJRU5ErkJggg=="><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Thumbnails</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none;">
+        </Tooltip>
+        <Tooltip title="查看缩略图" placement="top">
+          <div class="button left"><img width="auto" height="auto" alt="thumbnails"
+              src="@/assets/images/album/list.png"><span
+              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">缩略图</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
-        <div class="button left" title="" style="cursor: pointer;"><img style="pointer-events:none;" width="auto"
-            height="auto" alt="autoPlay"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAHZJREFUSEvVlNESQBEIRO3/f3Smhx50SzPRhUd0bFtBK1oo4rZ/wEREmQwAfAQOGwy2Ls0ekxgdew4cZZFWLL57Fi2BGeopXwZzAS34veASK9iGsuJ5Q5L2OBrx8+BIoXVu9fm2b3P6CckQZFTrztmmWIt5D9wBOYjUF+4kymIAAAAASUVORK5CYII="><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Auto Flip</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none;">
+        </Tooltip>
+        <Tooltip title="自动翻页" placement="top">
+          <div class="button left" @click="handleAutoPageTurning">
+            <img v-if="!autoPageIntervalTimer" width="auto" height="auto" alt="autoPlay"
+              src="@/assets/images/album/play.png">
+            <img v-else="autoPageIntervalTimer" width="auto" height="auto" alt="autoPlay"
+              src="@/assets/images/album/stop.png">
+
+            <span style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">自动翻页</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
-        <div class="button left" title="" style="cursor: pointer;"><img style="pointer-events:none;" width="auto"
-            height="auto" alt="soundOn"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAIZJREFUSEvNlcEOwCAIQ+X/PxrDAWMIKJiS6GUH3Utt6UajaVETd/wFZmaWmxJRKKysWKAC1GdkZQm8w2BgC4KAPcgTWMPRgKDgPaATOFLuhmeTvyn29v8Fl63QwY/K8DQVtk03j732pZvXUhBV1FJpC4d47HkO/2xm/zjp8LLANabVF7LnJzPbsBfn4g/7AAAAAElFTkSuQmCC"><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Sound On</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none;">
+        </Tooltip>
+        <Tooltip :title="musicIsPlay ? '暂停音乐' : '播放音乐'" placement="top">
+          <div class="button left" @click="handlePlayMusic" v-if="albumData?.showMusic">
+            <img v-if="musicIsPlay" width="auto" height="auto" alt="soundOn" src="@/assets/images/album/stop-audio.png">
+            <img v-else width="auto" height="auto" alt="soundOn" src="@/assets/images/album/play-audio.png">
+            <span
+              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">播放音乐/暂停音乐</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
+        </Tooltip>
+        <Tooltip :title="flipSoundEffects ? '关闭' : '开启'" placement="top">
+          <div class="button left" @click="handleSoundEffectSwitch">
+            <img v-if="flipSoundEffects" width="auto" height="auto" alt="soundOn"
+              src="@/assets/images/album/quiet.png">
+            <img v-else width="auto" height="auto" alt="soundOn" src="@/assets/images/album/sound.png">
+            <span style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">开启翻书声音/关闭翻书声音</span>
+            <div class="bottomBorder">
+            </div>
+          </div>
+        </Tooltip>
       </div>
       <div class="pageBar" style="width: 265px;">
-        <div class="pageNumber" style="height: 27px; left: 920.5px; top: 10px; width: 82px; display: block;"
-          id="tfPageIndex"><label><input aria-labelledby="currentPageIndex" autocomplete="off" type="text"
-              id="currentPageIndexTextField" size="7" style="color: rgb(51, 51, 51); text-align: center;"></label></div>
-        <div class="button" title="" style="cursor: pointer; left: 827.5px;"><img style="pointer-events:none;"
-            width="auto" height="auto" alt="First"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAHBJREFUSEvV1EsOwCAIBFDn/oemcdHENspnJix0a3goghhNC03uuBw2MwNwvEW0v5b1g3iBFXQmSMFVNAUzaAizqAsr6BFW0S2sTOLaqtuuaDnxm1XF3T5W8HBAWDyE52MyeApm8DRcxS//6JWp+8c+IDp0F1Rw73kAAAAASUVORK5CYII="><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">First</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none; left: 0px;">
-          </div>
+        <div class="pageNumber" style="height: 27px; left: 920.5px; top: 10px; width: 82px; display: block;">
+          <label>
+            <input type="text" :value="currPage + '/' + totalPage" readonly size="20"
+              style="color: rgb(51, 51, 51); text-align: center;">
+          </label>
         </div>
-        <div class="button" title="" style="cursor: pointer; left: 872.5px;"><img style="pointer-events:none;"
-            width="auto" height="auto" alt="prev"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAG5JREFUSEvd0zEOQCEIA1B7/0NjGEwc/FJKGPzO5KWGgtH00OSOn8NmZgCoX1JDvocM6vMUnEUpWEFDWEWvcAX9hKvoEXZUvca9isdWtCReaav4tccVPDwQFQ9h5ZzDA9nbkU1OJVYWmoIz/X4PngjNPBemaybpAAAAAElFTkSuQmCC"><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Previous Page</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none; left: 0px;">
+        <Tooltip title="首页" placement="top">
+          <div class="button" style="left: 827.5px;" @click="handleFirstPage"><img width="auto" height="auto"
+              alt="First" src="@/assets/images/album/first.png"><span
+              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">首页</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
-        <div class="button" title="" style="cursor: pointer; left: 1007.5px;"><img style="pointer-events:none;"
-            width="auto" height="auto" alt="next"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAG5JREFUSEvd08EOwCAIA1D7/x/Nws1kUdoSdphn80QoWEMHQ+76ORwRAYD6JXVpnwOLy3A+wuAWzOA2XOEt+Ia34RP+gnMw7jbuUfyuYrXaU/RaFd/ybMPVklhwhWY7ZZhBZZhFZVhJjNwKFh+DH8hzPBc4YxHrAAAAAElFTkSuQmCC"><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Next Page</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none; left: 0px;">
+        </Tooltip>
+        <Tooltip title="上一页" placement="top">
+          <div class="button" style="left: 872.5px;" @click="handlePreviousPage"><img width="auto" height="auto"
+              alt="prev" src="@/assets/images/album/previous.png"><span
+              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">上一页</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
-        <div class="button" title="" style="cursor: pointer; left: 1052.5px;"><img style="pointer-events:none;"
-            width="auto" height="auto" alt="Last"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAGxJREFUSEvd1EEKACAIBMD2/482OgQiGoi7l7oKY5mKJToQuetj2MwMQPnCGG+V4oWP4PPRFT6GK5wCZzgNjjgV9vgTPsHJJPp2bLVblvTelFoKj9HgCFHgbEjGsGTyJLtCut06PT7u4yqZDN6fLHQXii+akgAAAABJRU5ErkJggg=="><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Last</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none; left: 0px;">
+        </Tooltip>
+        <Tooltip title="下一页" placement="top">
+          <div class="button" style="left: 1007.5px;" @click="handleNextPage"><img width="auto" height="auto" alt="next"
+              src="@/assets/images/album/next.png"><span
+              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">下一页</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
+        </Tooltip>
+        <Tooltip title="尾页" placement="top">
+          <div class="button" style="left: 1052.5px;" @click="handleLastPage"><img width="auto" height="auto" alt="Last"
+              src="@/assets/images/album/last.png"><span
+              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">尾页</span>
+            <div class="bottomBorder">
+            </div>
+          </div>
+        </Tooltip>
       </div>
       <div class="buttonBar right">
-        <div class="button right" title="" style="cursor: pointer;"><img style="pointer-events:none;" width="auto"
-            height="auto" alt="fullscreen"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAFhJREFUSEvtlDEOACAIA+3/H13jQiLRNAx0wpVS4QSxmg6afJfHmCRzBwCelyvtlXTEPyOFLOeOcRDwTIV6oEp8Kg5aHhSzeQG8FUXLt1nZLKX1jJuqohLf30lQFzQH+IYAAAAASUVORK5CYII="><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Fullscreen</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none;">
+        <Tooltip title="全屏" placement="top">
+          <div class="button right" @click="toggleFullScreen"><img width="auto" height="auto" alt="fullscreen"
+              src="@/assets/images/album/full.png"><span
+              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">全屏</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
-        <div class="button right" title="" style="cursor: pointer;"><img style="pointer-events:none;" width="auto"
-            height="auto" alt="download"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAHhJREFUSEvtlEsKwDAIRGeg979xsXRhERvquAj0l00ixKcxo8SkxUlc3ANsZkZSSka65OX6wYdwPlyK/PTKjs1Wyi3C8hnAQnIddW8J3p0cmPercSCBHe4gpftkcMxcGVwncEerMUD2ewlYqeFQYmGktj6vE/B54A0HFGUXYUpl3wAAAABJRU5ErkJggg=="><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Download</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none;">
+        </Tooltip>
+        <Tooltip title="下载" placement="top">
+          <div class="button right"><img width="auto" height="auto" alt="download"
+              src="@/assets/images/album/download.png"><span
+              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">下载</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
-        <div class="button right" title="" style="cursor: pointer;"><img style="pointer-events:none;" width="auto"
-            height="auto" alt="sharethis"
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAH5JREFUSEvtlUsKwDAIRDP3P7TFhcWKRqVIu0g2+SDPyZgP1lDDEHf9A0xEBKAkphTEdjFUbKvAS2BRavtdfVKw3n409hJswdbTbK4TpIp18Ovi6UIxWIplrXgoNKfFVRwp66wf8G17y4roQnjeH/CHHnd/FvuUtt6KTrIx8AW82pgXm0fWFwAAAABJRU5ErkJggg=="><span
-            style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">Social Share</span>
-          <div class="bottomBorder"
-            style="position: absolute; bottom: 0px; width: 42px; height: 2px; background-color: rgb(255, 255, 255); pointer-events: none; display: none;">
+        </Tooltip>
+        <Tooltip title="分享" placement="top">
+          <div class="button right"><img width="auto" height="auto" alt="sharethis"
+              src="@/assets/images/album/share.png"><span
+              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">分享</span>
+            <div class="bottomBorder">
+            </div>
           </div>
-        </div>
+        </Tooltip>
+        <Tooltip title="点赞" placement="top">
+          <div class="button right" @click="handleLikeClick">
+            <img v-if="likeStatus" width="auto" height="auto" alt="sharethis" src="@/assets/images/album/like.png">
+            <img v-else width="auto" height="auto" alt="sharethis" src="@/assets/images/album/like-2.png">
+            <span style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">分享</span>
+            <div class="bottomBorder">
+            </div>
+          </div>
+        </Tooltip>
       </div>
     </div>
     <div class="extendedBar"
@@ -157,13 +171,16 @@
     </div> -->
 
     <!--左边箭头-->
-    <div class="flip_button_left" style="left: 0px; top: 379.5px;"><img width="auto" height="auto" alt="leftBotton"
-        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAACgCAYAAAC7b7RJAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAbxJREFUeNrs3TFqw0AQBVA5ManSps0pcv8T5BRu06YKBMc2ckijIiDNfElvQKDGiPd3Je0OAh/O5/Ow13oYdlzw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8LurY/UFnx+f/vuT18vxMp5/fH5/nfYy8jf4Bfx+Pf6EsHn8L3ycMW/Xkd8Dfgp+2jq+BJ6IL4On4UvhSfhyeAq+BZ6Ab4N341vhnfh2eBc+Al6Ov0Bj4KX4NHgZPhFegk+FL45Phi+KT4cvhp+Cz9mCisSvBT47fk3wJUZ+NfDETs6q8R/jiA/3VvN4K2wfP07x1QQw+7RfUwCL3PNrCWCxB95UAON+fvtP+/QAFn/VJQdQ8p5PDaBskZMYQOkKLy2AjuVtTABda/uIADo3Nu0BdO/qWgNI2NK2BZCyn28JIKmZUR5AWienNIDENlZZAKk9vJIAkhuYUwHMVschu25t73sAw8yfnx78lQs8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PPw+6keAAQCvwDcYo0CGtQAAAABJRU5ErkJggg==">
+    <div class="flip_button_left arrow" @click="handlePreviousPage" :class="currPage <= 1 ? 'hidden' : ''"
+      v-if="!mobileHidden"
+      style="left: 0px; top: 379.5px;"><img width="auto" height="auto" alt="leftBotton"
+        src="@/assets/images/album/left-arrow.png">
     </div>
     <!--右边箭头-->
-    <div class="flip_button_right" style="right: 0px; top: 379.5px;"><img width="auto" height="auto" alt="rightBotton"
-        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAACgCAYAAAC7b7RJAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAb5JREFUeNrs3cFqwkAQBmC1padee/Up+v5P0KfINdeeCsUmEKEUcyi4M7PuNyBiQOH7SbK7kwWPl8vlMGqdDgMXPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PPxw9XzPH3t9ejkvb2/bx3l5Tf/5/uf3V7/4Fb4APrYg3rdj0yin/XxFbyGsZ8F5FPzUUwAtbnjdBNDqbt9FAC2HuvIBtB7nSwcQMckpG0DUDK9kAJHT23IBRM/tSwWQsbApE0DWqu5mANvCaIglbXoA2ev51AAqNDPSAqjSyUkJoFIbKzyAUj28BRwaQLkGZmQAJbu3UQGUbV3vBTAEfpRx/mZdnwH8aYXPD4/fg2+XwuPio+Dl8JHwavhQeCV8OLwKPgVeAZ8Gz8anwjPx6fAs/N7MLXwTw2lUeDS+FDwSXw4ehS8Jj8CXhbfGl4a3xJeHt8J3AW+B7wbeAt8NfK17772df+25LQ1f6+ivXODh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4ceoHwEGADezNUZr3+GBAAAAAElFTkSuQmCC"
-        style="opacity: 1;"></div>
+    <div class="flip_button_right arrow" :class="currPage == totalPage ? 'hidden' : ''" @click="handleNextPage"
+      v-if="!mobileHidden"
+      style="right: 0px; top: 379.5px;"><img width="auto" height="auto" alt="rightBotton"
+        src="@/assets/images/album/right-arrow.png" style="opacity: 1;"></div>
     <!-- <div class="flip_button_first" style="left: 10px; bottom: 86px;"><img width="40px" height="40px" alt="firstButton"
         src="@/assets/images/common//slide_firstButton.png">
     </div>
@@ -173,36 +190,64 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, nextTick } from 'vue';
+import { onMounted, ref, nextTick, onUnmounted } from 'vue';
+import { Tooltip } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage'
 import { albumViewApi, albumLikeApi } from '@/api/album/ElectronicAlbumApi';
-import { PageFlip } from 'page-flip';
+import { toggleFullScreen } from '@/utils/utils';
+import { isChrome, isMobile } from '@/utils/is';
+import $ from 'jquery';
+import '@/utils/turn/turn.js';
+import '@/utils/turn/zoom.min.js';
+import { resizeViewport, largeMagazineWidth, zoomTo, keydown } from './ts/magazine.js';
+import pageFlipMp3 from '@/assets/audio/page-flip.mp3';
 
 const { createMessage } = useMessage();
 
 const recordId = ref('');
 const albumData = ref(null);
-const likeCount = ref(0)
-const imgs = ref([])
-const bookContainer = ref(null);
-//当前页码
-const currentPage = ref(0);
-const winHeight = ref(0);
-const winWidth = ref(0);
+const likeCount = ref(0);
+const likeStatus = ref(true);
+const imgs = ref([]);
+const magazine = ref(null);
+const flipbook = ref(null);
+const currPage = ref(1);
+const totalPage = ref(0);
+const autoPageIntervalTimer = ref(null);
+const flipSoundEffects = ref(false);
+const mobileHidden = ref(false);
+//背景音频实例
+let innerAudioContext: HTMLAudioElement | null = null;
+const musicIsPlay = ref(false);
 
 onMounted(async () => {
   const route = useRoute();
   recordId.value = route.params.recordId;
-  updateDimensions();
   await initData()
   
+  mobileHidden.value = isMobile();
+
+  //屏幕方向发生改变
+  window.addEventListener('orientationchange', function () {
+    resizeViewport();
+    mobileHidden.value = isMobile();
+  });
+  window.addEventListener('resize', function() {
+    resizeViewport();
+    mobileHidden.value = isMobile();
+  });
+  keydown();
 })
 
-const updateDimensions = () => {
-  winHeight.value = window.innerHeight;
-  winWidth.value = window.innerWidth;
-};
+//组件销毁
+onUnmounted(() => {
+  if (autoPageIntervalTimer.value) {
+    clearInterval(autoPageIntervalTimer.value);
+    autoPageIntervalTimer.value = null;
+  }
+});
 
+//初始化数据
 async function initData() {
   albumData.value = await albumViewApi(recordId.value)
   likeCount.value = albumData.value?.likeCount;
@@ -217,59 +262,201 @@ async function initData() {
   albumData.value.imgs.forEach((url: any) => {
     imgs.value.push(url);
   });
+  totalPage.value = imgs.value.length;
 
-  nextTick(() =>{
-    loadFlip();
+  nextTick(() => {
+    loadTurn()
   })
+  handleInitMusic();
+
+}
+
+//加载电子画册
+function loadTurn() {
+
+  $('#tmpContainer').fadeIn(1000);
+  flipbook.value = $(magazine.value);
+  if (flipbook.value.width() == 0 || flipbook.value.height() == 0) {
+    setTimeout(loadTurn, 10);
+    return;
+  }
+  flipbook.value.turn({
+    width: 1200,
+    height: 781,
+    duration: 1000,   //翻页速度，值越小越快
+    // Hardware acceleration
+    acceleration: !isChrome,
+    // Enables gradients
+    gradients: true,
+    // Auto center this flipbook
+    autoCenter: true,
+    // Elevation from the edge of the flipbook when turning a page
+    elevation: 50,
+    // The number of pages
+    pages: imgs.value.length,
+    // Events
+    when: {
+      turning: function (event, page, view) {
+        console.log('前', page)
+        currPage.value = page;
+        playSoundEffects();
+      },
+
+      turned: function (event, page, view) {
+        //翻页后触发
+        $(this).turn('center');
+        if (page == 1) {
+          $(this).turn('peel', 'br');
+        }
+        console.log('后', page)
+      },
+      missing: function (event, pages) {
+        console.log(555)
+      }
+
+    }
+  });
+
+  resizeViewport();
+  $('.magazine').addClass('animated');
+
+}
+
+
+//自动翻页
+function handleAutoPageTurning() {
+  if (autoPageIntervalTimer.value) {
+    clearInterval(autoPageIntervalTimer.value);
+    autoPageIntervalTimer.value = null;
+    return;
+  }
+  //第一页开始
+  if (currPage.value === totalPage.value) {
+    currPage.value = 1;
+  }
+  // 定义一个定时器
+  autoPageIntervalTimer.value = setInterval(() => {
+    const page = currPage.value + 1;
+    if (page > totalPage.value) {
+      clearInterval(autoPageIntervalTimer.value);
+      autoPageIntervalTimer.value = null;
+      return;
+    }
+    currPage.value = currPage.value + 1;
+    flipbook.value.turn("page", page);
+  }, 2000);
+}
+
+//播放背景音乐
+function handlePlayMusic() {
+  if (musicIsPlay.value) {
+    innerAudioContext.pause()
+  } else {
+    innerAudioContext.play()
+  }
+}
+
+//初始化背景音乐，如设置自动播放，就自动播放一次
+function handleInitMusic() {
   
+  const albumDataObj = albumData.value;
+
+  if (albumDataObj && albumDataObj.bgMusic) {
+
+    innerAudioContext = new Audio(albumDataObj.bgMusic);
+    innerAudioContext.autoplay = albumDataObj.musicAutoplay;
+    innerAudioContext.loop = albumDataObj.loopPlay;
+
+    if (innerAudioContext && innerAudioContext.paused && albumDataObj.musicAutoplay) {
+      innerAudioContext.play();
+    }
+
+    // 开始播放事件监听
+    innerAudioContext.addEventListener('play', () => {
+      musicIsPlay.value = true
+    });
+
+    // 暂停事件监听
+    innerAudioContext.addEventListener('pause', () => {
+      musicIsPlay.value = false
+    });
+
+    // 播放错误事件监听
+    innerAudioContext.addEventListener('error', () => {
+      musicIsPlay.value = false
+    });
+
+    // 停止播放事件监听
+    innerAudioContext.addEventListener('ended', () => {
+      musicIsPlay.value = false
+    });
+  }
 }
 
-function loadFlip() {
-  const pageFlip = new PageFlip(bookContainer.value, {
-    width: 500, // base page width
-    height: 405, // base page height
+//翻书音效开关
+function handleSoundEffectSwitch() {
+  flipSoundEffects.value = flipSoundEffects.value ? false : true;
+}
 
-    size: "stretch",
-    // set threshold values:
-    minWidth: 315,
-    maxWidth: 1000,
-    minHeight: 420,
-    maxHeight: 1350,
-    startZIndex: 0,
-    startPage: 0,
-    swipeDistance: 20,
-    maxShadowOpacity: 0.5, // Half shadow intensity
-    showCover: true,
-    mobileScrollSupport: false // disable content scrolling on mobile devices
-  });
-  // pageFlip.loadFromImages(imgs.value);
-  pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+//播放音效
+function playSoundEffects() {
+  if (!flipSoundEffects.value) {
+    return;
+  }
+  let  flipAudioContext = new Audio(pageFlipMp3);
+  flipAudioContext.autoplay = false;
+  flipAudioContext.loop = false;
+  flipAudioContext.play()
 
-  //pageFlip.flipPrev(); // Turn to the previous page (with animation)
-  //pageFlip.flipNext(); // Turn to the next page (with animation)
-
-  // triggered by page turning
-  pageFlip.on("flip", (e: any) => {
-      console.log('flip', e);
-      currentPage.value = e.data;
+  // 开始播放事件监听
+  flipAudioContext.addEventListener('play', () => {
+    console.log('开始播放')
   });
 
-  // triggered when the state of the book changes
-  pageFlip.on("changeState", (e: any) => {
-    console.log('changeState', e);
+  // 暂停事件监听
+  flipAudioContext.addEventListener('pause', () => {
   });
 
-  // triggered when page orientation changes
-  pageFlip.on("changeOrientation", (e: any) => {
-    console.log('changeOrientation', e);
+  // 播放错误事件监听
+  flipAudioContext.addEventListener('error', () => {
+  });
+
+  // 停止播放事件监听
+  flipAudioContext.addEventListener('ended', () => {
+    console.log('停止播放')
   });
 }
 
+//首页
+function handleFirstPage() {
+  flipbook.value.turn("page", 1);
+}
+
+//下一页
+function handleLastPage() {
+  flipbook.value.turn("page", totalPage.value);
+}
+
+//上一页
+function handlePreviousPage() {
+  flipbook.value.turn('previous');
+}
+
+//尾页
+function handleNextPage() {
+  flipbook.value.turn('next');
+}
+
+//点赞
 async function handleLikeClick() {
+  if (!likeStatus.value) {
+    return;
+  }
   const result = await albumLikeApi(recordId.value)
   if (result.code === 200) {
     createMessage.success('点赞成功')
     likeCount.value = likeCount.value + 1
+    likeStatus.value = false;
   } else {
     createMessage.error('点赞失败')
   }
@@ -278,6 +465,6 @@ async function handleLikeClick() {
 </script>
 
 <style scoped lang="scss">
-@import './css/album.scss';
+@import './css/magazine.scss';
 @import './css/style.scss';
 </style>
