@@ -1,7 +1,7 @@
 <template>
 
   <div id="tmpContainer" class="tmpContainer">
-    <div class="magazine-viewport">
+    <div class="magazine-viewport" @dblclick.stop="handleZoom">
       <div class="container">
         <div class="magazine" ref="magazine">
           <!-- <div class="hard"> Turn.js </div>
@@ -32,12 +32,14 @@
       </div> -->
     </div>
     <!--- 底部工具栏-->
-    <div v-if="albumData?.showBottomTool"
-      id="fbToolBar" class="fbToolBar" style="background-color: rgba(249, 249, 249, 0.2);">
+    <div v-if="albumData?.showBottomTool" id="fbToolBar" class="fbToolBar"
+      style="background-color: rgba(249, 249, 249, 0.2);">
       <div class="buttonBar left">
         <Tooltip title="放大/缩小" placement="top">
-          <div class="button left" v-if="albumData.showZoom">
-            <img width="auto" height="auto" alt="ZoomIn" src="@/assets/images/album/amplify.png"><span
+          <div class="button left" v-if="albumData.showZoom" @click="handleZoom">
+            <img v-if="zoomInStatus" width="auto" height="auto" alt="ZoomOut" src="@/assets/images/album/reduce.png">
+            <img v-else width="auto" height="auto" alt="ZoomIn" src="@/assets/images/album/amplify.png">
+            <span
               style="font-size: 12px; color: rgb(255, 255, 255);">放大/缩小</span>
             <div class="bottomBorder">
             </div>
@@ -67,16 +69,14 @@
           <div class="button left" @click="handlePlayMusic" v-if="albumData?.showMusic">
             <img v-if="musicIsPlay" width="auto" height="auto" alt="soundOn" src="@/assets/images/album/stop-audio.png">
             <img v-else width="auto" height="auto" alt="soundOn" src="@/assets/images/album/play-audio.png">
-            <span
-              style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">播放音乐/暂停音乐</span>
+            <span style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">播放音乐/暂停音乐</span>
             <div class="bottomBorder">
             </div>
           </div>
         </Tooltip>
         <Tooltip :title="flipSoundEffects ? '关闭' : '开启'" placement="top">
           <div class="button left" v-if="albumData.showSound" @click="handleSoundEffectSwitch">
-            <img v-if="flipSoundEffects" width="auto" height="auto" alt="soundOn"
-              src="@/assets/images/album/quiet.png">
+            <img v-if="flipSoundEffects" width="auto" height="auto" alt="soundOn" src="@/assets/images/album/quiet.png">
             <img v-else width="auto" height="auto" alt="soundOn" src="@/assets/images/album/sound.png">
             <span style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">开启翻书声音/关闭翻书声音</span>
             <div class="bottomBorder">
@@ -126,8 +126,8 @@
       </div>
       <div class="buttonBar right">
         <Tooltip title="全屏" placement="top">
-          <div class="button right" v-if="albumData.showFull" @click="toggleFullScreen"><img width="auto" height="auto" alt="fullscreen"
-              src="@/assets/images/album/full.png"><span
+          <div class="button right" v-if="albumData.showFull" @click="toggleFullScreen"><img width="auto" height="auto"
+              alt="fullscreen" src="@/assets/images/album/full.png"><span
               style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">全屏</span>
             <div class="bottomBorder">
             </div>
@@ -173,14 +173,12 @@
 
     <!--左边箭头-->
     <div class="flip_button_left arrow" @click="handlePreviousPage" :class="currPage <= 1 ? 'hidden' : ''"
-      v-if="!mobileHidden"
-      style="left: 0px; top: 379.5px;"><img width="auto" height="auto" alt="leftBotton"
+      v-if="!mobileHidden" style="left: 0px; top: 379.5px;"><img width="auto" height="auto" alt="leftBotton"
         src="@/assets/images/album/left-arrow.png">
     </div>
     <!--右边箭头-->
     <div class="flip_button_right arrow" :class="currPage == totalPage ? 'hidden' : ''" @click="handleNextPage"
-      v-if="!mobileHidden"
-      style="right: 0px; top: 379.5px;"><img width="auto" height="auto" alt="rightBotton"
+      v-if="!mobileHidden" style="right: 0px; top: 379.5px;"><img width="auto" height="auto" alt="rightBotton"
         src="@/assets/images/album/right-arrow.png" style="opacity: 1;"></div>
     <!-- <div class="flip_button_first" style="left: 10px; bottom: 86px;"><img width="40px" height="40px" alt="firstButton"
         src="@/assets/images/common//slide_firstButton.png">
@@ -217,6 +215,7 @@ const totalPage = ref(0);
 const autoPageIntervalTimer = ref(null);
 const flipSoundEffects = ref(false);
 const mobileHidden = ref(false);
+const zoomInStatus = ref(false);
 //背景音频实例
 let innerAudioContext: HTMLAudioElement | null = null;
 const musicIsPlay = ref(false);
@@ -225,7 +224,7 @@ onMounted(async () => {
   const route = useRoute();
   recordId.value = route.params.recordId;
   await initData()
-  
+
   mobileHidden.value = isMobile();
 
   //屏幕方向发生改变
@@ -233,7 +232,7 @@ onMounted(async () => {
     resizeViewport();
     mobileHidden.value = isMobile();
   });
-  window.addEventListener('resize', function() {
+  window.addEventListener('resize', function () {
     resizeViewport();
     mobileHidden.value = isMobile();
   });
@@ -313,8 +312,40 @@ function loadTurn() {
       },
       missing: function (event, pages) {
         console.log(555)
+      },
+      zooming: function (event, newZoomValue, currentZoomValue) {
+        console.log('缩放了')
       }
 
+    }
+  });
+
+  // Zoom.js
+  $('.magazine-viewport').zoom({
+    flipbook: $('.magazine'),
+    max: function () {
+      return largeMagazineWidth() / $('.magazine').width();
+    },
+    when: {
+      swipeLeft: function () {
+        $(this).zoom('flipbook').turn('next');
+      },
+      swipeRight: function () {
+        $(this).zoom('flipbook').turn('previous');
+      },
+      resize: function (event, scale, page, pageElement) {
+        
+      },
+      zoomIn: function () {
+        $('.magazine').removeClass('animated').addClass('zoom-in');
+      },
+
+      zoomOut: function () {
+        setTimeout(function () {
+          $('.magazine').addClass('animated').removeClass('zoom-in');
+          resizeViewport();
+        }, 0);
+      }
     }
   });
 
@@ -323,6 +354,16 @@ function loadTurn() {
 
 }
 
+//放大缩小
+function handleZoom() {
+  if (zoomInStatus.value) {
+    $('.magazine-viewport').zoom('zoomOut');
+  } else {
+    $('.magazine-viewport').zoom('zoomIn');
+  }
+
+  zoomInStatus.value = zoomInStatus.value ? false : true;
+}
 
 //自动翻页
 function handleAutoPageTurning() {
@@ -359,7 +400,7 @@ function handlePlayMusic() {
 
 //初始化背景音乐，如设置自动播放，就自动播放一次
 function handleInitMusic() {
-  
+
   const albumDataObj = albumData.value;
 
   if (albumDataObj && albumDataObj.bgMusic) {
@@ -404,7 +445,7 @@ function playSoundEffects() {
   if (!flipSoundEffects.value) {
     return;
   }
-  let  flipAudioContext = new Audio(pageFlipMp3);
+  let flipAudioContext = new Audio(pageFlipMp3);
   flipAudioContext.autoplay = false;
   flipAudioContext.loop = false;
   flipAudioContext.play()
