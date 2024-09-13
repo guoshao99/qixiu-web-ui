@@ -198,7 +198,7 @@ import { isChrome, isMobile } from '@/utils/is';
 import $ from 'jquery';
 import '@/utils/turn/turn.js';
 import '@/utils/turn/zoom.min.js';
-import { resizeViewport, largeMagazineWidth, zoomTo, keydown } from './ts/magazine.js';
+import { resizeViewport, largeMagazineWidth, keydown } from './ts/magazine.js';
 import pageFlipMp3 from '@/assets/audio/page-flip.mp3';
 
 const { createMessage } = useMessage();
@@ -283,9 +283,10 @@ function loadTurn() {
   flipbook.value.turn({
     width: 1200,
     height: 781,
+    // display: "single",
     duration: 1000,   //翻页速度，值越小越快
     // Hardware acceleration
-    acceleration: !isChrome,
+    acceleration: true,
     // Enables gradients
     gradients: true,
     // Auto center this flipbook
@@ -305,7 +306,7 @@ function loadTurn() {
       turned: function (event, page, view) {
         //翻页后触发
         $(this).turn('center');
-        if (page == 1) {
+        if (page == 1 && !mobileHidden.value) {
           $(this).turn('peel', 'br');
         }
         console.log('后', page)
@@ -503,6 +504,7 @@ async function handleLikeClick() {
     createMessage.error('点赞失败')
   }
 }
+
 
 </script>
 
