@@ -32,10 +32,11 @@
       </div> -->
     </div>
     <!--- 底部工具栏-->
-    <div id="fbToolBar" class="fbToolBar" style="background-color: rgba(249, 249, 249, 0.2);">
+    <div v-if="albumData?.showBottomTool"
+      id="fbToolBar" class="fbToolBar" style="background-color: rgba(249, 249, 249, 0.2);">
       <div class="buttonBar left">
         <Tooltip title="放大/缩小" placement="top">
-          <div class="button left">
+          <div class="button left" v-if="albumData.showZoom">
             <img width="auto" height="auto" alt="ZoomIn" src="@/assets/images/album/amplify.png"><span
               style="font-size: 12px; color: rgb(255, 255, 255);">放大/缩小</span>
             <div class="bottomBorder">
@@ -43,7 +44,7 @@
           </div>
         </Tooltip>
         <Tooltip title="查看缩略图" placement="top">
-          <div class="button left"><img width="auto" height="auto" alt="thumbnails"
+          <div class="button left" v-if="albumData.showThumbnail"><img width="auto" height="auto" alt="thumbnails"
               src="@/assets/images/album/list.png"><span
               style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">缩略图</span>
             <div class="bottomBorder">
@@ -51,7 +52,7 @@
           </div>
         </Tooltip>
         <Tooltip title="自动翻页" placement="top">
-          <div class="button left" @click="handleAutoPageTurning">
+          <div class="button left" v-if="albumData.showAutoPlay" @click="handleAutoPageTurning">
             <img v-if="!autoPageIntervalTimer" width="auto" height="auto" alt="autoPlay"
               src="@/assets/images/album/play.png">
             <img v-else="autoPageIntervalTimer" width="auto" height="auto" alt="autoPlay"
@@ -73,7 +74,7 @@
           </div>
         </Tooltip>
         <Tooltip :title="flipSoundEffects ? '关闭' : '开启'" placement="top">
-          <div class="button left" @click="handleSoundEffectSwitch">
+          <div class="button left" v-if="albumData.showSound" @click="handleSoundEffectSwitch">
             <img v-if="flipSoundEffects" width="auto" height="auto" alt="soundOn"
               src="@/assets/images/album/quiet.png">
             <img v-else width="auto" height="auto" alt="soundOn" src="@/assets/images/album/sound.png">
@@ -125,7 +126,7 @@
       </div>
       <div class="buttonBar right">
         <Tooltip title="全屏" placement="top">
-          <div class="button right" @click="toggleFullScreen"><img width="auto" height="auto" alt="fullscreen"
+          <div class="button right" v-if="albumData.showFull" @click="toggleFullScreen"><img width="auto" height="auto" alt="fullscreen"
               src="@/assets/images/album/full.png"><span
               style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">全屏</span>
             <div class="bottomBorder">
@@ -133,7 +134,7 @@
           </div>
         </Tooltip>
         <Tooltip title="下载" placement="top">
-          <div class="button right"><img width="auto" height="auto" alt="download"
+          <div class="button right" v-if="albumData.showDown"><img width="auto" height="auto" alt="download"
               src="@/assets/images/album/download.png"><span
               style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">下载</span>
             <div class="bottomBorder">
@@ -141,7 +142,7 @@
           </div>
         </Tooltip>
         <Tooltip title="分享" placement="top">
-          <div class="button right"><img width="auto" height="auto" alt="sharethis"
+          <div class="button right" v-if="albumData.showShare"><img width="auto" height="auto" alt="sharethis"
               src="@/assets/images/album/share.png"><span
               style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">分享</span>
             <div class="bottomBorder">
@@ -149,7 +150,7 @@
           </div>
         </Tooltip>
         <Tooltip title="点赞" placement="top">
-          <div class="button right" @click="handleLikeClick">
+          <div class="button right" v-if="albumData.showLike" @click="handleLikeClick">
             <img v-if="likeStatus" width="auto" height="auto" alt="sharethis" src="@/assets/images/album/like.png">
             <img v-else width="auto" height="auto" alt="sharethis" src="@/assets/images/album/like-2.png">
             <span style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">分享</span>
