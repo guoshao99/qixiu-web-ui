@@ -35,7 +35,7 @@
     <div v-if="albumData?.showBottomTool" id="fbToolBar" class="fbToolBar"
       style="background-color: rgba(249, 249, 249, 0.2);">
       <div class="buttonBar left">
-        <Tooltip title="放大/缩小" placement="top">
+        <Tooltip :title="zoomInStatus ? '缩小' : '放大'" placement="top">
           <div class="button left" v-if="albumData.showZoom" @click="handleZoom">
             <img v-if="zoomInStatus" width="auto" height="auto" alt="ZoomOut" src="@/assets/images/album/reduce.png">
             <img v-else width="auto" height="auto" alt="ZoomIn" src="@/assets/images/album/amplify.png">
