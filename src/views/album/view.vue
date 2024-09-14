@@ -283,7 +283,7 @@ function loadTurn() {
   flipbook.value.turn({
     width: 1200,
     height: 781,
-    // display: "single",
+    // display: mobileHidden.value ? "single" : 'double',
     duration: 1000,   //翻页速度，值越小越快
     // Hardware acceleration
     acceleration: true,
@@ -306,7 +306,7 @@ function loadTurn() {
       turned: function (event, page, view) {
         //翻页后触发
         $(this).turn('center');
-        if (page == 1 && !mobileHidden.value) {
+        if (page == 1) {
           $(this).turn('peel', 'br');
         }
         console.log('后', page)
@@ -320,6 +320,7 @@ function loadTurn() {
 
     }
   });
+
 
   // Zoom.js
   $('.magazine-viewport').zoom({

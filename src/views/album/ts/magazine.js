@@ -56,7 +56,7 @@ export function resizeViewport() {
 
             $('.magazine').turn('size', bound.width, bound.height);
 
-            if ($('.magazine').turn('page') == 1 && !isMobile()) $('.magazine').turn('peel', 'br'); 
+            if ($('.magazine').turn('page') == 1) $('.magazine').turn('peel', 'br'); 
 
         }
 
