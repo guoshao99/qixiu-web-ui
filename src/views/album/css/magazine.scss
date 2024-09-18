@@ -107,7 +107,7 @@ body {
 	display: none;
 }
 .magazine-viewport .loader {
-	background-image: url(../pics/loader.gif);
+	background-image: url(@/assets/images/album/loader.gif);
 	width: 22px;
 	height: 22px;
 	position: absolute;
