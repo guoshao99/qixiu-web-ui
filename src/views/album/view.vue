@@ -45,14 +45,14 @@
             </div>
           </div>
         </Tooltip>
-        <Tooltip title="查看缩略图" placement="top">
+        <!-- <Tooltip title="查看缩略图" placement="top">
           <div class="button left" v-if="albumData.showThumbnail"><img width="auto" height="auto" alt="thumbnails"
               src="@/assets/images/album/list.png"><span
               style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">缩略图</span>
             <div class="bottomBorder">
             </div>
           </div>
-        </Tooltip>
+        </Tooltip> -->
         <Tooltip title="自动翻页" placement="top">
           <div class="button left" v-if="albumData.showAutoPlay" @click="handleAutoPageTurning">
             <img v-if="!autoPageIntervalTimer" width="auto" height="auto" alt="autoPlay"
@@ -133,14 +133,14 @@
             </div>
           </div>
         </Tooltip>
-        <Tooltip title="下载" placement="top">
+        <!-- <Tooltip title="下载" placement="top">
           <div class="button right" v-if="albumData.showDown"><img width="auto" height="auto" alt="download"
               src="@/assets/images/album/download.png"><span
               style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">下载</span>
             <div class="bottomBorder">
             </div>
           </div>
-        </Tooltip>
+        </Tooltip> -->
         <Tooltip title="分享" placement="top">
           <div class="button right" v-if="albumData.showShare" @click="handleShareClick">
             <img width="auto" height="auto" alt="sharethis"
@@ -255,7 +255,6 @@ onMounted(async () => {
   const route = useRoute();
   recordId.value = route.params.recordId;
   await initData()
-
   mobileHidden.value = isMobile();
 
   document.title = '星光云电子画册';
