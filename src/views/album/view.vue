@@ -142,7 +142,8 @@
           </div>
         </Tooltip>
         <Tooltip title="分享" placement="top">
-          <div class="button right" v-if="albumData.showShare"><img width="auto" height="auto" alt="sharethis"
+          <div class="button right" v-if="albumData.showShare" @click="handleShareClick">
+            <img width="auto" height="auto" alt="sharethis"
               src="@/assets/images/album/share.png"><span
               style="pointer-events: none; font-size: 12px; color: rgb(255, 255, 255);">分享</span>
             <div class="bottomBorder">
@@ -185,6 +186,20 @@
     </div>
     <div class="flip_button_last" style="right: 10px; bottom: 86px;"><img width="40px" height="40px" alt="lastButton"
         src="@/assets/images/common/slide_lastButton.png"></div> -->
+
+    <!-- 分享 -->
+    <ModalComponent
+      :show="showModalComponent"
+      :width="modalComponentPopup.width"
+      :position="modalComponentPopup.position"
+      :modalStyle="modalComponentStyle"
+      :showButtons="false"
+      @close="ModalComponentClose"
+      :title="modalComponentPopup.title"
+      :maskClosable="false"
+    >
+      <Share :shareLink="window.location.href"></Share>
+    </ModalComponent>
   </div>
 </template>
 
@@ -200,6 +215,8 @@ import '@/utils/turn/turn.js';
 import '@/utils/turn/zoom.min.js';
 import { resizeViewport, largeMagazineWidth, keydown } from './ts/magazine.js';
 import pageFlipMp3 from '@/assets/audio/page-flip.mp3';
+import ModalComponent from '@/components/Modal/index.vue';
+import Share from '@/components/Share/index.vue';
 
 const { createMessage } = useMessage();
 
@@ -220,12 +237,28 @@ const zoomInStatus = ref(false);
 let innerAudioContext: HTMLAudioElement | null = null;
 const musicIsPlay = ref(false);
 
+const showModalComponent = ref(false)
+const modalComponentPopup = reactive({
+  position: 'center',
+  width: '40%',
+  height: '500px',
+  title: '分享',
+  content: null,
+  modalType: null,
+})
+const modalComponentStyle = ref({
+  borderBottomRightRadius: '5px',
+  borderBottomLeftRadius: '5px'
+})
+
 onMounted(async () => {
   const route = useRoute();
   recordId.value = route.params.recordId;
   await initData()
 
   mobileHidden.value = isMobile();
+
+  document.title = '星光云电子画册';
 
   //屏幕方向发生改变
   window.addEventListener('orientationchange', function () {
@@ -235,6 +268,18 @@ onMounted(async () => {
   window.addEventListener('resize', function () {
     resizeViewport();
     mobileHidden.value = isMobile();
+
+    if (isMobile()) {
+      modalComponentPopup.position = 'bottom'
+      modalComponentPopup.width = '100%'
+      modalComponentStyle.value.borderBottomLeftRadius = '0px';
+      modalComponentStyle.value.borderBottomRightRadius = '0px';
+    } else {
+      modalComponentPopup.position = 'center'
+      modalComponentPopup.width = '40%'
+      modalComponentStyle.value.borderBottomLeftRadius = '5px';
+      modalComponentStyle.value.borderBottomRightRadius = '5px';
+    }
   });
   keydown();
 })
@@ -504,6 +549,14 @@ async function handleLikeClick() {
   } else {
     createMessage.error('点赞失败')
   }
+}
+
+function handleShareClick() {
+  showModalComponent.value = true;
+}
+
+function ModalComponentClose() {
+  showModalComponent.value = false;
 }
 
 
