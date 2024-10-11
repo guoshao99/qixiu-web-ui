@@ -7,7 +7,11 @@
       </div>
       <div class="right">
         <!-- <p class="help">帮助中心</p> -->
-        <p class="login">登录/注册</p>
+        <p class="login x-cursor-p">
+          <span>登录</span>
+          /
+          <span>注册</span>
+        </p>
       </div>
     </div>
   </div>
