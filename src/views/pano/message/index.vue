@@ -62,7 +62,7 @@
             :rules="[{ required: true, message: '不是有效的邮箱!', type: 'email' }]"
           >
             <!-- <a-input v-model:value="formState.email" size="large" :maxlength="100" allowClear showCount placeholder="请输入邮箱" /> -->
-            <a-mentions v-model:value="formState.email" autofocus split="" :options="emailOptions"
+            <a-mentions v-model:value="formState.email" split="" :options="emailOptions"
             style="height: 40px;" placeholder="请输入邮箱"></a-mentions>
           </a-form-item>
 
@@ -111,23 +111,16 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue';
+import { useMessage } from '@/hooks/web/useMessage'
+import {  VrPanoMessageInsertOrUpdateForm } from '@/api/pano/model/VrPanoMessageModel';
+import {  insertVrPanoMessageApi } from '@/api/pano/VrPanoMessageApi';
 import { emailOptions } from '@/utils/common';
+
+const { createMessage } = useMessage();
 
 const wrapperCol = ref({ offset: 4, span: 16 })
 
-interface FormState {
-  content: string;
-  email: string;
-  contactNumber: string;
-  userType: string;
-  companyName: string;
-  fullName: string;
-  gender: number | null;
-  busId: number | null;
-  website: string;
-}
-
-const formState = reactive<FormState>({
+const formState = reactive<VrPanoMessageInsertOrUpdateForm>({
   content: '',
   email: '',
   contactNumber: '',
@@ -139,8 +132,13 @@ const formState = reactive<FormState>({
   website: '',
 });
 
-const onFinish = (values: any) => {
-  console.log('Success:', values);
+const onFinish = async (values: any) => {
+  const result = await insertVrPanoMessageApi(formState)
+  if (result.code === 200) {
+    createMessage.success('提交成功')
+  } else {
+    createMessage.error('提交成功')
+  }
 };
 
 const onFinishFailed = (errorInfo: any) => {
