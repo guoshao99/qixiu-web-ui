@@ -17,6 +17,7 @@ import Components from 'unplugin-vue-components/vite'; //按需自动加载组�
 import type { UserConfig, ConfigEnv } from 'vite';
 
 import { modifyVars } from './src/assets/styles/ant/lessModifyVars';
+import vueJsx from '@vitejs/plugin-vue-jsx';
 
 function pathResolve(dir: string) {
   return resolve(__dirname, '.', dir);
@@ -93,6 +94,7 @@ export default ({ mode }: ConfigEnv): UserConfig => {
     plugins: [
       vue(),
       Unocss(),
+      vueJsx(),
       AutoImport({
         dts: './src/auto-imports.d.ts',
         imports: ['vue', 'vue-router'],

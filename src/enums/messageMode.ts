@@ -1,5 +1,5 @@
 
 export enum MessageType {
-  MESSAGE = 'messag',
+  MESSAGE = 'message',
   MODAL = 'modal',
 }

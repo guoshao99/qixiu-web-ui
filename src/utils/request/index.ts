@@ -82,10 +82,14 @@ http.interceptors.response.use(
   },
   (error: AxiosError) => {
     console.log("非正常响应2: ", error);
+
     // 请求超时的处理
     if (error.code === "ECONNABORTED" && error.message.includes("timeout")) {
       return console.error("请求超时: ", error.message);
     } 
+
+    const { msg } = error?.response?.data;
+    checkStatus(error?.response?.status, msg, MessageType.MODAL);
 
     return Promise.reject(error);
   }
