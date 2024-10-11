@@ -19,9 +19,14 @@ const routes: RouteRecordRaw[] = [
     name: '404',
   },
   {
-    path: '/view/:recordId',
+    path: '/pano/view/:recordId',
     component: () => import('@/views/pano/view.vue'),
     name: '星光云全景',
+  },
+  {
+    path: '/pano/message',
+    component: () => import('@/views/pano/message/index.vue'),
+    name: '留言咨询',
   },
   {
     path: '/album/view/:recordId',
