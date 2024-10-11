@@ -8,6 +8,9 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/index',
     component: () => import('@/views/index/index.vue'),
+    meta: {
+      title: '星光云全景'
+    }
   },
   {
     path: '/preview',
@@ -22,16 +25,25 @@ const routes: RouteRecordRaw[] = [
     path: '/pano/view/:recordId',
     component: () => import('@/views/pano/view.vue'),
     name: '星光云全景',
+    meta: {
+      title: '星光云全景'
+    }
   },
   {
     path: '/pano/message',
     component: () => import('@/views/pano/message/index.vue'),
     name: '留言咨询',
+    meta: {
+      title: '留言咨询'
+    }
   },
   {
     path: '/album/view/:recordId',
     component: () => import('@/views/album/view.vue'),
     name: '星光云电子画册',
+    meta: {
+      title: '星光云电子画册'
+    }
   },
   {
     path: '/:pathMatch(.*)*',
@@ -44,5 +56,15 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.VITE_PUBLIC_PATH),
   routes,
 });
+
+
+// 全局前置守卫，用于设置页面标题
+router.beforeEach((to, from, next) => {
+  // 如果路由对象中有标题属性，则设置文档标题
+  if (to.meta && to.meta.title) {
+    document.title = to.meta.title
+  }
+  next() // 必须调用 next() 来 resolve 这个钩子
+})
 
 export default router;
