@@ -1,7 +1,7 @@
 
 export interface LoginForm {
 
-    phone: string;
+    account: string;
 
     password: string;
 

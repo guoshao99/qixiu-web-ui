@@ -19,10 +19,10 @@
         <h3>账户登录</h3>
         
         <a-form-item
-            name="phone"
-            :rules="[{ required: true, message: '请输入手机号!' }]"
+            name="account"
+            :rules="[{ required: true, message: '请输入手机号/邮箱/账号!' }]"
           >
-          <a-input v-model:value="loginForm.phone" :maxlength="11" placeholder="请输入手机号" />
+          <a-input v-model:value="loginForm.account" :maxlength="11" placeholder="请输入手机号/邮箱/账号" />
         </a-form-item>
 
         <a-form-item
@@ -61,10 +61,10 @@
         <h3>账户注册</h3>
         
         <a-form-item
-            name="phone"
+            name="account"
             :rules="[{ required: true, message: '请输入手机号!' }]"
           >
-          <a-input v-model:value="regForm.phone" :maxlength="11" placeholder="请输入手机号" />
+          <a-input v-model:value="regForm.account" :maxlength="11" placeholder="请输入手机号" />
         </a-form-item>
 
         <a-form-item
@@ -87,7 +87,8 @@
           >
           <div class="yzmBox">
             <a-input v-model:value="regForm.code" :maxlength="6" placeholder="请输入验证码" />
-            <button class="btn">发送</button>
+            <button class="btn" @click="handleSendSms">发送</button>
+            <!-- <button class="btn disable" :disabled="true">发 送</button> -->
           </div>
         </a-form-item>
 
@@ -138,6 +139,8 @@ import { AccountBus } from '@/enums/AccountEnum'
 import { FormInstance } from 'ant-design-vue';
 import { LoginForm, RegForm } from '@/api/login/model/LoginModel';
 import { userLogin } from '@/api/login/LoginApi';
+import { Verification } from '@/enums/VerificationEnum';
+import { sendSms } from '@/api/sms/SmsApi';
 
 const route = useRoute();
 const { createMessage } = useMessage();
@@ -148,7 +151,7 @@ const loginFormRef = ref<FormInstance>();
 const regFormRef = ref<FormInstance>();
 
 const loginForm = reactive<LoginForm>({
-  phone: '',
+  account: '',
   password: '',
   code: '',
 });
@@ -165,6 +168,11 @@ const handleLogin = async () => {
   const { accessToken, refreshToken, tokenName, expireIn  } = data
 };
 
+
+const handleSendSms = async () => {
+  await sendSms({verificationEnums: Verification.REGISTER, mobile: regForm.phone});
+
+}
 
 const handleRegUser = async () => {
   console.log(789)
@@ -324,15 +332,20 @@ input {
 
 .yzmBox .btn {
   cursor: pointer;
-  width: 25%;
+  width: 30%;
   background-color: rgb(40, 110, 250);
   color: #ffffff;
   height: 40px;
   outline: none;
   border: 1px solid rgb(40, 110, 250);
-  font-size: 14px;
+  font-size: 12px;
   margin-left: 2%;
   margin-bottom: 14px;
   border-radius: 5px;
+}
+
+.yzmBox .disable{
+  background-color: #828282;
+  border: 1px solid #828282;
 }
 </style>

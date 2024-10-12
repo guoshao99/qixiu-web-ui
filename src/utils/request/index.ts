@@ -100,7 +100,7 @@ http.interceptors.response.use(
     } 
 
     const { msg } = error?.response?.data;
-    checkStatus(error?.response?.status, msg, MessageType.MODAL);
+    checkStatus(error?.response?.status, msg, MessageType.MESSAGE);
 
     return Promise.reject(error);
   }
