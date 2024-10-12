@@ -27,7 +27,7 @@
     "@codemirror/state": "^6.4.1",
     "@codemirror/theme-one-dark": "^6.1.2",
     "@codemirror/view": "^6.32.0",
-    "@photo-sphere-viewer/equirectangular-tiles-adapter": "^5.9.0",
+    "@photo-sphere-viewer/equirectangular-tiles-adapter": "^5.10.1",
     "@unocss/preset-attributify": "^0.61.0",
     "@unocss/preset-icons": "^0.61.0",
     "@unocss/preset-uno": "^0.61.0",
@@ -60,9 +60,9 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "@photo-sphere-viewer/autorotate-plugin": "^5.9.0",
-    "@photo-sphere-viewer/core": "^5.9.0",
-    "@photo-sphere-viewer/markers-plugin": "^5.9.0",
+    "@photo-sphere-viewer/autorotate-plugin": "^5.10.1",
+    "@photo-sphere-viewer/core": "^5.10.1",
+    "@photo-sphere-viewer/markers-plugin": "^5.10.1",
     "@types/lodash-es": "^4.17.12",
     "@types/qs": "^6.9.11",
     "@vitejs/plugin-vue": "^4.2.3",
