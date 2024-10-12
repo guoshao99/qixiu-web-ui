@@ -7,10 +7,10 @@
       </div>
       <div class="right">
         <!-- <p class="help">帮助中心</p> -->
-        <p class="login x-cursor-p">
-          <span>登录</span>
+        <p class="login x-cursor-p" v-if="showLogin">
+          <span @click="jumpLogin">登录</span>
           /
-          <span>注册</span>
+          <span @click="jumpRegister">注册</span>
         </p>
       </div>
     </div>
@@ -19,10 +19,29 @@
 
 <script setup lan="ts">
 import { useRouter } from 'vue-router';
+import { AccountBus } from '@/enums/AccountEnum'
+
+
+const props = defineProps({
+  showLogin: {
+    type: Boolean,
+    default: true,
+  }
+});
+
 let $router = useRouter();
 const goHome = () => {
   $router.push({ path: '/index' });
 }
+
+const jumpLogin = () => {
+  $router.push({ name: 'webLogin', query: { type: AccountBus.LOGIN } });
+}
+
+const jumpRegister = () => {
+  $router.push({ name: 'webLogin', query: { type: AccountBus.REGISTER } });
+}
+
 </script>
 
 <style scoped lang="less">

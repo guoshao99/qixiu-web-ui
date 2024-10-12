@@ -1,0 +1,7 @@
+
+
+export enum  AccountBus{
+  LOGIN = 'LOGIN',
+  REGISTER = 'REGISTER',
+  RETRIEVE_PASSWORD = 'RETRIEVE_PASSWORD',
+}

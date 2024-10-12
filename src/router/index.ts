@@ -13,6 +13,14 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/login',
+    component: () => import('@/views/login/index.vue'),
+    name: 'webLogin',
+    meta: {
+      title: '星光云全景-登录'
+    }
+  },
+  {
     path: '/preview',
     component: () => import('@/views/preview/preview.vue'),
   },
@@ -34,7 +42,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/pano/message/index.vue'),
     name: '留言咨询',
     meta: {
-      title: '留言咨询'
+      title: '星光云全景-留言咨询'
     }
   },
   {

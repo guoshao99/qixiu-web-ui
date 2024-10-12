@@ -1,0 +1,335 @@
+<!--
+ * @Descripttion: 
+ * @Author: guoshao
+ * @link：https://blog.csdn.net/qq_34523482/article/details/140058675
+ * @Date: 2024-07-26 17:18:53
+ * @LastEditTime: 2024-08-14 10:50:32
+ * @LastEditors: guoshao
+ * @contact info(联系微信|电话): 18175760278
+-->
+<template>
+  <div class="login-container">
+    <div class="Box">
+      <a-form class="xgy-form" 
+        ref="loginFormRef"
+        :model="loginForm"
+        name="basicLogin"
+        @finish="handleRegUser"
+        v-if="AccountBus.LOGIN === busType">
+        <h3>账户登录</h3>
+        
+        <a-form-item
+            name="phone"
+            :rules="[{ required: true, message: '请输入手机号!' }]"
+          >
+          <a-input v-model:value="loginForm.phone" :maxlength="11" placeholder="请输入手机号" />
+        </a-form-item>
+
+        <a-form-item
+            name="password"
+            :rules="[{ required: true, message: '请输入密码!' }]"
+          >
+          <a-input v-model:value="loginForm.password" :maxlength="20" placeholder="请输入密码" />
+        </a-form-item>
+
+        <a-form-item
+            name="code"
+            :rules="[{ required: true, message: '请输入验证码!' }]"
+          >
+          <div class="yzmBox">
+            <a-input v-model:value="loginForm.code" :maxlength="6" placeholder="请输入验证码" />
+            <button class="btn">发送</button>
+          </div>
+        </a-form-item>
+
+        <a-form-item>
+          <a-button type="primary" class="loginBtn" size="large" html-type="submit">登 录</a-button>
+        </a-form-item>
+        
+        <div class="no">
+          没有账户？<span style="text-decoration: underline;cursor: pointer;" 
+          @click="handleSwitchBus(AccountBus.REGISTER)">账户注册</span>
+        </div>
+      </a-form>
+
+      <a-form class="xgy-form" 
+        ref="regFormRef"
+        :model="regForm"
+        name="basicReg"
+        @finish="handleRegUser"
+        v-if="AccountBus.REGISTER === busType">
+        <h3>账户注册</h3>
+        
+        <a-form-item
+            name="phone"
+            :rules="[{ required: true, message: '请输入手机号!' }]"
+          >
+          <a-input v-model:value="regForm.phone" :maxlength="11" placeholder="请输入手机号" />
+        </a-form-item>
+
+        <a-form-item
+            name="password"
+            :rules="[{ required: true, message: '请输入密码!' }]"
+          >
+          <a-input v-model:value="regForm.password" :maxlength="20" placeholder="请输入密码" />
+        </a-form-item>
+
+        <a-form-item
+            name="confirmPassword"
+            :rules="[{ required: true, message: '请再次输入密码!' }]"
+          >
+          <a-input v-model:value="regForm.confirmPassword" :maxlength="20" placeholder="请再次输入密码" />
+        </a-form-item>
+
+        <a-form-item
+            name="code"
+            :rules="[{ required: true, message: '请输入验证码!' }]"
+          >
+          <div class="yzmBox">
+            <a-input v-model:value="regForm.code" :maxlength="6" placeholder="请输入验证码" />
+            <button class="btn">发送</button>
+          </div>
+        </a-form-item>
+
+        <a-form-item>
+          <a-button type="primary" class="loginBtn" size="large" html-type="submit">注 册</a-button>
+        </a-form-item>
+        
+        <div class="no">
+          已有账号？<span style="text-decoration: underline;cursor: pointer;" 
+          @click="handleSwitchBus(AccountBus.LOGIN)">账户登陆</span>
+        </div>
+      </a-form>
+
+      <!-- <form class="xgy-form" v-if="AccountBus.REGISTER === busType">
+        <h3>账户注册</h3>
+        
+        <div class="xgy-inp">
+          <input type="text" placeholder="请输入手机号">
+        </div>
+        <div class="xgy-inp">
+          <input type="password" placeholder="请输入密码">
+        </div>
+        <div class="xgy-inp">
+          <input type="password" placeholder="请再次输入密码">
+        </div>
+        
+        <div class="xgy-inp yzmBox">
+          <input type="text" placeholder="请输入验证码">
+          <button class="btn">发送</button>
+        </div>
+
+        <button class="loginBtn" @click.prevent="handleRegUser">注 册</button>
+        
+        <div class="no">
+          已有账号？<span style="text-decoration: underline;cursor: pointer;" 
+          @click="handleSwitchBus(AccountBus.LOGIN)">账户登陆</span>
+        </div>
+      </form> -->
+
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue';
+import { useMessage } from '@/hooks/web/useMessage'
+import { AccountBus } from '@/enums/AccountEnum'
+import { FormInstance } from 'ant-design-vue';
+
+const route = useRoute();
+const { createMessage } = useMessage();
+
+const busType = ref(route.query.type || AccountBus.LOGIN);
+
+const loginFormRef = ref<FormInstance>();
+const regFormRef = ref<FormInstance>();
+
+const loginForm = reactive({
+  phone: '',
+  password: '',
+  code: '',
+});
+
+const regForm = reactive({
+  phone: '',
+  password: '',
+  confirmPassword: '',
+  code: '',
+});
+
+const handleLogin = async () => {
+  console.log(789)
+};
+
+
+const handleRegUser = async () => {
+  console.log(789)
+};
+
+const handleSwitchBus = async (val:string) => {
+  busType.value = val;
+  loginFormRef.value?.resetFields();
+  regFormRef.value?.resetFields();
+};
+
+</script>
+
+<style lang="less" scoped>
+.login-container {
+  height: 100vh;
+  background: url("https://images.pexels.com/photos/290595/pexels-photo-290595.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1") no-repeat;
+  background-size: cover;
+}
+
+.Box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 360px;
+  // height: 400px;
+  display: flex;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.xgy-form{
+  width: 100%;
+}
+
+.left {
+  position: relative;
+  width: 45%;
+  height: 100%;
+  background: url("https://img0.baidu.com/it/u=4234357226,4114415663&fm=253&fmt=auto&app=138&f=PNG?w=900&h=462") no-repeat;
+  background-size: cover;
+}
+
+.right {
+  position: relative;
+  width: 55%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 1);
+}
+
+.centerBox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  text-align: center;
+}
+
+.left img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 5px;
+}
+
+.left p {
+  font-size: 14px;
+  color: #fff;
+}
+
+.left h4 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.right form {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  text-align: center;
+}
+
+h3 {
+  margin-bottom: 20px;
+}
+
+.xgy-inp{
+  display: flex;
+  -webkit-box-align: center;
+  align-items: center;
+  position: relative;
+  margin-top: 15px;
+}
+
+input {
+  width: 100%;
+  height: 40px;
+  border: 2px solid rgb(239, 239, 239);
+  background-color: transparent;
+  padding-left: 10px;
+  color: #000000;
+  margin-bottom: 15px;
+  outline: none;
+  line-height: 18px;
+  border-radius: 0px;
+  font-size: 14px;
+  
+}
+
+.a-pass {
+  height: 40px;
+  border-radius: 0px
+}
+
+.loginBtn {
+  width: 100%;
+  height: 40px;
+  // line-height: 40px;
+  text-align: center;
+  font-size: 15px;
+  color: #fff;
+  background-color: rgb(0, 85, 255);
+  outline: none;
+  border: none;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.loginBtn:hover {
+  cursor: pointer;
+  background-color: rgb(0, 85, 255);
+}
+
+.no {
+  cursor: pointer;
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #828282;
+}
+
+.yzmBox {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.yzmBox input {
+  width: 70%;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.yzmBox .btn {
+  cursor: pointer;
+  width: 25%;
+  background-color: rgb(40, 110, 250);
+  color: #ffffff;
+  height: 40px;
+  outline: none;
+  border: 1px solid rgb(40, 110, 250);
+  font-size: 14px;
+  margin-left: 2%;
+  margin-bottom: 14px;
+  border-radius: 5px;
+}
+</style>
