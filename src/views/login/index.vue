@@ -14,7 +14,7 @@
         ref="loginFormRef"
         :model="loginForm"
         name="basicLogin"
-        @finish="handleRegUser"
+        @finish="handleLogin"
         v-if="AccountBus.LOGIN === busType">
         <h3>账户登录</h3>
         
@@ -32,7 +32,7 @@
           <a-input v-model:value="loginForm.password" :maxlength="20" placeholder="请输入密码" />
         </a-form-item>
 
-        <a-form-item
+        <!-- <a-form-item
             name="code"
             :rules="[{ required: true, message: '请输入验证码!' }]"
           >
@@ -40,7 +40,7 @@
             <a-input v-model:value="loginForm.code" :maxlength="6" placeholder="请输入验证码" />
             <button class="btn">发送</button>
           </div>
-        </a-form-item>
+        </a-form-item> -->
 
         <a-form-item>
           <a-button type="primary" class="loginBtn" size="large" html-type="submit">登 录</a-button>
@@ -136,6 +136,8 @@ import { ref } from 'vue';
 import { useMessage } from '@/hooks/web/useMessage'
 import { AccountBus } from '@/enums/AccountEnum'
 import { FormInstance } from 'ant-design-vue';
+import { LoginForm, RegForm } from '@/api/login/model/LoginModel';
+import { userLogin } from '@/api/login/LoginApi';
 
 const route = useRoute();
 const { createMessage } = useMessage();
@@ -145,13 +147,13 @@ const busType = ref(route.query.type || AccountBus.LOGIN);
 const loginFormRef = ref<FormInstance>();
 const regFormRef = ref<FormInstance>();
 
-const loginForm = reactive({
+const loginForm = reactive<LoginForm>({
   phone: '',
   password: '',
   code: '',
 });
 
-const regForm = reactive({
+const regForm = reactive<RegForm>({
   phone: '',
   password: '',
   confirmPassword: '',
@@ -159,7 +161,8 @@ const regForm = reactive({
 });
 
 const handleLogin = async () => {
-  console.log(789)
+  const data = await userLogin(loginForm);
+  const { accessToken, refreshToken, tokenName, expireIn  } = data
 };
 
 

@@ -5,6 +5,9 @@ import { MessageType } from '@/enums/messageMode';
 import { checkStatus } from './checkStatus';
 import router from '@/router';
 import { globalData } from '@/setting/global';
+import { v4 as uuidv4} from 'uuid';
+import Cookie from '@/utils/cache/cookie';
+import { CommonKey } from '@/enums/CacheKeyEnum';
 
 const urlPrefix = globalData.urlPrefix;
 
@@ -31,6 +34,14 @@ http.interceptors.request.use((config: AxiosRequestConfig) => {
     if (!config.baseURL) {
       config.url = `${urlPrefix}${config.url}`
     }
+
+    let uuid = Cookie.getCookie(CommonKey.uuid);
+    if (!uuid) {
+      uuid = uuidv4();
+      Cookie.setCookie(CommonKey.uuid, uuid);
+    }
+    config.headers[CommonKey.uuid] = uuid;
+    
     return config;
   },
   (error: AxiosError) => {
