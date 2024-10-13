@@ -6,7 +6,7 @@ import { checkStatus } from './checkStatus';
 import router from '@/router';
 import { globalData } from '@/setting/global';
 import { v4 as uuidv4} from 'uuid';
-import Cookie from '@/utils/cache/cookie';
+import { Local, Cookie } from '@/utils/cache/storage';
 import { Token, CommonKey } from '@/enums/CacheKeyEnum';
 
 const urlPrefix = globalData.urlPrefix;
@@ -35,10 +35,15 @@ http.interceptors.request.use((config: AxiosRequestConfig) => {
       config.url = `${urlPrefix}${config.url}`
     }
 
-    let uuid = Cookie.getCookie(CommonKey.uuid);
+    const accessToken = Local.getItem(Token.accessToken);
+    if(accessToken) {
+      config.headers['Authorization'] = accessToken;
+    }
+
+    let uuid = Cookie.get(CommonKey.uuid);
     if (!uuid) {
       uuid = uuidv4();
-      Cookie.setCookie(CommonKey.uuid, uuid);
+      Cookie.set(CommonKey.uuid, uuid);
     }
     config.headers[CommonKey.uuid] = uuid;
     

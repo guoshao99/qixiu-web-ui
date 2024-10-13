@@ -1,8 +1,9 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import { store } from '@/store';
-import storage from '@/utils/cache/storage';
+import { Local} from '@/utils/cache/storage';
 import { Token, User } from '@/enums/CacheKeyEnum';
 import { userLogin } from '@/api/login/LoginApi';
+import { getMemberInfo } from '@/api/user/UserApi';
 import { LoginForm } from '@/api/login/model/LoginModel';
 
 interface UserState {
@@ -30,16 +31,15 @@ export const useUserState = defineStore('user', {
   }),
   getters: {
     getToken(): string {
-      return this.tokenInfo.accessToken || storage.getItem(Token.accessToken)
+      return this.tokenInfo.accessToken || Local.getItem(Token.accessToken)
     },
     getRefreshToken(): string {
-      return this.tokenInfo.refreshToken || storage.getItem(Token.refreshToken)
+      return this.tokenInfo.refreshToken || Local.getItem(Token.refreshToken)
     },
     getUserInfo(state: UserState): UserState {
-      console.log(state)
       if (state.userInfo) return { ...state }
       else 
-      return storage.getItem(User.USER_INFO)
+      return Local.getItem(User.USER_INFO)
     },
   },
   actions: {
@@ -52,21 +52,21 @@ export const useUserState = defineStore('user', {
       tokenName: ''}) {
       console.log('token info', tokenObj)
       this.tokenInfo = tokenObj
-      storage.setItem(Token.accessToken, tokenObj.accessToken)
-      storage.setItem(Token.refreshToken, tokenObj.refreshToken)
-      storage.setItem(Token.tokenName, tokenObj.tokenName)
-      storage.setItem(Token.expireIn, tokenObj.expireIn)
+      Local.setItem(Token.accessToken, tokenObj.accessToken)
+      Local.setItem(Token.refreshToken, tokenObj.refreshToken)
+      Local.setItem(Token.tokenName, tokenObj.tokenName)
+      Local.setItem(Token.expireIn, tokenObj.expireIn)
     },
-    setUserInfo(partial: Partial<UserState>) {
-      this.$patch(partial)
-      storage.setItem(User.USER_INFO, partial.userInfo)
+    setUserInfo(userInfo: object) {
+      this.userInfo = userInfo;
+      Local.setItem(User.USER_INFO, userInfo)
     },
     resetUserInfo() {
       this.$reset()
-      storage.removeAllItem()
-      storage.removeItem(Token.accessToken)
-      storage.removeItem(Token.refreshToken)
-      storage.removeItem(User.USER_INFO)
+      Local.clear()
+      Local.removeItem(Token.accessToken)
+      Local.removeItem(Token.refreshToken)
+      Local.removeItem(User.USER_INFO)
     },
     // 登录
     async login(loginForm: LoginForm) {
@@ -77,9 +77,9 @@ export const useUserState = defineStore('user', {
       this.setToken({ accessToken, refreshToken, tokenName, expireIn });
       console.log(this.getToken)
       // 获取用户信息
-      // const info = await getUserInfo()
-      // this.setUserInfo(info)
-      // return info
+      const info = await getMemberInfo()
+      this.setUserInfo(info)
+      return info
     },
 
     async logout() {

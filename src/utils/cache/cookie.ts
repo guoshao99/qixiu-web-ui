@@ -5,7 +5,7 @@ function remove(key: any, options = {}) {
 }
 
 function setCookie(key: any, value: any, options = {}) {
-    Cookies.set(key, value, { ...options, ...options });
+    Cookies.set(key, value, { ...options });
 }
 
 function getCookie(key: any) {
