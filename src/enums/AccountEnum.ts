@@ -5,3 +5,9 @@ export enum  AccountBus{
   REGISTER = 'REGISTER',
   RETRIEVE_PASSWORD = 'RETRIEVE_PASSWORD',
 }
+
+
+export enum  LoginMode{
+  PASSWORD = 'PASSWORD',
+  SMS_CODE = 'SMS_CODE',
+}

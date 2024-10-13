@@ -420,3 +420,13 @@ export function toggleFullScreen() {
     }
   }
 }
+
+export const validateMobile = (value: string) => {
+  const regex = /^1[3-9]\d{9}$/;
+  return regex.test(value);
+}
+
+export const validatePassword = (value: string) => {
+  const regex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+  return regex.test(value);
+}

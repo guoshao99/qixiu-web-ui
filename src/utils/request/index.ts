@@ -7,7 +7,7 @@ import router from '@/router';
 import { globalData } from '@/setting/global';
 import { v4 as uuidv4} from 'uuid';
 import Cookie from '@/utils/cache/cookie';
-import { CommonKey } from '@/enums/CacheKeyEnum';
+import { Token, CommonKey } from '@/enums/CacheKeyEnum';
 
 const urlPrefix = globalData.urlPrefix;
 

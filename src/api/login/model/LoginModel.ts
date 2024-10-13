@@ -6,6 +6,8 @@ export interface LoginForm {
     password: string;
 
     code: string;
+
+    loginMode: string;
   
 }
 

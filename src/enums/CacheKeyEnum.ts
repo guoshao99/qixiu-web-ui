@@ -1,7 +1,14 @@
 export enum  CommonKey{
-    token = 'token',
-    accessToken = 'accessToken',
     uuid = 'uuid',
+}
+
+export enum  Token{
+    accessToken = 'accessToken',
+    refreshToken = 'refreshToken',
     expireIn = 'expireIn',
     tokenName = 'tokenName',
+}
+
+export enum User {
+    USER_INFO = 'userInfo',
 }

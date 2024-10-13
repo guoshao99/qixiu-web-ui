@@ -22,14 +22,14 @@
             name="account"
             :rules="[{ required: true, message: '请输入手机号/邮箱/账号!' }]"
           >
-          <a-input v-model:value="loginForm.account" :maxlength="11" placeholder="请输入手机号/邮箱/账号" />
+          <a-input v-model:value="loginForm.account" :maxlength="30" placeholder="请输入手机号/邮箱/账号" />
         </a-form-item>
 
         <a-form-item
             name="password"
             :rules="[{ required: true, message: '请输入密码!' }]"
           >
-          <a-input v-model:value="loginForm.password" :maxlength="20" placeholder="请输入密码" />
+          <a-input type="password" v-model:value="loginForm.password" :maxlength="20" placeholder="请输入密码" />
         </a-form-item>
 
         <!-- <a-form-item
@@ -47,7 +47,7 @@
         </a-form-item>
         
         <div class="no">
-          没有账户？<span style="text-decoration: underline;cursor: pointer;" 
+          没有账户？<span class="entry"
           @click="handleSwitchBus(AccountBus.REGISTER)">账户注册</span>
         </div>
       </a-form>
@@ -55,40 +55,39 @@
       <a-form class="xgy-form" 
         ref="regFormRef"
         :model="regForm"
+        :rules="regRules"
         name="basicReg"
         @finish="handleRegUser"
         v-if="AccountBus.REGISTER === busType">
         <h3>账户注册</h3>
         
         <a-form-item
-            name="account"
-            :rules="[{ required: true, message: '请输入手机号!' }]"
+            name="phone"
           >
-          <a-input v-model:value="regForm.account" :maxlength="11" placeholder="请输入手机号" />
+          <a-input v-model:value="regForm.phone" :maxlength="11" placeholder="请输入手机号" />
         </a-form-item>
 
         <a-form-item
             name="password"
-            :rules="[{ required: true, message: '请输入密码!' }]"
           >
-          <a-input v-model:value="regForm.password" :maxlength="20" placeholder="请输入密码" />
+          <a-input type="password" v-model:value="regForm.password" :maxlength="20" placeholder="请输入密码" />
         </a-form-item>
 
         <a-form-item
             name="confirmPassword"
-            :rules="[{ required: true, message: '请再次输入密码!' }]"
           >
-          <a-input v-model:value="regForm.confirmPassword" :maxlength="20" placeholder="请再次输入密码" />
+          <a-input type="password" v-model:value="regForm.confirmPassword" :maxlength="20" placeholder="请再次输入密码" />
         </a-form-item>
 
         <a-form-item
             name="code"
-            :rules="[{ required: true, message: '请输入验证码!' }]"
           >
           <div class="yzmBox">
             <a-input v-model:value="regForm.code" :maxlength="6" placeholder="请输入验证码" />
-            <button class="btn" @click="handleSendSms">发送</button>
-            <!-- <button class="btn disable" :disabled="true">发 送</button> -->
+            <button class="btn" @click.prevent="handleSendSms" v-if="!isRunning">发 送</button>
+            <button class="btn disable" :disabled="true" v-else>
+              {{ remainingTime }}秒后可重新获取
+            </button>
           </div>
         </a-form-item>
 
@@ -97,7 +96,7 @@
         </a-form-item>
         
         <div class="no">
-          已有账号？<span style="text-decoration: underline;cursor: pointer;" 
+          已有账号？<span class="entry"
           @click="handleSwitchBus(AccountBus.LOGIN)">账户登陆</span>
         </div>
       </a-form>
@@ -135,17 +134,27 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { useMessage } from '@/hooks/web/useMessage'
-import { AccountBus } from '@/enums/AccountEnum'
+import { AccountBus, LoginMode } from '@/enums/AccountEnum'
 import { FormInstance } from 'ant-design-vue';
 import { LoginForm, RegForm } from '@/api/login/model/LoginModel';
-import { userLogin } from '@/api/login/LoginApi';
+import { userLogin, register } from '@/api/login/LoginApi';
 import { Verification } from '@/enums/VerificationEnum';
 import { sendSms } from '@/api/sms/SmsApi';
+import { validateMobile, validatePassword } from '@/utils/utils'
+import { Rule } from 'ant-design-vue/es/form';
+import { useUserState } from '@/store/modules/user'
+
+const userState = useUserState()
 
 const route = useRoute();
 const { createMessage } = useMessage();
 
 const busType = ref(route.query.type || AccountBus.LOGIN);
+
+const countDownTime = ref(60);
+const isRunning = ref(false);
+const remainingTime = ref(0);
+let timer: number | undefined;
 
 const loginFormRef = ref<FormInstance>();
 const regFormRef = ref<FormInstance>();
@@ -154,6 +163,7 @@ const loginForm = reactive<LoginForm>({
   account: '',
   password: '',
   code: '',
+  loginMode: LoginMode.PASSWORD,
 });
 
 const regForm = reactive<RegForm>({
@@ -163,25 +173,100 @@ const regForm = reactive<RegForm>({
   code: '',
 });
 
+const validatePhone = async (_rule: Rule, value: string) => {
+  if (value === '') {
+    return Promise.reject('请输入手机号');
+  }
+  if(!validateMobile(value)) {
+    return Promise.reject('手机号格式不正确');
+  }
+  if (regForm.phone !== '') {
+    // regFormRef.value.validateFields('phone');
+  }
+  return Promise.resolve();
+};
+
+
+const validatePass = async (_rule: Rule, value: string) => {
+  if (value === '') {
+    return Promise.reject('请输入密码');
+  }else if(!validatePassword(value)) {
+    return Promise.reject('密码长度最少8位,且需要有字母加数字');
+  }
+  return Promise.resolve();
+};
+
+const validatePassUniformity = async (_rule: Rule, value: string) => {
+  if (value === '') {
+    return Promise.reject('请再次输入密码');
+  } else if(regForm.password !== regForm.confirmPassword) {
+    return Promise.reject('密码不一致,请重新输入');
+  }
+  return Promise.resolve();
+};
+
+
+const regRules: Record<string, Rule[]> = {
+  phone: [{ required: true, validator: validatePhone, trigger: 'change' }],
+  password: [{ required: true, validator: validatePass, trigger: 'change' }],
+  confirmPassword: [{ validator: validatePassUniformity, trigger: 'change' }],
+  code: [{ required: true, message: '请输入验证码', trigger: 'change' }],
+};
+
+
 const handleLogin = async () => {
-  const data = await userLogin(loginForm);
-  const { accessToken, refreshToken, tokenName, expireIn  } = data
+  await userState.login(loginForm);
 };
 
 
 const handleSendSms = async () => {
+  // regFormRef.value?.validate();
+  if(!regForm.phone) {
+    createMessage.error('请输入手机号');
+    return;
+  }
+  if(!validateMobile(regForm.phone)) {
+    createMessage.error('手机号格式不正确');
+    return;
+  }
   await sendSms({verificationEnums: Verification.REGISTER, mobile: regForm.phone});
+  createMessage.success('发送成功')
+  startTimer();
 
 }
 
+const startTimer = () => {
+  remainingTime.value = countDownTime.value;
+  isRunning.value = true;
+
+  timer = setInterval(() => {
+    if (remainingTime.value > 0) {
+      remainingTime.value--;
+    } else {
+      clearInterval(timer);
+      isRunning.value = false;
+    }
+  }, 1000);
+};
+
 const handleRegUser = async () => {
-  console.log(789)
+  const data = await register(regForm);
+  if(data) {
+    createMessage.success('注册成功');
+    busType.value = AccountBus.LOGIN;
+  } else {
+    createMessage.error('注册失败');
+  }
 };
 
 const handleSwitchBus = async (val:string) => {
   busType.value = val;
   loginFormRef.value?.resetFields();
   regFormRef.value?.resetFields();
+
+  isRunning.value = false;
+  remainingTime.value = 0;
+  clearInterval(timer);
 };
 
 </script>
@@ -317,6 +402,11 @@ input {
   text-align: center;
   font-size: 12px;
   color: #828282;
+  .entry{
+    text-decoration: underline;
+    cursor: pointer;
+    color: rgb(0, 85, 255);
+  }
 }
 
 .yzmBox {
