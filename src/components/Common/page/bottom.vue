@@ -19,8 +19,8 @@
 <style scoped lang="less">
 .c-bottom {
     width: 100%;
-    height: 50px;
-    background-color: #f0f2f5;
+    height: 60px;
+    background-color: #fff;
     display: flex;
     justify-content: center;
 

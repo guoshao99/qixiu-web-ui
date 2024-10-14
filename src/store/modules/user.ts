@@ -13,9 +13,7 @@ interface UserState {
     expireIn: number | null,
     tokenName: string
   }
-  userInfo: {
-
-  }
+  userInfo: object | null
 }
 // 第一个参数是应用程序中 store 的唯一 id
 // 第二个参数是对象，存放state、getters、actions
@@ -27,7 +25,7 @@ export const useUserState = defineStore('user', {
       expireIn: null,
       tokenName: ''
     },
-    userInfo: {}
+    userInfo: null
   }),
   getters: {
     getToken(): string {
@@ -36,11 +34,15 @@ export const useUserState = defineStore('user', {
     getRefreshToken(): string {
       return this.tokenInfo.refreshToken || Local.getItem(Token.refreshToken)
     },
-    getUserInfo(state: UserState): UserState {
-      if (state.userInfo) return { ...state }
+    getCacheUser(state): object {
+      console.log(state.userInfo)
+      if (state.userInfo) return state.userInfo
       else 
       return Local.getItem(User.USER_INFO)
     },
+    getHasLogin(): boolean {
+      return Local.getItem(User.HAS_LOGIN)
+    }
   },
   actions: {
     /**
@@ -50,7 +52,6 @@ export const useUserState = defineStore('user', {
       refreshToken: '',
       expireIn: null,
       tokenName: ''}) {
-      console.log('token info', tokenObj)
       this.tokenInfo = tokenObj
       Local.setItem(Token.accessToken, tokenObj.accessToken)
       Local.setItem(Token.refreshToken, tokenObj.refreshToken)
@@ -59,7 +60,9 @@ export const useUserState = defineStore('user', {
     },
     setUserInfo(userInfo: object) {
       this.userInfo = userInfo;
+      console.log(userInfo)
       Local.setItem(User.USER_INFO, userInfo)
+      Local.setItem(User.HAS_LOGIN, true);
     },
     resetUserInfo() {
       this.$reset()
@@ -67,6 +70,7 @@ export const useUserState = defineStore('user', {
       Local.removeItem(Token.accessToken)
       Local.removeItem(Token.refreshToken)
       Local.removeItem(User.USER_INFO)
+      Local.setItem(User.HAS_LOGIN, false);
     },
     // 登录
     async login(loginForm: LoginForm) {
@@ -75,7 +79,6 @@ export const useUserState = defineStore('user', {
       const { accessToken, refreshToken, tokenName, expireIn  } = data
   
       this.setToken({ accessToken, refreshToken, tokenName, expireIn });
-      console.log(this.getToken)
       // 获取用户信息
       const info = await getMemberInfo()
       this.setUserInfo(info)
@@ -87,7 +90,7 @@ export const useUserState = defineStore('user', {
       //   await UserApi.logout()
       // }
       // this.resetUserInfo()
-      // storage.setHasLogout(true)
+      // Local.setItem(User.HAS_LOGIN, false);
       // toLogin()
     },
   },

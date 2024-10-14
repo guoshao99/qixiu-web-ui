@@ -11,4 +11,5 @@ export enum  Token{
 
 export enum User {
     USER_INFO = 'userInfo',
+    HAS_LOGIN = 'hasLogin'
 }

@@ -5,9 +5,12 @@
         <img src="../../../assets/logo.png" alt="星光云">
         <p>星光云VR全景平台</p>
       </div>
-      <div class="right">
+      <div class="right" v-if="userState.getHasLogin">
+        <img :src="userInfo.avatarUrl" alt="用户头像">
+      </div>
+      <div class="right" v-else>
         <!-- <p class="help">帮助中心</p> -->
-        <p class="login x-cursor-p" v-if="showLogin">
+        <p class="login x-cursor-p">
           <span @click="jumpLogin">登录</span>
           /
           <span @click="jumpRegister">注册</span>
@@ -20,7 +23,12 @@
 <script setup lan="ts">
 import { useRouter } from 'vue-router';
 import { AccountBus } from '@/enums/AccountEnum'
+import { useUserState } from '@/store/modules/user'
+import { storeToRefs } from 'pinia';
 
+const userState = useUserState()
+
+const userInfo = userState.getCacheUser;
 
 const props = defineProps({
   showLogin: {
@@ -87,6 +95,12 @@ const jumpRegister = () => {
 
       .help {
         margin-right: 10px;
+      }
+
+      img {
+        width: 40px;
+        margin-right: 10px;
+        cursor: pointer;
       }
     }
   }

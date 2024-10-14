@@ -150,6 +150,7 @@ const onFinishFailed = (errorInfo: any) => {
 
 .mess-form{
   padding: 20px;
+  background: #fff;
 }
 
 </style>
