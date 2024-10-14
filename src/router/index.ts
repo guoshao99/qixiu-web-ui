@@ -10,7 +10,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/index/index.vue'),
     name: 'index',
     meta: {
-      title: '星光云'
+      title: '星光云全景'
     }
   },
   {
@@ -18,7 +18,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/login/index.vue'),
     name: 'webLogin',
     meta: {
-      title: '星光云-登录'
+      title: '登录'
     }
   },
   {
@@ -35,7 +35,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/pano/view.vue'),
     name: 'PanoView',
     meta: {
-      title: '星光云-VR全景展示'
+      title: 'VR全景展示'
     }
   },
   {
@@ -43,7 +43,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/pano/message/index.vue'),
     name: 'panoMessage',
     meta: {
-      title: '星光云-VR全景留言咨询'
+      title: 'VR全景留言咨询'
     }
   },
   {
@@ -51,7 +51,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/album/view.vue'),
     name: 'albumView',
     meta: {
-      title: '星光云-电子画册'
+      title: '电子画册'
     }
   },
   {
@@ -71,7 +71,7 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   // 如果路由对象中有标题属性，则设置文档标题
   if (to.meta && to.meta.title) {
-    document.title = to.meta.title
+    document.title = to.meta.title + '-' + import.meta.env.VITE_APP_TITLE
   }
   next() // 必须调用 next() 来 resolve 这个钩子
 })
