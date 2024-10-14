@@ -17,12 +17,12 @@
       <div class="mess-form">
         <a-form
           :model="formState"
+          ref="messageFormRef"
           name="basic"
           :label-col="{ span: 4 }"
           :wrapper-col="{ span: 14 }"
           autocomplete="off"
           @finish="onFinish"
-          @finishFailed="onFinishFailed"
         >
           <a-input type="hidden" v-model:value="formState.busId" />
 
@@ -48,7 +48,6 @@
           <a-form-item
             label="性别"
             name="gender"
-            :rules="[{ required: true, message: '请输入性别!' }]"
           >
             <a-radio-group v-model:value="formState.gender" placeholder="请选择性别">
               <a-radio :value="1">男</a-radio>
@@ -57,21 +56,20 @@
           </a-form-item>
 
           <a-form-item
-            label="邮箱"
-            name="email"
-            :rules="[{ required: true, message: '不是有效的邮箱!', type: 'email' }]"
-          >
-            <!-- <a-input v-model:value="formState.email" size="large" :maxlength="100" allowClear showCount placeholder="请输入邮箱" /> -->
-            <a-mentions v-model:value="formState.email" split="" :options="emailOptions"
-            style="height: 40px;" placeholder="请输入邮箱"></a-mentions>
-          </a-form-item>
-
-          <a-form-item
             label="联系电话"
             name="contactNumber"
             :rules="[{ required: true, message: '请输入联系电话!' }]"
           >
             <a-input v-model:value="formState.contactNumber" size="large" :maxlength="50" allowClear showCount  placeholder="请输入联系电话" />
+          </a-form-item>
+
+          <a-form-item
+            label="邮箱"
+            name="email"
+          >
+            <!-- <a-input v-model:value="formState.email" size="large" :maxlength="100" allowClear showCount placeholder="请输入邮箱" /> -->
+            <a-mentions v-model:value="formState.email" split="" :options="emailOptions"
+            style="height: 40px;" placeholder="请输入邮箱"></a-mentions>
           </a-form-item>
 
           <a-form-item
@@ -99,7 +97,8 @@
           </a-form-item>
 
           <a-form-item :wrapper-col="wrapperCol">
-            <a-button type="primary" size="large" html-type="submit">立 即 提 交</a-button>
+            <a-button size="large" @click.prevent="backPanoView">返 回</a-button>
+            <a-button type="primary" class="ml-2" size="large" html-type="submit">立 即 提 交</a-button>
           </a-form-item>
         </a-form>
 
@@ -115,9 +114,17 @@ import { useMessage } from '@/hooks/web/useMessage'
 import {  VrPanoMessageInsertOrUpdateForm } from '@/api/pano/model/VrPanoMessageModel';
 import {  insertVrPanoMessageApi } from '@/api/pano/VrPanoMessageApi';
 import { emailOptions } from '@/utils/common';
+import { FormInstance } from 'ant-design-vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+const route = useRoute();
 
 const { createMessage } = useMessage();
 
+const panoId = route.query.panoId;
+
+const messageFormRef = ref<FormInstance>();
 const wrapperCol = ref({ offset: 4, span: 16 })
 
 const formState = reactive<VrPanoMessageInsertOrUpdateForm>({
@@ -128,22 +135,28 @@ const formState = reactive<VrPanoMessageInsertOrUpdateForm>({
   companyName: '',
   fullName: '',
   gender: 1,
-  busId: null,
+  busId: `${panoId}`,
   website: '',
 });
 
 const onFinish = async (values: any) => {
+  if(!panoId) {
+    createMessage.error('参数错误');
+    return;
+  }
+  formState.busId = `${panoId}`;
   const result = await insertVrPanoMessageApi(formState)
-  if (result.code === 200) {
+  if (result) {
+    messageFormRef.value?.resetFields()
     createMessage.success('提交成功')
   } else {
-    createMessage.error('提交成功')
+    createMessage.error('提交失败')
   }
 };
 
-const onFinishFailed = (errorInfo: any) => {
-  console.log('Failed:', errorInfo);
-};
+const backPanoView = () =>{
+  router.go(-1);
+}
 </script>
 
 <style lang="less" scoped>
@@ -152,5 +165,6 @@ const onFinishFailed = (errorInfo: any) => {
   padding: 20px;
   background: #fff;
 }
+
 
 </style>

@@ -35,7 +35,6 @@ export const useUserState = defineStore('user', {
       return this.tokenInfo.refreshToken || Local.getItem(Token.refreshToken)
     },
     getCacheUser(state): object {
-      console.log(state.userInfo)
       if (state.userInfo) return state.userInfo
       else 
       return Local.getItem(User.USER_INFO)

@@ -232,7 +232,7 @@
             </li>
             <li v-show="vrPanoramaSetting.messageSwitch" @click.stop="handleMessageClick">
               <img :src="vrPanoramaSetting.messageLogo" alt="icon" />
-              <div>留言</div>
+              <div>评论</div>
             </li>
           </ul>
         </div>
@@ -355,6 +355,9 @@ import { useMessage } from '@/hooks/web/useMessage'
 import { MarkerWay, MarkerType, LinkOpenType, ModalOpenType } from '@/enums/panoramaEnum';
 import ModalComponent from '@/components/Modal/index.vue';
 import MyVideo from '@/components/MyVideo/index.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 
 const { createMessage } = useMessage();
 
@@ -1074,6 +1077,8 @@ function handerHotMarkerOperate() {
       return;
     }
     videoShow.value = true;
+  } else if(marker.markerType === MarkerType.MESSAGE_INQUIRY) {
+    router.push({ name: 'panoMessage', query: { panoId: recordId.value } });
   }
 }
 

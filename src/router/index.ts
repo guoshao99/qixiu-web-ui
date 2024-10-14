@@ -10,7 +10,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/index/index.vue'),
     name: 'index',
     meta: {
-      title: '星光云全景'
+      title: '星光云'
     }
   },
   {
@@ -18,7 +18,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/login/index.vue'),
     name: 'webLogin',
     meta: {
-      title: '星光云全景-登录'
+      title: '星光云-登录'
     }
   },
   {
@@ -33,25 +33,25 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/pano/view/:recordId',
     component: () => import('@/views/pano/view.vue'),
-    name: '星光云全景',
+    name: 'PanoView',
     meta: {
-      title: '星光云全景'
+      title: '星光云-VR全景展示'
     }
   },
   {
     path: '/pano/message',
     component: () => import('@/views/pano/message/index.vue'),
-    name: '留言咨询',
+    name: 'panoMessage',
     meta: {
-      title: '星光云全景-留言咨询'
+      title: '星光云-VR全景留言咨询'
     }
   },
   {
     path: '/album/view/:recordId',
     component: () => import('@/views/album/view.vue'),
-    name: '星光云电子画册',
+    name: 'albumView',
     meta: {
-      title: '星光云电子画册'
+      title: '星光云-电子画册'
     }
   },
   {
