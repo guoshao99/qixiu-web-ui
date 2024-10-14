@@ -7,9 +7,8 @@ import ant from 'ant-design-vue';
 import CommonBottom from '@/components/Common/page/bottom.vue';
 import CommonTop from '@/components/Common/page/top.vue';
 
-// import 'ant-design-vue/dist/antd.dark.less';
-// import '@/assets/styles/views/app.less';
-// import '@/assets/styles/ant/base.less';
+import '@/assets/styles/views/app.less';
+import '@/assets/styles/ant/base.less';
 import '@/assets/styles/base/global.less';
 
 import 'uno.css'

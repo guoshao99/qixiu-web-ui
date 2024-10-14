@@ -22,7 +22,7 @@
             name="account"
             :rules="[{ required: true, message: '请输入手机号/邮箱/账号!' }]"
           >
-          <a-input v-model:value="loginForm.account" autocomplete="off" :maxlength="30" placeholder="请输入手机号/邮箱/账号" />
+          <a-input v-model:value="loginForm.account" :maxlength="30" placeholder="请输入手机号/邮箱/账号" />
         </a-form-item>
 
         <a-form-item
@@ -64,7 +64,7 @@
         <a-form-item
             name="phone"
           >
-          <a-input v-model:value="regForm.phone" autocomplete="off" :maxlength="11" placeholder="请输入手机号" />
+          <a-input v-model:value="regForm.phone" :maxlength="11" placeholder="请输入手机号" />
         </a-form-item>
 
         <a-form-item
