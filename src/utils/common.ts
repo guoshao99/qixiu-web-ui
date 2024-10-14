@@ -2,7 +2,7 @@
 /**
  * 邮箱后缀列表
  */
-const emailOptions = [
+export const emailOptions = [
     {
       value: 'qq.com‌',
       label: 'qq.com‌',
@@ -49,7 +49,38 @@ const emailOptions = [
     }
 ];
 
+export function isWeiXin() {
+  const userAgent = navigator.userAgent.toLowerCase();
+  return /micromessenger/.test(userAgent);
+}
 
-export {
-    emailOptions,
+export function whetherNavigate(router) {
+
+  const currentRoute = router.currentRoute.value;
+
+  if (router.getRoutes().length > 1) {
+    if (currentRoute.path === '/login') {
+      navigationToBack(router);
+    } else {
+      if (!currentRoute.path || currentRoute.path === 'undefined') {
+        navigationToBack(router);
+      } else {
+        router.go(-router.getRoutes().length);
+      }
+    }
+  } else {
+    backToHome(router);
+  }
+}
+
+export function navigationToBack(router) {
+  if (isWeiXin()) {
+    router.go(-router.getRoutes().length);
+  } else {
+    backToHome(router)
+  }
+}
+
+export function backToHome(router) {
+  router.push({ name: 'index'});
 }

@@ -22,14 +22,14 @@
             name="account"
             :rules="[{ required: true, message: '请输入手机号/邮箱/账号!' }]"
           >
-          <a-input v-model:value="loginForm.account" :maxlength="30" placeholder="请输入手机号/邮箱/账号" />
+          <a-input v-model:value="loginForm.account" autocomplete="off" :maxlength="30" placeholder="请输入手机号/邮箱/账号" />
         </a-form-item>
 
         <a-form-item
             name="password"
             :rules="[{ required: true, message: '请输入密码!' }]"
           >
-          <a-input type="password" v-model:value="loginForm.password" :maxlength="20" placeholder="请输入密码" />
+          <a-input type="password" v-model:value="loginForm.password" autocomplete="off" :maxlength="20" placeholder="请输入密码" />
         </a-form-item>
 
         <!-- <a-form-item
@@ -64,19 +64,19 @@
         <a-form-item
             name="phone"
           >
-          <a-input v-model:value="regForm.phone" :maxlength="11" placeholder="请输入手机号" />
+          <a-input v-model:value="regForm.phone" autocomplete="off" :maxlength="11" placeholder="请输入手机号" />
         </a-form-item>
 
         <a-form-item
             name="password"
           >
-          <a-input type="password" v-model:value="regForm.password" :maxlength="20" placeholder="请输入密码" />
+          <a-input type="password" v-model:value="regForm.password" autocomplete="off" :maxlength="20" placeholder="请输入密码" />
         </a-form-item>
 
         <a-form-item
             name="confirmPassword"
           >
-          <a-input type="password" v-model:value="regForm.confirmPassword" :maxlength="20" placeholder="请再次输入密码" />
+          <a-input type="password" v-model:value="regForm.confirmPassword" autocomplete="off" :maxlength="20" placeholder="请再次输入密码" />
         </a-form-item>
 
         <a-form-item
@@ -92,7 +92,7 @@
         </a-form-item>
 
         <a-form-item>
-          <a-button type="primary" class="loginBtn" size="large" html-type="submit">注 册</a-button>
+          <a-button type="primary" class="loginBtn" :disabled="isClickLogin" size="large" html-type="submit">注 册</a-button>
         </a-form-item>
         
         <div class="no">
@@ -137,20 +137,25 @@ import { useMessage } from '@/hooks/web/useMessage'
 import { AccountBus, LoginMode } from '@/enums/AccountEnum'
 import { FormInstance } from 'ant-design-vue';
 import { LoginForm, RegForm } from '@/api/login/model/LoginModel';
-import { userLogin, register } from '@/api/login/LoginApi';
+import { register } from '@/api/login/LoginApi';
 import { Verification } from '@/enums/VerificationEnum';
 import { sendSms } from '@/api/sms/SmsApi';
 import { validateMobile, validatePassword } from '@/utils/utils'
 import { Rule } from 'ant-design-vue/es/form';
 import { useUserState } from '@/store/modules/user'
+import { whetherNavigate } from '@/utils/common'
+import { useRouter } from 'vue-router';
 
 const userState = useUserState()
+const router = useRouter();
 
 const route = useRoute();
+
 const { createMessage } = useMessage();
 
 const busType = ref(route.query.type || AccountBus.LOGIN);
 
+const isClickLogin = ref(false);
 const countDownTime = ref(60);
 const isRunning = ref(false);
 const remainingTime = ref(0);
@@ -215,7 +220,18 @@ const regRules: Record<string, Rule[]> = {
 
 
 const handleLogin = async () => {
+
+  isClickLogin.value = true;
+
   await userState.login(loginForm);
+  createMessage.success('登录成功');
+
+  loginFormRef.value?.resetFields();
+  
+  setTimeout(() => {
+    isClickLogin.value = false;
+    whetherNavigate(router);
+  }, 1000);
 };
 
 

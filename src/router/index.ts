@@ -8,6 +8,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/index',
     component: () => import('@/views/index/index.vue'),
+    name: 'index',
     meta: {
       title: '星光云全景'
     }
