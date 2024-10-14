@@ -32,11 +32,11 @@ const back = () => {};
 .main-container {
   flex-direction: row;
   padding: 19px 70px;
-  background-color: @bg-color;
+  background-color: #ffffff;
 }
 
 .card {
-  background-color: @white-color;
+  background-color: #ffffff;
   padding: 30px;
 
   :deep(.ant-btn) {

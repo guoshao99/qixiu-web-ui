@@ -68,8 +68,8 @@ export default defineComponent({
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: @white-color;
-  background-color: @box-bg-color;
+  color: #ffffff;
+  background-color: #ffffff;
   height: 76px;
   padding: 0 70px;
 }
