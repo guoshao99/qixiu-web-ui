@@ -16,7 +16,6 @@ import AutoImport from 'unplugin-auto-import/vite'; //按需自动加载API插�
 import Components from 'unplugin-vue-components/vite'; //按需自动加载组件
 import type { UserConfig, ConfigEnv } from 'vite';
 
-import { modifyVars } from './src/assets/styles/ant/lessModifyVars';
 import vueJsx from '@vitejs/plugin-vue-jsx';
 
 function pathResolve(dir: string) {
@@ -82,10 +81,7 @@ export default ({ mode }: ConfigEnv): UserConfig => {
       preprocessorOptions: {
         less: {
           modifyVars: {
-            hack: `true; @import (reference) "${resolve(
-              'src/assets/styles/abstracts/index.less',
-            )}";`,
-            ...modifyVars,
+            
           },
           javascriptEnabled: true,
         },
