@@ -64,7 +64,7 @@
         <a-form-item
             name="phone"
           >
-          <a-input v-model:value="regForm.phone" :maxlength="11" placeholder="请输入手机号" />
+          <a-input v-model:value="regForm.phone"  :maxlength="11" placeholder="请输入手机号" />
         </a-form-item>
 
         <a-form-item
