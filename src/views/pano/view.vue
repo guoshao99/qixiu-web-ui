@@ -232,7 +232,7 @@
             </li>
             <li v-show="vrPanoramaSetting.messageSwitch" @click.stop="handleMessageClick">
               <img :src="vrPanoramaSetting.messageLogo" alt="icon" />
-              <div>评论</div>
+              <div>留言</div>
             </li>
           </ul>
         </div>
