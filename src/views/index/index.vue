@@ -9,24 +9,7 @@
 -->
 <template>
 
-  <nav class="navbar w">
-    <div class="logo">
-      <h1>网页响应式</h1>
-    </div>
-    <ul>
-      <li><a href="index.html">网站首页</a></li>
-      <li><a href="#">网页响应式</a></li>
-      <li><a href="#">搜索</a></li>
-      <li><a href="#">媒体查询</a></li>
-    </ul>
-    <!-- 手机端 -->
-    <div class="hbg">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-  </nav>
-
+  <Header />
 
   <div class="banner">
     <div class="swiper mySwiper swiper-container">
@@ -110,13 +93,14 @@
     </div>
   </div>
 
-  <footer>
-    网站响应式
-  </footer>
+  <Footer />
 </template>
 
 
 <script lang="ts" setup>
+
+import Footer from '@/components/Layout/Footer/index.vue';
+import Header from '@/components/Layout/Header/index.vue';
 
 </script>
 
@@ -236,16 +220,6 @@
   background-color: #666;
 }
 
-/* 网站底部 */
-footer {
-  text-align: center;
-  font-size: 15px;
-  color: #fff;
-  background-color: #000000;
-  line-height: 50px;
-}
-
-
 .pp-img {
   width: 100%;
   height: 300px;
@@ -279,26 +253,6 @@ footer {
 
 
 /* 媒体查询 */
-
-
-@media screen and (max-width:1600px) {
-  .w {
-    max-width: 1400px;
-  }
-}
-
-@media screen and (max-width:1400px) {
-  .w {
-    max-width: 1200px;
-  }
-}
-
-@media screen and (max-width:1200px) {
-  .w {
-    max-width: 1000px;
-  }
-}
-
 @media screen and (max-width:1000px) {
   .w {
     max-width: 100%;
