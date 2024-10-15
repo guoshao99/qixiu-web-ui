@@ -221,8 +221,12 @@ const regRules: Record<string, Rule[]> = {
 
 const handleLogin = async () => {
 
-  isClickLogin.value = true;
+  if(isClickLogin.value) {
+    return;
+  }
 
+  isClickLogin.value = true;
+  
   await userState.login(loginForm);
   createMessage.success('登录成功');
 

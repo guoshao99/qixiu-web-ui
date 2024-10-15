@@ -9,14 +9,25 @@
 -->
 <template>
   <nav class="navbar w">
-    <div class="logo">
-      <h1>星光云</h1>
+    <div class="logo" @click="goHome">
+      <img src="../../../assets/logo.png" alt="星光云">
+      <span>星光云</span>
     </div>
     <ul>
       <li><a href="index">首页</a></li>
       <li><a href="#">首页B</a></li>
       <li><a href="#">首页C</a></li>
       <li><a href="#">首页D</a></li>
+    </ul>
+    <ul class="login">
+      <img class="avatar"
+        v-if="hasLogin" 
+        :src="userInfo.avatarUrl" alt="用户头像">
+      <p class="x-cursor-p" v-else>
+        <a @click="jumpLogin">登录</a>
+        |
+        <a @click="jumpRegister">注册</a>
+      </p>
     </ul>
     <!-- 手机端 -->
     <div class="hbg">
@@ -29,6 +40,35 @@
 
 
 <script lang="ts" setup>
+
+import { useRouter } from 'vue-router';
+import { AccountBus } from '@/enums/AccountEnum'
+import { useUserState } from '@/store/modules/user'
+
+const userState = useUserState()
+const userInfo = userState.getCacheUser;
+const hasLogin = ref(userState.getHasLogin);
+
+
+const props = defineProps({
+  title: {
+    type: String,
+    default: '',
+  }
+});
+
+let $router = useRouter();
+const goHome = () => {
+  $router.push({ path: '/index' });
+}
+
+const jumpLogin = () => {
+  $router.push({ name: 'webLogin', query: { type: AccountBus.LOGIN } });
+}
+
+const jumpRegister = () => {
+  $router.push({ name: 'webLogin', query: { type: AccountBus.REGISTER } });
+}
 
 </script>
 
@@ -64,6 +104,26 @@ nav {
 	width: 20%;
 	height: 50px;
 	line-height: 50px;
+  img {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+  }
+}
+
+.logo:hover {
+  cursor: pointer;
+}
+
+.login {
+  width: 10% !important;
+  .avatar {
+    width: 45px;
+    height: 45px;
+  }
+  a:hover {
+    color: blue;
+  }
 }
 
 .navbar ul {
