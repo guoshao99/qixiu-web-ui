@@ -9,7 +9,7 @@
 -->
 <template>
   <footer>
-    网站响应式
+    星光云平台
   </footer>
 </template>
 

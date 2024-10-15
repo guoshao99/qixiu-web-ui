@@ -14,68 +14,64 @@
   <div class="banner">
     <div class="swiper mySwiper swiper-container">
       <div class="swiper-wrapper">
-        <div class="swiper-slide">
-          <img src="./img/img.webp" alt="">
-        </div>
-        <div class="swiper-slide">
-          <img src="./img/img.webp" alt="">
-        </div>
-        <div class="swiper-slide">
-          <img src="./img/img.webp" alt="">
-        </div>
+        <swiper
+          :style="{
+            '--swiper-navigation-color': '#333',
+            '--swiper-pagination-color': '#333',
+          }"
+          :navigation="true" :pagination="true" :modules="modules" class="mySwiper">
+          <swiper-slide>
+            <img src="https://img.buy-world.com/group1/M00/09/95/wKgIEWcN3beARPWaAAZns6_62AA284.jpg" alt="banner">
+          </swiper-slide>
+          <swiper-slide>
+            <img src="https://img.buy-world.com/group1/M00/09/95/wKgIEWcN3fWAV_MIAAKnue2LhLs817.jpg" alt="banner">
+          </swiper-slide>
+        </swiper>
       </div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-pagination"></div>
     </div>
   </div>
 
-
   <div class="index-list">
     <div class="w">
-      <h3 class="title">网站响应式</h3>
+      <h3 class="title">案例</h3>
       <div class="list-box">
         <div class="l-item">
-          <a href="detail.html">
-            <img src="./img/img.webp" alt="">
-            <h3>这是标题</h3>
+          <a href="index">
+            <img src="https://tupian.qqw21.com/article/UploadPic/2018-6/2018615236781951.jpg" alt="">
+            <h3>天空</h3>
             <p>
-              这是描述这是描述这是描述这是描述这是描述
-              这是描述这是描述这是描述这是描述这是描述
-              这是描述这是描述这是描述这是描述这是描述
+              天空如一块巨大的蓝宝石，镶嵌在无尽的宇宙之中。
+              日月交替，星辰闪烁，云彩变幻，它以千变万化的姿态，诉说着宇宙的神秘与辽阔。
             </p>
           </a>
         </div>
         <div class="l-item">
-          <a href="detail.html">
-            <img src="./img/img.webp" alt="">
-            <h3>这是标题</h3>
+          <a href="index">
+            <img src="https://ss0.baidu.com/7Po3dSag_xI4khGko9WTAnF6hhy/baike/s=220/sign=69e23df4ca1b9d168ec79d63c3deb4eb/a686c9177f3e6709d619ead43fc79f3df8dc55fb.jpg" alt="">
+            <h3>城市</h3>
             <p>
-              这是描述这是描述这是描述这是描述这是描述
-              这是描述这是描述这是描述这是描述这是描述
-              这是描述这是描述这是描述这是描述这是描述
+              繁华璀璨的大城市，灯火通明，高楼林立，似乎是每个人心中的梦想之地。
+              在这里，人们可以感受到现代化、时尚、繁荣的氛围，享受着各种各样丰富多彩的文化和娱乐活动。
             </p>
           </a>
         </div>
         <div class="l-item">
-          <a href="detail.html">
-            <img src="./img/img.webp" alt="">
-            <h3>这是标题</h3>
+          <a href="index">
+            <img src="https://ss0.baidu.com/94o3dSag_xI4khGko9WTAnF6hhy/baike/s=220/sign=996226b2b551f819f5250448eab54a76/42166d224f4a20a4e6539c5e95529822730ed0de.jpg" alt="">
+            <h3>河流</h3>
             <p>
-              这是描述这是描述这是描述这是描述这是描述
-              这是描述这是描述这是描述这是描述这是描述
-              这是描述这是描述这是描述这是描述这是描述
+              河流的流域就如同生命的舞台，无数生灵在它的润泽下竞相绽放。
+              蜿蜒曲折的河道，就像生命的脉络，为大地注入活力与生机，展现出万物生长的奇妙画卷。
             </p>
           </a>
         </div>
         <div class="l-item">
-          <a href="detail.html">
-            <img src="./img/img.webp" alt="">
-            <h3>这是标题</h3>
+          <a href="index">
+            <img src="https://img2.baidu.com/it/u=49727023,1169363675&fm=253&fmt=auto&app=138&f=JPEG?w=220&h=149" alt="">
+            <h3>建筑</h3>
             <p>
-              这是描述这是描述这是描述这是描述这是描述
-              这是描述这是描述这是描述这是描述这是描述
-              这是描述这是描述这是描述这是描述这是描述
+              这座建筑在设计上融入了多种地域文化元素，展现出一种别样的风格。
+              错落有致的屋檐、窗格和栏杆，让人们仿佛置身于一座古老的文化长河中。
             </p>
           </a>
         </div>
@@ -87,8 +83,8 @@
     <div class="w">
       <h3 class="title">媒体查询</h3>
       <div class="two-list">
-        <img src="./img/img.webp" alt="">
-        <img src="./img/img.webp" alt="">
+        <img src="https://hbimg.b0.upaiyun.com/e17fbc95bb3afdebf355f1e1f3cda45b4c5aad848884-Jw9BUp_fw658" alt="">
+        <img src="https://hbimg.b0.upaiyun.com/a80cfec526999abd249416f2a1acf26164f1e2206349-NLQOMN_fw658" alt="">
       </div>
     </div>
   </div>
@@ -101,6 +97,13 @@
 
 import Footer from '@/components/Layout/Footer/index.vue';
 import Header from '@/components/Layout/Header/index.vue';
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import { Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
+
+const modules = ref([Navigation, Pagination]);
 
 </script>
 
@@ -111,7 +114,7 @@ import Header from '@/components/Layout/Header/index.vue';
 
 /* 轮播图样式 */
 .banner {
-  height: 360px;
+  height: 420px;
 }
 
 .swiper {
@@ -126,24 +129,13 @@ import Header from '@/components/Layout/Header/index.vue';
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #b1b1b1;
 }
 
 .swiper-slide img {
   display: block;
-  width: 100%;
+  width: 100% !important;
   height: 100%;
   object-fit: cover;
-}
-
-.swiper-pagination-bullet-active {
-  opacity: 1;
-  background: #333 !important;
-}
-
-.swiper-button-next,
-.swiper-button-prev {
-  color: #333 !important;
 }
 
 
@@ -257,75 +249,6 @@ import Header from '@/components/Layout/Header/index.vue';
   .w {
     max-width: 100%;
   }
-
-  .navbar {
-    display: block;
-  }
-
-  .navbar ul li {
-    float: inherit;
-  }
-
-  .navbar ul li a {
-    display: inline-block;
-    color: #fff;
-  }
-
-  .navbar {
-    width: 100%;
-    padding: 0 10px;
-  }
-
-  .logo {
-    width: 50%;
-  }
-
-  .logo h1 {
-    font-size: 18px;
-  }
-
-  .navbar ul {
-    display: none;
-    width: 100%;
-    height: auto;
-    position: absolute;
-    z-index: 99;
-    top: 50px;
-    left: 0;
-    background: #000000d1;
-    text-align: center;
-  }
-
-  .hbg {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-  }
-
-  .line {
-    width: 25px;
-    height: 2.5px;
-    margin-top: 5px;
-    background-color: #444;
-    transition: all .5s;
-
-
-  }
-
-  /* 三线变成差号  通过js控制整个样式 \
-   线影藏掉一根线  把剩下的两根使用旋转 成交叉的样子
-   */
-  /* .line:nth-child(2){
-   display: none;
-   }
-   .line:nth-child(1){
-   transform: translateY(5px) rotate(45deg);
-   }
-   .line:nth-child(3){
-   transform: translateY(-3px) rotate(-45deg);
-   }
-   */
-
 
   .banner {
     height: 200px;
