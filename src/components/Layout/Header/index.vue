@@ -14,7 +14,7 @@
       <span>星光云</span>
     </div>
     <ul :class="{ 'show': showMenu }">
-      <li><a href="index">首页</a></li>
+      <li><a href="#">首页</a></li>
       <li><a href="#">首页B</a></li>
       <li><a href="#">首页C</a></li>
       <li><a href="#">首页D</a></li>

@@ -1,8 +1,7 @@
 <template>
   <a-layout class="layout">
-    <Header name="星光云全景" />
     <a-layout-content class="main-container">
-      <a-result status="404" title="404" sub-title="Sorry, the page you visited does not exist.">
+      <a-result status="404" title="404" sub-title="抱歉，您访问的页面不存在。.">
         <template #extra>
           <a-button type="primary" @click="() => router.push('/index')">Back Home</a-button>
         </template>
@@ -15,8 +14,6 @@
 import { getCurrentInstance, ref, onUnmounted } from 'vue';
 import { useRouter, useRoute, createWebHistory } from 'vue-router';
 
-import BackButton from '@/components/BackButton/index.vue';
-import Header from '@/components/Header/index.vue';
 
 const router = useRouter();
 
