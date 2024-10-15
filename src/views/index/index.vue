@@ -24,7 +24,7 @@
             <img src="https://img2.baidu.com/it/u=44170729,3837562321&fm=253&fmt=auto&app=138&f=JPEG?w=787&h=500" alt="banner">
           </swiper-slide>
           <swiper-slide>
-            <img src="https://img.zcool.cn/community/01e2045bbb0a65a8012099c84900ed.jpg@1280w_1l_2o_100sh.jpg" alt="banner">
+            <img src="https://img2.baidu.com/it/u=2859622770,128426944&fm=253&fmt=auto&app=138&f=JPEG?w=1313&h=500" alt="banner">
           </swiper-slide>
         </swiper>
       </div>
@@ -210,6 +210,7 @@ const modules = ref([Navigation, Pagination]);
   width: 49%;
   height: 300px;
   background-color: #666;
+  cursor: pointer;
 }
 
 .pp-img {
