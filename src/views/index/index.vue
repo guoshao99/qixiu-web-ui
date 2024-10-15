@@ -125,7 +125,7 @@ const modules = ref([Navigation, Pagination]);
 .swiper-slide {
   text-align: center;
   font-size: 18px;
-  background: #fff;
+  // background: #fff;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -281,7 +281,7 @@ const modules = ref([Navigation, Pagination]);
   }
 
   .two-list img {
-    width: 100%;
+    // width: 100%;
     height: 200px;
     background-color: #666;
     margin-bottom: 10px;

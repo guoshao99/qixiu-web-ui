@@ -13,7 +13,7 @@
       <img src="../../../assets/logo.png" alt="星光云">
       <span>星光云</span>
     </div>
-    <ul>
+    <ul :class="{ 'show': showMenu }">
       <li><a href="index">首页</a></li>
       <li><a href="#">首页B</a></li>
       <li><a href="#">首页C</a></li>
@@ -30,10 +30,10 @@
       </p>
     </ul>
     <!-- 手机端 -->
-    <div class="hbg">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
+    <div class="hbg" @click="toggleMenu">
+      <div class="line" :class="{'line-rotate1': flag}"></div>
+      <div class="line" :class="{'line-hide': flag}"></div>
+      <div class="line" :class="{'line-rotate3': flag}"></div>
     </div>
   </nav>
 </template>
@@ -48,7 +48,8 @@ import { useUserState } from '@/store/modules/user'
 const userState = useUserState()
 const userInfo = userState.getCacheUser;
 const hasLogin = ref(userState.getHasLogin);
-
+let flag = ref(false);
+let showMenu = ref(false);
 
 const props = defineProps({
   title: {
@@ -70,6 +71,13 @@ const jumpRegister = () => {
   $router.push({ name: 'webLogin', query: { type: AccountBus.REGISTER } });
 }
 
+const toggleMenu = () => {
+  flag.value =!flag.value;
+
+  showMenu.value = !showMenu.value
+
+}
+
 </script>
 
 
@@ -84,6 +92,7 @@ const jumpRegister = () => {
 .w {
 	width: 1200px;
 	margin: 0 auto;
+
 }
 
 /* 导航 */
@@ -92,8 +101,8 @@ nav {
 	background-color: #ffffff;
 }
 
-
 .navbar {
+  width: 100%;
 	height: 100%;
 	display: flex;
 	justify-content: space-between;
@@ -108,6 +117,7 @@ nav {
     width: 50px;
     height: 50px;
     margin-right: 10px;
+    margin-left: 10px;
   }
 }
 
@@ -120,6 +130,8 @@ nav {
   .avatar {
     width: 45px;
     height: 45px;
+    float: right;
+    margin-right: 20px;
   }
   a:hover {
     color: blue;
@@ -174,25 +186,19 @@ nav {
 /* 媒体查询 */
 @media screen and (max-width:1600px) {
 	.w {
-		max-width: 1400px;
+    max-width: 100%;
 	}
 }
 
 @media screen and (max-width:1400px) {
 	.w {
-		max-width: 1200px;
+    max-width: 100%;
 	}
 }
 
 @media screen and (max-width:1200px) {
 	.w {
-		max-width: 1000px;
-	}
-}
-
-@media screen and (max-width:1000px) {
-	.w {
-	  max-width: 100%;
+    max-width: 100%;
 	}
 }
 
@@ -243,7 +249,7 @@ nav {
   .hbg {
     position: absolute;
     top: 10px;
-    right: 10px;
+    right: 20px;
   }
 
   .line {
@@ -256,16 +262,27 @@ nav {
     /* 三线变成差号  通过js控制整个样式 \
    线影藏掉一根线  把剩下的两根使用旋转 成交叉的样子
    */
-  /* .line:nth-child(2){
-   display: none;
-   }
-   .line:nth-child(1){
-   transform: translateY(5px) rotate(45deg);
-   }
-   .line:nth-child(3){
-   transform: translateY(-3px) rotate(-45deg);
-   }
-   */
+  // .line:nth-child(2){
+  //  display: none;
+  //  }
+  //  .line:nth-child(1){
+  //  transform: translateY(5px) rotate(45deg);
+  //  }
+  //  .line:nth-child(3){
+  //  transform: translateY(-3px) rotate(-45deg);
+  //  }
+     // 新增的样式类
+  .line-hide {
+    display: none;
+  }
+
+  .line-rotate1 {
+    transform: translateY(5px) rotate(225deg);
+  }
+
+  .line-rotate3 {
+    transform: translateY(-3px) rotate(-225deg);
+  }
 
 }
 </style>

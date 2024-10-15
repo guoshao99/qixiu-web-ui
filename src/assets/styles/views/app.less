@@ -1,4 +1,6 @@
-
+#app {
+	background: #f2f2f2;
+}
 
 /* 版心 */
 .w {
@@ -6,10 +8,31 @@
 	margin: 0 auto;
 }
 
+.x-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: #f2f2f2;
+}
+
+.x-content{
+	padding: 20px;
+	width: 1200px;
+	margin: 0 auto;
+	min-height: 750px;
+}
+
+.x-cursor-p{
+	cursor: pointer;
+}
+  
 
 /* 媒体查询 */
 @media screen and (max-width:1600px) {
 	.w {
+		max-width: 1400px;
+	}
+	.x-content {
 		max-width: 1400px;
 	}
 }
@@ -18,34 +41,26 @@
 	.w {
 		max-width: 1200px;
 	}
+	.x-content {
+		max-width: 1200px;
+	}
 }
 
 @media screen and (max-width:1200px) {
 	.w {
 		max-width: 1000px;
 	}
+	.x-content {
+		max-width: 1000px;
+	}
 }
 
 @media screen and (max-width:1000px) {
 	.w {
-	  max-width: 100%;
+		max-width: 100%;
 	}
-}
-
-.x-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #F7F9FC;
-}
-
-.x-content{
-  padding: 20px;
-  margin-top: 70px;
-  width: 1200px;
-  min-height: 700px;
-}
-
-.x-cursor-p{
-  cursor: pointer;
+	.x-content {
+		max-width: 100%;
+		min-height: 820px;
+	}
 }
