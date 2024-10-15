@@ -21,10 +21,10 @@
           }"
           :navigation="true" :pagination="true" :modules="modules" class="mySwiper">
           <swiper-slide>
-            <img src="https://img.buy-world.com/group1/M00/09/95/wKgIEWcN3beARPWaAAZns6_62AA284.jpg" alt="banner">
+            <img src="https://img2.baidu.com/it/u=44170729,3837562321&fm=253&fmt=auto&app=138&f=JPEG?w=787&h=500" alt="banner">
           </swiper-slide>
           <swiper-slide>
-            <img src="https://img.buy-world.com/group1/M00/09/95/wKgIEWcN3fWAV_MIAAKnue2LhLs817.jpg" alt="banner">
+            <img src="https://img.zcool.cn/community/01e2045bbb0a65a8012099c84900ed.jpg@1280w_1l_2o_100sh.jpg" alt="banner">
           </swiper-slide>
         </swiper>
       </div>
@@ -282,7 +282,8 @@ const modules = ref([Navigation, Pagination]);
 
   .two-list img {
     // width: 100%;
-    height: 200px;
+    // height: 200px;
+    height: 150px;
     background-color: #666;
     margin-bottom: 10px;
   }
