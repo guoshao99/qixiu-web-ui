@@ -1,8 +1,8 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import { store } from '@/store';
 import { Local} from '@/utils/cache/storage';
-import { Token, User } from '@/enums/CacheKeyEnum';
-import { userLogin } from '@/api/login/LoginApi';
+import cache from '@/utils/cache';
+import { userLogin, logout } from '@/api/login/LoginApi';
 import { getMemberInfo } from '@/api/user/UserApi';
 import { LoginForm } from '@/api/login/model/LoginModel';
 
@@ -29,19 +29,16 @@ export const useUserState = defineStore('user', {
   }),
   getters: {
     getToken(): string {
-      return this.tokenInfo.accessToken || Local.getItem(Token.accessToken)
+      return this.tokenInfo.accessToken || cache.getAccessToken()
     },
     getRefreshToken(): string {
-      return this.tokenInfo.refreshToken || Local.getItem(Token.refreshToken)
+      return this.tokenInfo.refreshToken || cache.getRefreshToken()
     },
     getCacheUser(state): object {
       if (state.userInfo) return state.userInfo
       else 
-      return Local.getItem(User.USER_INFO)
+      return cache.getUserInfo()
     },
-    getHasLogin(): boolean {
-      return Local.getItem(User.HAS_LOGIN)
-    }
   },
   actions: {
     /**
@@ -52,24 +49,23 @@ export const useUserState = defineStore('user', {
       expireIn: null,
       tokenName: ''}) {
       this.tokenInfo = tokenObj
-      Local.setItem(Token.accessToken, tokenObj.accessToken)
-      Local.setItem(Token.refreshToken, tokenObj.refreshToken)
-      Local.setItem(Token.tokenName, tokenObj.tokenName)
-      Local.setItem(Token.expireIn, tokenObj.expireIn)
+      cache.setAccessToken(tokenObj.accessToken)
+      cache.setRefreshToken(tokenObj.refreshToken)
+      cache.setExpireIn(tokenObj.expireIn)
+      cache.setHasLogin(true);
     },
     setUserInfo(userInfo: object) {
       this.userInfo = userInfo;
-      console.log(userInfo)
-      Local.setItem(User.USER_INFO, userInfo)
-      Local.setItem(User.HAS_LOGIN, true);
+      cache.setUserInfo(userInfo);
     },
     resetUserInfo() {
-      this.$reset()
-      Local.clear()
-      Local.removeItem(Token.accessToken)
-      Local.removeItem(Token.refreshToken)
-      Local.removeItem(User.USER_INFO)
-      Local.setItem(User.HAS_LOGIN, false);
+      this.$reset();
+      Local.clear();
+      cache.removeAccessToken();
+      cache.removeRefreshToken();
+      cache.removeUserInfo();
+      cache.removeHasLogin();
+      cache.removeExpireIn();
     },
     // 登录
     async login(loginForm: LoginForm) {
@@ -85,12 +81,10 @@ export const useUserState = defineStore('user', {
     },
 
     async logout() {
-      // if (this.tokenInfo.accessToken) {
-      //   await UserApi.logout()
-      // }
-      // this.resetUserInfo()
-      // Local.setItem(User.HAS_LOGIN, false);
-      // toLogin()
+      if (this.tokenInfo.accessToken) {
+        await logout()
+      }
+      this.resetUserInfo()
     },
   },
 })

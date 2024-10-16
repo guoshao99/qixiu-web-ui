@@ -19,16 +19,25 @@
       <li><a href="#">首页C</a></li>
       <li><a href="#">首页D</a></li>
     </ul>
+
     <ul class="login">
-      <img class="avatar"
-        v-if="hasLogin" 
-        :src="userInfo.avatarUrl" alt="用户头像">
+      <a-dropdown v-if="getHasLogin" placement="bottom" :overlayStyle="{'width': '100px'}">
+        <img class="avatar" v-if="getHasLogin" :src="getCacheUser?.avatarUrl" alt="用户头像">
+        <template #overlay>
+          <a-menu>
+            <a-menu-item @click.prevent="handleLogout">
+              <span>退出登录</span>
+            </a-menu-item>
+          </a-menu>
+        </template>
+      </a-dropdown>
       <p class="x-cursor-p" v-else>
         <a @click="jumpLogin">登录</a>
         |
         <a @click="jumpRegister">注册</a>
       </p>
     </ul>
+
     <!-- 手机端 -->
     <div class="hbg" @click="toggleMenu">
       <div class="line" :class="{'line-rotate1': flag}"></div>
@@ -43,11 +52,16 @@
 
 import { useRouter } from 'vue-router';
 import { AccountBus } from '@/enums/AccountEnum'
-import { useUserState } from '@/store/modules/user'
+import { useUserState, useUserStoreWithOut } from '@/store/modules/user'
+import { storeToRefs } from 'pinia';
+
+const userStateStore = useUserStoreWithOut();
+const { getCacheUser } = storeToRefs(userStateStore);
 
 const userState = useUserState()
-const userInfo = userState.getCacheUser;
-const hasLogin = ref(userState.getHasLogin);
+
+console.log('===' + userState.getHasLogin)
+
 let flag = ref(false);
 let showMenu = ref(false);
 
@@ -72,10 +86,17 @@ const jumpRegister = () => {
 }
 
 const toggleMenu = () => {
-  flag.value =!flag.value;
+  flag.value = !flag.value;
 
   showMenu.value = !showMenu.value
 
+}
+
+const handleLogout = async () => {
+  await userState.logout();
+  console.log('**************' + getCacheUser)
+  console.log('**************' + getHasLogin.value)
+  goHome();
 }
 
 </script>
@@ -83,36 +104,37 @@ const toggleMenu = () => {
 
 <style lang="less" scoped>
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 /* 版心 */
 .w {
-	width: 1200px;
-	margin: 0 auto;
+  width: 1200px;
+  margin: 0 auto;
 
 }
 
 /* 导航 */
 nav {
-	height: 80px;
-	background-color: #ffffff;
+  height: 80px;
+  background-color: #ffffff;
 }
 
 .navbar {
   width: 100%;
-	height: 100%;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
-	width: 20%;
-	height: 50px;
-	line-height: 50px;
+  width: 20%;
+  height: 50px;
+  line-height: 50px;
+
   img {
     width: 50px;
     height: 50px;
@@ -127,79 +149,81 @@ nav {
 
 .login {
   width: 10% !important;
+
   .avatar {
     width: 45px;
     height: 45px;
-    float: right;
+    // float: right;
     margin-right: 20px;
   }
+
   a:hover {
     color: blue;
   }
 }
 
 .navbar ul {
-	width: 70%;
-	height: 100%;
+  width: 70%;
+  height: 100%;
 }
 
 .navbar ul li {
-	list-style: none;
-	float: left;
+  list-style: none;
+  float: left;
 }
 
 .navbar ul li a {
-	display: block;
-	height: 80px;
-	text-decoration: none;
-	line-height: 80px;
-	padding: 0 10px;
-	margin: 0 35px;
-	color: #000000;
-	text-align: center;
+  display: block;
+  height: 80px;
+  text-decoration: none;
+  line-height: 80px;
+  padding: 0 10px;
+  margin: 0 35px;
+  color: #000000;
+  text-align: center;
 }
 
 .navbar ul li a:hover {
-	background-color: #00aaff;
-	color: #ffffff;
+  background-color: #00aaff;
+  color: #ffffff;
 }
 
 .navbar ul li ol {
-	display: none;
-	width: 100px;
+  display: none;
+  width: 100px;
 }
 
 .navbar ul li ol li {
-	width: 100px;
-	background-color: red !important;
+  width: 100px;
+  background-color: red !important;
 }
 
 .navbar ul li ol li a {
-	margin: 0;
+  margin: 0;
 
 }
 
 .navbar ul li a:hover .navbar ul li ol {
-	display: block;
+  display: block;
 }
 
 /* 媒体查询 */
 @media screen and (max-width:1600px) {
-	.w {
+  .w {
     max-width: 100%;
-	}
+  }
 }
 
 @media screen and (max-width:1400px) {
-	.w {
+  .w {
     max-width: 100%;
-	}
+  }
 }
 
 @media screen and (max-width:1200px) {
-	.w {
+  .w {
     max-width: 100%;
-	}
+  }
 }
 
 /* 媒体查询 */
@@ -259,7 +283,8 @@ nav {
     background-color: #444;
     transition: all .5s;
   }
-    /* 三线变成差号  通过js控制整个样式 \
+
+  /* 三线变成差号  通过js控制整个样式 \
    线影藏掉一根线  把剩下的两根使用旋转 成交叉的样子
    */
   // .line:nth-child(2){
@@ -271,7 +296,7 @@ nav {
   //  .line:nth-child(3){
   //  transform: translateY(-3px) rotate(-45deg);
   //  }
-     // 新增的样式类
+  // 新增的样式类
   .line-hide {
     display: none;
   }
