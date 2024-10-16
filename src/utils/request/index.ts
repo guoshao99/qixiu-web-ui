@@ -6,8 +6,7 @@ import { checkStatus } from './checkStatus';
 import router from '@/router';
 import { globalData } from '@/setting/global';
 import { v4 as uuidv4} from 'uuid';
-import { Local, Cookie } from '@/utils/cache/storage';
-import cache from '@/utils/cache';
+import cache from '@/utils/cacheUtil';
 
 const urlPrefix = globalData.urlPrefix;
 

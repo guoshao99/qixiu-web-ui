@@ -21,8 +21,8 @@
     </ul>
 
     <ul class="login">
-      <a-dropdown v-if="getHasLogin" placement="bottom" :overlayStyle="{'width': '100px'}">
-        <img class="avatar" v-if="getHasLogin" :src="getCacheUser?.avatarUrl" alt="用户头像">
+      <a-dropdown v-if="hasLogin" placement="bottom" :overlayStyle="{'width': '100px'}">
+        <img class="avatar" v-if="hasLogin" :src="getCacheUser?.avatarUrl" alt="用户头像">
         <template #overlay>
           <a-menu>
             <a-menu-item @click.prevent="handleLogout">
@@ -31,7 +31,7 @@
           </a-menu>
         </template>
       </a-dropdown>
-      <p class="x-cursor-p" v-else>
+      <p class="x-cursor-p" v-if="!hasLogin">
         <a @click="jumpLogin">登录</a>
         |
         <a @click="jumpRegister">注册</a>
@@ -52,6 +52,7 @@
 
 import { useRouter } from 'vue-router';
 import { AccountBus } from '@/enums/AccountEnum'
+import cache from '@/utils/cacheUtil';
 import { useUserState, useUserStoreWithOut } from '@/store/modules/user'
 import { storeToRefs } from 'pinia';
 
@@ -60,7 +61,7 @@ const { getCacheUser } = storeToRefs(userStateStore);
 
 const userState = useUserState()
 
-console.log('===' + userState.getHasLogin)
+const hasLogin = ref(cache.getHasLogin());
 
 let flag = ref(false);
 let showMenu = ref(false);
@@ -94,8 +95,7 @@ const toggleMenu = () => {
 
 const handleLogout = async () => {
   await userState.logout();
-  console.log('**************' + getCacheUser)
-  console.log('**************' + getHasLogin.value)
+  hasLogin.value = false;
   goHome();
 }
 

@@ -1,7 +1,7 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import { store } from '@/store';
 import { Local} from '@/utils/cache/storage';
-import cache from '@/utils/cache';
+import cache from '@/utils/cacheUtil';
 import { userLogin, logout } from '@/api/login/LoginApi';
 import { getMemberInfo } from '@/api/user/UserApi';
 import { LoginForm } from '@/api/login/model/LoginModel';
