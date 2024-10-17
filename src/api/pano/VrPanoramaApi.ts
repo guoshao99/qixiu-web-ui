@@ -18,3 +18,10 @@ export const vrPanoViewApi = (id: number | string) => {
 export const vrPanoLikeApi = (id: number | string) => {
   return request.post(`${Api.REST}/view/like/${id}`, null,{isOriginalData: true})
 }
+
+/**
+ * 首页精选全景
+ */
+export const vrPanoSiftWorkApi = () => {
+  return request.get<VrPanoramaApiResult>(`${Api.REST}/view/siftWork`)
+}

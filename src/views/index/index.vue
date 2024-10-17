@@ -34,7 +34,7 @@
   <div class="index-list">
     <div class="w">
       <h3 class="title">案例</h3>
-      <div class="list-box">
+      <!-- <div class="list-box">
         <div class="l-item">
           <a href="index">
             <img src="https://tupian.qqw21.com/article/UploadPic/2018-6/2018615236781951.jpg" alt="">
@@ -75,6 +75,17 @@
             </p>
           </a>
         </div>
+      </div> -->
+      <div class="list-box" v-for="(item, index) in rowsData" :key="index">
+        <div class="l-item" v-for="(subItem, subIndex) in item" :key="subIndex">
+          <a href="index">
+            <img :src="subItem.coverImage" alt="">
+            <h3> {{ subItem.title }}</h3>
+            <p>
+              {{ subItem.workAbstract }}
+            </p>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -94,7 +105,7 @@
 
 
 <script lang="ts" setup>
-
+import { ref, h } from 'vue';
 import Footer from '@/components/Layout/Footer/index.vue';
 import Header from '@/components/Layout/Header/index.vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
@@ -102,8 +113,31 @@ import { Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import { vrPanoSiftWorkApi } from '@/api/pano/VrPanoramaApi';
 
 const modules = ref([Navigation, Pagination]);
+const rowsData = ref();
+const panoDatas = ref();
+
+
+onMounted(() => {
+  init();
+});
+
+//初始化数据
+async function init() {
+  panoDatas.value = await vrPanoSiftWorkApi();
+  rowsData.value = getRows();
+}
+
+//设置每行4条数据
+function getRows() {
+  const rows = [];
+  for (let i = 0; i < panoDatas.value.length; i += 4) {
+    rows.push(panoDatas.value.slice(i, i + 4));
+  }
+  return rows;
+}
 
 </script>
 
@@ -145,6 +179,7 @@ const modules = ref([Navigation, Pagination]);
 }
 
 .index-list .list-box {
+  margin-bottom: 10px;
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -178,13 +213,15 @@ const modules = ref([Navigation, Pagination]);
 .l-item p {
   font-size: 15px;
   color: #333;
-  line-height: 33px;
+  line-height: 30px;
   padding: 0 15px;
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   text-overflow: ellipsis;
+  word-wrap: break-word;
+  word-break: break-all;
 }
 
 
@@ -279,6 +316,7 @@ const modules = ref([Navigation, Pagination]);
     box-shadow: 1px 2px 20px #eeeeee;
     margin-left: 0;
     margin-bottom: 10px;
+    box-sizing: border-box;
   }
 
   .two-list img {
