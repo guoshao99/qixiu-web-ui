@@ -20,7 +20,7 @@
             '--swiper-pagination-color': '#333',
           }"
           :navigation="true" :pagination="true" :modules="modules" class="mySwiper">
-          <swiper-slide v-for="(item, index) in homeBanner">
+          <swiper-slide v-for="(item, index) in homeBanner" @click="handleBanner(index)">
             <img :src="item.pic" :alt="item.name">
           </swiper-slide>
           <!-- <swiper-slide>
@@ -118,7 +118,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import { vrPanoSiftWorkApi } from '@/api/pano/VrPanoramaApi';
 import { ScHomeBannerApi } from '@/api/sc/ScCarouselImgApi';
-import { CarouselModule } from '@/enums/ScEnum';
+import { JumpType } from '@/enums/ScEnum';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
@@ -150,8 +150,16 @@ function getRows() {
   return rows;
 }
 
+function handleBanner(index: number) {
+  const banner = homeBanner.value[index];
+  if(banner.jumpType === JumpType.IN_STATION && banner.jumpLink) {
+    router.push({ path: banner.jumpLink})
+  } else if(banner.jumpType === JumpType.OUT_STATION && banner.jumpLink) {
+    window.open(banner.jumpLink, '_blank');
+  }
+}
+
 function handlePanoView(id: string | number) {
-  // router.push({ name: 'panoView', params: { recordId: id } })
   const { href } = router.resolve({
     name: 'panoView',
     params: { recordId: id }
