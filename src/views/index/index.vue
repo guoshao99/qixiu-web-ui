@@ -20,12 +20,12 @@
             '--swiper-pagination-color': '#333',
           }"
           :navigation="true" :pagination="true" :modules="modules" class="mySwiper">
-          <swiper-slide>
-            <img src="https://img2.baidu.com/it/u=44170729,3837562321&fm=253&fmt=auto&app=138&f=JPEG?w=787&h=500" alt="banner">
+          <swiper-slide v-for="(item, index) in homeBanner">
+            <img :src="item.pic" :alt="item.name">
           </swiper-slide>
-          <swiper-slide>
+          <!-- <swiper-slide>
             <img src="https://img2.baidu.com/it/u=2859622770,128426944&fm=253&fmt=auto&app=138&f=JPEG?w=1313&h=500" alt="banner">
-          </swiper-slide>
+          </swiper-slide> -->
         </swiper>
       </div>
     </div>
@@ -33,7 +33,7 @@
 
   <div class="index-list">
     <div class="w">
-      <h3 class="title">案例</h3>
+      <h3 class="title">精选案例</h3>
       <!-- <div class="list-box">
         <div class="l-item">
           <a href="index">
@@ -98,6 +98,7 @@
       <div class="two-list">
         <img src="https://hbimg.b0.upaiyun.com/e17fbc95bb3afdebf355f1e1f3cda45b4c5aad848884-Jw9BUp_fw658" alt="">
         <img src="https://hbimg.b0.upaiyun.com/a80cfec526999abd249416f2a1acf26164f1e2206349-NLQOMN_fw658" alt="">
+        <img src="https://hbimg.b0.upaiyun.com/a80cfec526999abd249416f2a1acf26164f1e2206349-NLQOMN_fw658" alt="">
       </div>
     </div>
   </div>
@@ -116,11 +117,15 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import { vrPanoSiftWorkApi } from '@/api/pano/VrPanoramaApi';
+import { ScHomeBannerApi } from '@/api/sc/ScCarouselImgApi';
+import { CarouselModule } from '@/enums/ScEnum';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
 
 const modules = ref([Navigation, Pagination]);
+
+const homeBanner = ref();
 const rowsData = ref();
 const panoDatas = ref();
 
@@ -131,6 +136,7 @@ onMounted(() => {
 
 //初始化数据
 async function init() {
+  homeBanner.value = await ScHomeBannerApi();
   panoDatas.value = await vrPanoSiftWorkApi();
   rowsData.value = getRows();
 }
@@ -145,7 +151,12 @@ function getRows() {
 }
 
 function handlePanoView(id: string | number) {
-  router.push({ name: 'panoView', params: { recordId: id } })
+  // router.push({ name: 'panoView', params: { recordId: id } })
+  const { href } = router.resolve({
+    name: 'panoView',
+    params: { recordId: id }
+  });
+  window.open(href, '_blank');
 }
 </script>
 
@@ -252,7 +263,8 @@ function handlePanoView(id: string | number) {
 }
 
 .two-list img {
-  width: 49%;
+  // width: 49%;
+  width: 33%;
   height: 300px;
   background-color: #666;
   cursor: pointer;
