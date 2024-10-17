@@ -83,9 +83,9 @@
           <a>
             <img :src="subItem.coverImage" alt="">
             <h3> {{ subItem.title }}</h3>
-            <p>
+            <div class="abstract">
               {{ subItem.workAbstract }}
-            </p>
+            </div>
           </a>
         </div>
       </div>
@@ -237,7 +237,8 @@ function handlePanoView(id: string | number) {
   margin: 10px 0;
 }
 
-.l-item p {
+.l-item .abstract {
+  height: 100px;
   font-size: 15px;
   color: #333;
   line-height: 30px;
@@ -272,8 +273,8 @@ function handlePanoView(id: string | number) {
 
 .two-list img {
   // width: 49%;
-  width: 33%;
-  height: 300px;
+  width: 32%;
+  height: 220px;
   background-color: #666;
   cursor: pointer;
 }

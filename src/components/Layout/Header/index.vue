@@ -10,8 +10,8 @@
 <template>
   <nav class="navbar w">
     <div class="logo" @click="goHome">
-      <img src="../../../assets/logo.png" alt="星光云">
-      <span>星光云</span>
+      <img src="../../../assets/logo.png" alt="星光云VR全景">
+      <span>星光云VR全景</span>
     </div>
     <ul :class="{ 'show': showMenu }">
       <li><a href="#">首页</a></li>

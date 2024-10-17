@@ -9,7 +9,7 @@
 -->
 <template>
   <footer>
-    星光云平台
+    星光云VR全景
   </footer>
 </template>
 
