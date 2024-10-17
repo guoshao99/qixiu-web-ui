@@ -77,8 +77,10 @@
         </div>
       </div> -->
       <div class="list-box" v-for="(item, index) in rowsData" :key="index">
-        <div class="l-item" v-for="(subItem, subIndex) in item" :key="subIndex">
-          <a href="index">
+        <div 
+          class="l-item" @click="handlePanoView(subItem.id)" 
+          v-for="(subItem, subIndex) in item" :key="subIndex">
+          <a>
             <img :src="subItem.coverImage" alt="">
             <h3> {{ subItem.title }}</h3>
             <p>
@@ -114,6 +116,9 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import { vrPanoSiftWorkApi } from '@/api/pano/VrPanoramaApi';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 
 const modules = ref([Navigation, Pagination]);
 const rowsData = ref();
@@ -139,6 +144,9 @@ function getRows() {
   return rows;
 }
 
+function handlePanoView(id: string | number) {
+  router.push({ name: 'PanoView', params: { recordId: id } })
+}
 </script>
 
 
