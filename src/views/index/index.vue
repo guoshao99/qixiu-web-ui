@@ -108,7 +108,7 @@
 
 
 <script lang="ts" setup>
-import { ref, h } from 'vue';
+import { ref, h, onMounted } from 'vue';
 import Footer from '@/components/Layout/Footer/index.vue';
 import Header from '@/components/Layout/Header/index.vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';

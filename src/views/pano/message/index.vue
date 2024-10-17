@@ -107,7 +107,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, h, onMounted } from 'vue';
 import { useMessage } from '@/hooks/web/useMessage'
 import {  VrPanoMessageInsertOrUpdateForm } from '@/api/pano/model/VrPanoMessageModel';
 import {  insertVrPanoMessageApi } from '@/api/pano/VrPanoMessageApi';
@@ -123,6 +123,13 @@ const route = useRoute();
 const { createMessage } = useMessage();
 
 const panoId = route.query.panoId;
+
+onMounted(() => {
+  // if(!panoId) {
+  //   createMessage.error('参数错误');
+  //   router.go(-1);
+  // }
+});
 
 const messageFormRef = ref<FormInstance>();
 const wrapperCol = ref({ offset: 4, span: 16 })
