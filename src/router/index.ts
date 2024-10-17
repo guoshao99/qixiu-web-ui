@@ -33,7 +33,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/pano/view/:recordId',
     component: () => import('@/views/pano/view.vue'),
-    name: 'PanoView',
+    name: 'panoView',
     meta: {
       title: 'VR全景展示'
     }

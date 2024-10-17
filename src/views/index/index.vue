@@ -145,7 +145,7 @@ function getRows() {
 }
 
 function handlePanoView(id: string | number) {
-  router.push({ name: 'PanoView', params: { recordId: id } })
+  router.push({ name: 'panoView', params: { recordId: id } })
 }
 </script>
 
