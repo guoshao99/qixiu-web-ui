@@ -206,16 +206,17 @@
         </div>
       </div>
       <div class="pano_bottom_svgBox">
-        <div
-          v-show="vrPanoramaSetting.sceneSelectionSwitch"
-          class="bottom_svgBox_left"
-          :style="'color:' + pageColorConfig?.fontDefaultColor"
-          @click.stop="handleShowSceneClick"
-        >
-          <img :src="vrPanoramaSetting.sceneSelectionLogo" alt="icon" />
-          <div style="text-wrap: nowrap;">场景选择</div>
+        <div class="bottom_svgBox_left">
+          <ul
+            class="bottom_svgBox_icon" 
+            :style="'color:' + pageColorConfig?.fontDefaultColor"
+            >
+              <li v-show="vrPanoramaSetting.sceneSelectionSwitch" @click.stop="handleShowSceneClick">
+                <img :src="vrPanoramaSetting.sceneSelectionLogo" alt="icon" />
+                <div>场景选择</div>
+              </li>
+          </ul>
         </div>
-        <div></div>
         <div class="bottom_svgBox_rigth">
           <ul class="bottom_svgBox_icon" :style="'color:' + pageColorConfig?.fontDefaultColor">
             <li v-show="vrPanoramaSetting.introductionSwitch" @click.stop="handleShowContentClick(ModalOpenType.INTRODUCTION)">
