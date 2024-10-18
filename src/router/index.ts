@@ -9,9 +9,9 @@ const routes: RouteRecordRaw[] = [
     path: '/index',
     component: () => import('@/views/index/index.vue'),
     name: 'index',
-    meta: {
-      title: '首页'
-    }
+    // meta: {
+    //   title: '首页'
+    // }
   },
   {
     path: '/login',

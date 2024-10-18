@@ -226,6 +226,10 @@ const handleLogin = async () => {
   }
 
   isClickLogin.value = true;
+
+  setTimeout(() => {
+    isClickLogin.value = false;
+  }, 1000);
   
   await userState.login(loginForm);
   createMessage.success('登录成功');
