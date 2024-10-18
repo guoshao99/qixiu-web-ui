@@ -96,9 +96,9 @@
     <div class="w">
       <h3 class="title">媒体查询</h3>
       <div class="two-list">
-        <img src="https://hbimg.b0.upaiyun.com/e17fbc95bb3afdebf355f1e1f3cda45b4c5aad848884-Jw9BUp_fw658" alt="">
-        <img src="https://hbimg.b0.upaiyun.com/a80cfec526999abd249416f2a1acf26164f1e2206349-NLQOMN_fw658" alt="">
-        <img src="https://hbimg.b0.upaiyun.com/a80cfec526999abd249416f2a1acf26164f1e2206349-NLQOMN_fw658" alt="">
+        <img src="https://gips3.baidu.com/it/u=1039279337,1441343044&fm=3028&app=3028&f=JPEG&fmt=auto&q=100&size=f1024_1024" alt="">
+        <img src="https://gips3.baidu.com/it/u=1039279337,1441343044&fm=3028&app=3028&f=JPEG&fmt=auto&q=100&size=f1024_1024" alt="">
+        <img src="https://gips3.baidu.com/it/u=1039279337,1441343044&fm=3028&app=3028&f=JPEG&fmt=auto&q=100&size=f1024_1024" alt="">
       </div>
     </div>
   </div>
@@ -242,7 +242,7 @@ function handlePanoView(id: string | number) {
 }
 
 .l-item .abstract {
-  height: 100px;
+  height: 95px;
   font-size: 15px;
   color: #333;
   line-height: 30px;

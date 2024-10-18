@@ -6,7 +6,7 @@ const isDev = process.env.NODE_ENV === 'development'
 const suffix = '_dev';
 
 // 全局
-const UUID = 'uuid';
+const UUID = 'appuuid';
 const AUTHORIZATION = 'Authorization';
 
 
