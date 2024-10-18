@@ -60,7 +60,6 @@ export const useUserState = defineStore('user', {
     },
     resetUserInfo() {
       this.$reset();
-      Local.clear();
       cache.removeAccessToken();
       cache.removeRefreshToken();
       cache.removeUserInfo();
