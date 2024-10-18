@@ -19,7 +19,7 @@
             '--swiper-navigation-color': '#333',
             '--swiper-pagination-color': '#333',
           }"
-          :navigation="true" :pagination="true" :modules="modules" class="mySwiper">
+          :navigation="isNavigation" :pagination="true" :modules="modules" class="mySwiper">
           <swiper-slide v-for="(item, index) in homeBanner" @click="handleBanner(index)">
             <img :src="item.pic" :alt="item.name">
           </swiper-slide>
@@ -120,11 +120,12 @@ import { vrPanoSiftWorkApi } from '@/api/pano/VrPanoramaApi';
 import { ScHomeBannerApi } from '@/api/sc/ScCarouselImgApi';
 import { JumpType } from '@/enums/ScEnum';
 import { useRouter } from 'vue-router';
+import { isMobile } from '@/utils/is'
 
 const router = useRouter();
 
 const modules = ref([Navigation, Pagination]);
-
+const isNavigation = ref(true);
 const homeBanner = ref();
 const rowsData = ref();
 const panoDatas = ref();
@@ -132,6 +133,12 @@ const panoDatas = ref();
 
 onMounted(() => {
   init();
+  if (isMobile()) {
+    isNavigation.value = false;
+  }
+  window.onresize = () => {
+    console.log(isMobile())
+  }
 });
 
 //初始化数据
