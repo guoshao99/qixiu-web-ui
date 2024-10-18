@@ -153,7 +153,11 @@ function getRows() {
 function handleBanner(index: number) {
   const banner = homeBanner.value[index];
   if(banner.jumpType === JumpType.IN_STATION && banner.jumpLink) {
-    router.push({ path: banner.jumpLink})
+    // router.push({ path: banner.jumpLink})
+    const { href } = router.resolve({
+      path: banner.jumpLink,
+    });
+    window.open(href, '_blank');
   } else if(banner.jumpType === JumpType.OUT_STATION && banner.jumpLink) {
     window.open(banner.jumpLink, '_blank');
   }
