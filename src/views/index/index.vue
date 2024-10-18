@@ -136,9 +136,6 @@ onMounted(() => {
   if (isMobile()) {
     isNavigation.value = false;
   }
-  window.onresize = () => {
-    console.log(isMobile())
-  }
 });
 
 //初始化数据
