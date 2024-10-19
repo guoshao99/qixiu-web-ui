@@ -1079,7 +1079,12 @@ function handerHotMarkerOperate() {
     }
     videoShow.value = true;
   } else if(marker.markerType === MarkerType.MESSAGE_INQUIRY) {
-    router.push({ name: 'panoMessage', query: { panoId: recordId.value } });
+    // router.push({ name: 'panoMessage', query: { panoId: recordId.value } });
+    const { href } = router.resolve({
+      name: 'panoMessage',
+      query: { panoId: recordId.value }
+    });
+    window.open(href, '_blank');
   }
 }
 
