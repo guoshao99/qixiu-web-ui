@@ -120,6 +120,8 @@ $fs-12: 12px;
   .pano_bottom_imgBox,
   .pano_bottom_group,
   .pano_bottom_groupTow {
+    user-select: none; 
+    overflow: hidden;
     width: 100%;
     background-color: $bgc;
     @include flex();
@@ -139,7 +141,7 @@ $fs-12: 12px;
       position: relative;
       border: 2px solid #fff;
       border-radius: 5px;
-      overflow: hidden;
+      // overflow: hidden;
 
       & > span {
         text-align: center;
