@@ -192,7 +192,7 @@
               <div
                 :key="index"
                 :class="index == panoTwoGroupSelectIndex ? 'Check' : ''"
-                class="pd_5 group-font-size"
+                class="groupTow pd_5 group-font-size"
                 :style="
                   'color: ' +
                   pageColorConfig.fontDefaultColor +
@@ -214,12 +214,14 @@
             :spaceBetween="10"
             :centerInsufficientSlides="true"
             :centeredSlidesBounds="true"
+            :freeMode="true"
+            :modules="swiperModules"
             class="mySwiper"
           >
             <swiper-slide v-for="(item, index) in panoramaData.vrPanoramaGroup">
               <div
                 :key="index"
-                class="pd_5 group-font-size"
+                class="group pd_5 group-font-size"
                 :style="
                   'color: ' +
                   pageColorConfig.fontDefaultColor +
