@@ -149,21 +149,31 @@
     <div class="pano_bottom">
       <div v-show="showSceneSelect">
         <div class="pano_bottom_imgBox" :style="'background:' + pageColorConfig?.backgroundColor">
-          <div
-            v-for="(item, index) in panoSceneData"
-            :key="index"
-            :class="panoSceneSelectIndex == index ? 'CheckImg' : ''"
-            class="bottom_imgBox"
-            :style="
-              panoSceneSelectIndex == index
-                ? 'border-color: ' + pageColorConfig.fontSelectColor
-                : 'border-color: ' + pageColorConfig.fontDefaultColor
-            "
-            @click.stop="handleSceneClick(item, index)"
+          <swiper
+            :slidesPerView="'auto'"
+            :centeredSlides="true"
+            :spaceBetween="10"
+            :centerInsufficientSlides="true"
+            :centeredSlidesBounds="true"
+            class="mySwiper"
           >
-            <img :src="item.sceneCover" alt="" />
-            <span :style="'color: ' + pageColorConfig.fontDefaultColor">{{ item.sceneName }}</span>
-          </div>
+            <swiper-slide v-for="(item, index) in panoSceneData">
+              <div
+                :key="index"
+                :class="panoSceneSelectIndex == index ? 'CheckImg' : ''"
+                class="bottom_imgBox"
+                :style="
+                  panoSceneSelectIndex == index
+                    ? 'border-color: ' + pageColorConfig.fontSelectColor
+                    : 'border-color: ' + pageColorConfig.fontDefaultColor
+                "
+                @click.stop="handleSceneClick(item, index)"
+              >
+                <img :src="item.sceneCover" alt="" />
+                <span :style="'color: ' + pageColorConfig.fontDefaultColor">{{ item.sceneName }}</span>
+              </div>
+            </swiper-slide>
+          </swiper>
           <!-- <div class="bottom_imgBox">
             <img src="https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/665e7d641c67db9db097386c.jpg" alt="" />
             <span>spahere</span>
@@ -357,6 +367,11 @@ import { MarkerWay, MarkerType, LinkOpenType, ModalOpenType } from '@/enums/pano
 import ModalComponent from '@/components/Modal/index.vue';
 import MyVideo from '@/components/MyVideo/index.vue';
 import { useRouter } from 'vue-router';
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import 'swiper/css';
+import 'swiper/css/free-mode';
+
+import { FreeMode } from 'swiper/modules';
 
 const router = useRouter();
 
@@ -426,6 +441,8 @@ import avatarImagePath from '@/assets/images/common/contact-pic.png';
 
 const videoShow = ref(false);
 const noticeTextStyle = ref(null);
+
+const swiperModules = ref([FreeMode]);
 
 onMounted(() => {
   const route = useRoute();
