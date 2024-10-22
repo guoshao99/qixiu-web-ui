@@ -180,39 +180,59 @@
           </div> -->
         </div>
         <div class="pano_bottom_groupTow" :style="'background:' + pageColorConfig?.backgroundColor">
-          <div
-            v-for="(item, index) in childrenGroups"
-            :key="index"
-            :class="index == panoTwoGroupSelectIndex ? 'Check' : ''"
-            class="pd_5 group-font-size"
-            :style="
-              'color: ' +
-              pageColorConfig.fontDefaultColor +
-              ';' +
-              (panoTwoGroupSelectIndex == index ? 'border-bottom-color :' + pageColorConfig.fontSelectColor : '')
-            "
-            @click.stop="handleGroupClick(item, index)"
+          <swiper
+            :slidesPerView="'auto'"
+            :centeredSlides="true"
+            :spaceBetween="10"
+            :centerInsufficientSlides="true"
+            :centeredSlidesBounds="true"
+            class="mySwiper"
           >
-            {{ item.groupName }}
-          </div>
+            <swiper-slide v-for="(item, index) in childrenGroups">
+              <div
+                :key="index"
+                :class="index == panoTwoGroupSelectIndex ? 'Check' : ''"
+                class="pd_5 group-font-size"
+                :style="
+                  'color: ' +
+                  pageColorConfig.fontDefaultColor +
+                  ';' +
+                  (panoTwoGroupSelectIndex == index ? 'border-bottom-color :' + pageColorConfig.fontSelectColor : '')
+                "
+                @click.stop="handleGroupClick(item, index)"
+              >
+                {{ item.groupName }}
+              </div>
+            </swiper-slide>
+          </swiper>
           <!-- <div class="pd_5">二级分组</div> -->
         </div>
         <div class="pano_bottom_group" :style="'background:' + pageColorConfig?.backgroundColor">
-          <div
-            v-for="(item, index) in panoramaData.vrPanoramaGroup"
-            :key="index"
-            class="pd_5 group-font-size"
-            :style="
-              'color: ' +
-              pageColorConfig.fontDefaultColor +
-              ';' +
-              (panoFirstGroupSelectIndex == index ? 'border-bottom-color :' + pageColorConfig.fontSelectColor : '')
-            "
-            :class="index == panoFirstGroupSelectIndex ? 'Check' : ''"
-            @click.stop="handleGroupClick(item, index)"
+          <swiper
+            :slidesPerView="'auto'"
+            :centeredSlides="true"
+            :spaceBetween="10"
+            :centerInsufficientSlides="true"
+            :centeredSlidesBounds="true"
+            class="mySwiper"
           >
-            {{ item.groupName }}
-          </div>
+            <swiper-slide v-for="(item, index) in panoramaData.vrPanoramaGroup">
+              <div
+                :key="index"
+                class="pd_5 group-font-size"
+                :style="
+                  'color: ' +
+                  pageColorConfig.fontDefaultColor +
+                  ';' +
+                  (panoFirstGroupSelectIndex == index ? 'border-bottom-color :' + pageColorConfig.fontSelectColor : '')
+                "
+                :class="index == panoFirstGroupSelectIndex ? 'Check' : ''"
+                @click.stop="handleGroupClick(item, index)"
+              >
+                {{ item.groupName }}
+              </div>
+            </swiper-slide>
+          </swiper>
         </div>
       </div>
       <div class="pano_bottom_svgBox">
