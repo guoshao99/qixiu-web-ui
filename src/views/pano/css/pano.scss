@@ -176,24 +176,26 @@ $fs-12: 12px;
 
   .pano_bottom_groupTow {
     margin: 10px 0;
+    height: 34px;
     .groupTow {
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
     }
     .swiper-slide {
-      width: 100px;
+      width: 90px;
     }
   }
 
   .pano_bottom_group {
+    height: 34px;
     .group {
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
     }
     .swiper-slide {
-      width: 100px;
+      width: 90px;
     }
   }
 
@@ -229,9 +231,19 @@ $fs-12: 12px;
     max-width: 60px;
     max-height: 60px;
   }
+
+  .pano_bottom_groupTow{
+    height: 28px !important;
+  }
+
+  .pano_bottom_group {
+    height: 28px !important;
+  }
+
   .bottom_imgBox span{
     font-size: $fs-12 !important;
   }
+
   .group-font-size {
     font-size: $fs-12 !important;
   }

@@ -142,6 +142,25 @@
               ></path>
             </svg>
           </li>
+          <li
+            v-show="vrPanoramaSetting.showGyroscopeIcon && isMobile()"
+            :style="'background-color: ' + pageColorConfig?.backgroundColor"
+            @click.stop="handleGyroscopeClick"
+          >
+            <svg width="24" height="24" xmlns:xlink="http://www.w3.org/1999/xlink" v-if="!gyroscopeStatus">
+              <path
+                d="m8.543 7.037 3.973 3.973-1.414 1.415L7.13 8.45c-.222 1.098.386 2.599 1.497 4.1l-1.403 1.403C5.377 11.404 4.76 8.708 5.617 6.94L4.031 5.354l1.414-1.415 1.586 1.586c.29-.14.612-.243.957-.305 1.75-.315 3.937.376 6.058 1.911l-1.403 1.403c-1.501-1.11-3.002-1.72-4.1-1.497Zm-3.74 6.159c-1.212 2.471-1.277 4.88-.161 5.996.347.348.815.6 1.35.727 1.606.383 3.826-.245 6.148-1.739 1.986.983 3.926 1.182 5.255.537l1.343 1.344 1.414-1.415-1.343-1.343c.665-1.37.433-3.383-.626-5.43 1.195-2.079 1.67-4.036 1.328-5.472a2.826 2.826 0 0 0-.727-1.35 2.825 2.825 0 0 0-1.35-.727c-1.067-.255-2.453-.054-3.959.574l1.548 1.548c1.04-.363 1.91-.42 2.347.018 1.172 1.172-1.192 5.436-3.536 7.779-2.343 2.343-6.606 4.707-7.778 3.535-.535-.535-.333-1.714.268-3.06l-1.522-1.522Zm12.166.496a19.733 19.733 0 0 1-3.1 3.22c.774.309 1.49.42 2.082.279l1.332-1.332c.146-.614.02-1.361-.314-2.167Z"
+                fill-rule="evenodd"
+                :fill="pageColorConfig?.iconDefaultColor"
+              />
+            </svg>
+            <svg width="24" height="24" xmlns:xlink="http://www.w3.org/1999/xlink" v-else>
+              <path d="m19.778 2.808-16.97 16.97 1.414 1.414 16.97-16.97-1.414-1.414Zm-12.61 9.781 1.398-1.398c-.674-1.148-1.001-2.242-.829-3.093l1.962 1.96 1.414-1.413L9.15 6.683c.852-.172 1.946.156 3.094.83l1.398-1.399c-1.808-1.065-3.598-1.508-5.046-1.248a3.689 3.689 0 0 0-.957.306L6.054 3.586 4.64 5l1.586 1.586c-.732 1.51-.378 3.763.942 6.003Zm8.576-8.576-1.096 1.096-.564-.564a9.592 9.592 0 0 1 1.66-.532ZM12.75 17.827c-1.424.916-2.808 1.507-4.073 1.74l4.79-4.79c.35-.291.679-.59.977-.888.298-.298.597-.627.888-.977l4.79-4.79c-.195 1.057-.644 2.206-1.329 3.398 1.058 2.047 1.29 4.059.626 5.43l1.343 1.343-1.414 1.414-1.343-1.343c-1.33.644-3.27.446-5.255-.537ZM4.567 15.19l1.596-1.597-.752-.752c-.4.817-.684 1.606-.844 2.349Zm13.01-1.853a19.735 19.735 0 0 1-3.1 3.22c.774.31 1.49.42 2.083.28l1.331-1.332c.146-.614.021-1.361-.313-2.168Z" 
+                fill-rule="evenodd" 
+                :fill="pageColorConfig?.iconDefaultColor">
+              </path>
+            </svg>
+          </li>
           <!-- <li><img src="../../static/images/login/account.png" alt="icon" /></li> -->
         </ul>
       </div>
@@ -179,7 +198,10 @@
             <span>spahere</span>
           </div> -->
         </div>
-        <div class="pano_bottom_groupTow" :style="'background:' + pageColorConfig?.backgroundColor">
+        <div class="pano_bottom_groupTow" 
+          :style="'background:' + pageColorConfig?.backgroundColor"
+          v-if="childrenGroups.length > 0"
+        >
           <swiper
             :slidesPerView="'auto'"
             :centeredSlides="true"
@@ -207,6 +229,9 @@
           </swiper>
           <!-- <div class="pd_5">二级分组</div> -->
         </div>
+
+        <div class="mt-10" v-else></div>
+
         <div class="pano_bottom_group" :style="'background:' + pageColorConfig?.backgroundColor">
           <swiper
             :slidesPerView="'auto'"
@@ -214,8 +239,6 @@
             :spaceBetween="10"
             :centerInsufficientSlides="true"
             :centeredSlidesBounds="true"
-            :freeMode="true"
-            :modules="swiperModules"
             class="mySwiper"
           >
             <swiper-slide v-for="(item, index) in panoramaData.vrPanoramaGroup">
@@ -379,6 +402,8 @@ import { Viewer, Cache, utils } from '@photo-sphere-viewer/core'
 import { EquirectangularTilesAdapter } from '@photo-sphere-viewer/equirectangular-tiles-adapter';
 import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin'
 import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
+import { GyroscopePlugin } from '@photo-sphere-viewer/gyroscope-plugin';
+import { StereoPlugin } from '@photo-sphere-viewer/stereo-plugin';
 import '@photo-sphere-viewer/core/index.css'
 import '@photo-sphere-viewer/markers-plugin/index.css';
 import QRCode from 'qrcode'
@@ -449,10 +474,14 @@ const systemYDLogo = ref('') //有底logo
 let innerAudioContext: HTMLAudioElement | null = null;
 let musicIsPlay = ref(false)
 let isWithMusic = ref(false)
+
+const gyroscopeStatus = ref(false);
+
 //全景viewer 实例
 let viewer: Viewer | null = null
 let markersPlugin = ref(null);
 const autorotate = ref(null);
+const gyroscopePlugin = ref(null);
 const currHotMarker = ref(null);
 Cache.enabled = true
 Cache.ttl = 300
@@ -719,7 +748,7 @@ function handleSceneClick(item: { sceneImage: string }, index: number) {
  * @param groupId 分组ID
  * @param sceneId 场景ID
  */
-function findSceneIndexByGroupAndScene(groupId, sceneId) {
+function findSceneIndexByGroupAndScene(groupId: any, sceneId: string | number) {
   const scenes = vrPanoramaScene.value.filter((item: { groupId: any }) => item.groupId == groupId);
   const sceneIndex = scenes.findIndex(item => sceneId === sceneId);
   return sceneIndex;
@@ -729,7 +758,7 @@ function findSceneIndexByGroupAndScene(groupId, sceneId) {
  * 查询场景
  * @param groupId 分组ID
  */
- function findSceneByGroupId(groupId) {
+ function findSceneByGroupId(groupId: any) {
   const scenes = vrPanoramaScene.value.filter((item: { groupId: any }) => item.groupId == groupId);
   return scenes;
 }
@@ -889,6 +918,22 @@ function handleViewpointClick() {
   createMessage.info('视角切换开发中');
 }
 
+async function handleGyroscopeClick() {
+  const isSupported = await gyroscopePlugin.value.isSupported();
+  if (!isSupported) {
+    createMessage.info('您的环境不支持陀螺仪');
+    return;
+  }
+  
+  if(gyroscopeStatus.value) {
+    gyroscopePlugin.value.stop();
+    gyroscopeStatus.value = false;
+  } else {
+    gyroscopePlugin.value.start();
+    gyroscopeStatus.value = true;
+  }
+}
+
 function handleShowSceneClick() {
   showSceneSelect.value = showSceneSelect.value ? false : true
 }
@@ -953,7 +998,7 @@ const defaultPanoValues = {
 
 let panoValues = { ...animatedValues };
 
-function intro(pitch, yaw) {
+function intro(pitch: number, yaw: number) {
   new utils.Animation({
     properties: {
       ...panoValues,
@@ -992,7 +1037,7 @@ function initPanoramaViewer() {
   const lastSlashIndex = sceneInfo.sceneImage.lastIndexOf('/');
   const panoCutBase = sceneInfo.sceneImage.slice(0, lastSlashIndex);
   const panoBaseImage = sceneInfo.sceneImage.slice(lastSlashIndex, sceneInfo.sceneImage.length);
-
+  
   viewer = new Viewer({
     container: document.querySelector('#panoramaViewer'),
     adapter: [
@@ -1005,7 +1050,7 @@ function initPanoramaViewer() {
       cols: sceneInfo.cols,
       rows: sceneInfo.rows,
       baseUrl: `${panoCutBase}${panoBaseImage}`,
-      tileUrl: (col, row) => {
+      tileUrl: (col: any, row: any) => {
         return `${panoCutBase}/piece_${row}_${col}.jpg`;
       },
     },
@@ -1019,6 +1064,7 @@ function initPanoramaViewer() {
     touchmoveTwoFingers: false,
     mousewheelCtrlKey: false, //无需ctrl + 鼠标滚动缩放
     navbar: false,
+    mousemove: true,
     loadingImg: localTMLogoUrl,
     loadingTxt: '加载中...',
     lang: {
@@ -1026,6 +1072,8 @@ function initPanoramaViewer() {
       webglError: '您的浏览器似乎不支持WebGL',
     },
     plugins: [
+      GyroscopePlugin,
+      StereoPlugin,
       [
         AutorotatePlugin,
         {
@@ -1046,6 +1094,7 @@ function initPanoramaViewer() {
   })
   markersPlugin.value = viewer.getPlugin(MarkersPlugin);
   autorotate.value = viewer.getPlugin(AutorotatePlugin);
+  gyroscopePlugin.value = viewer.getPlugin(GyroscopePlugin);
   panoramaEventListener()
 }
 function panoramaEventListener() {
@@ -1067,8 +1116,13 @@ function panoramaEventListener() {
         if (isInitPano) {
           intro(panoValues.pitch.end, panoValues.pitch.end);
         }
+        //如果是自动加载陀螺仪
+        if(vrPanoramaSetting.value.gyroscopeSwitch && isMobile()) {
+          handleGyroscopeClick();
+        }
       }, 1000);
       initSceneHotMarker();
+      
     },
     { once: true },
   );
@@ -1136,7 +1190,7 @@ function ModalComponentClosePhone() {
  */
 function initSceneHotMarker() {
   const markers = panoSceneData.value[panoSceneSelectIndex.value]?.markers;
-  markers.forEach(item => {
+  markers.forEach((item: Object) => {
     const mk = setMarker(item);
     markersPlugin.value.addMarker(mk);
     if (!item.showTitle) {
