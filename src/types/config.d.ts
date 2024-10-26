@@ -5,4 +5,5 @@ export interface GlobConfig {
   modules: string;
   pollingInterval: number;
   urlPrefix: string,
+  isEncrypt: boolean,
 }

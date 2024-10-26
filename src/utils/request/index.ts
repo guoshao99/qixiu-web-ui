@@ -7,6 +7,7 @@ import router from '@/router';
 import { globalData } from '@/setting/global';
 import { v4 as uuidv4} from 'uuid';
 import cache from '@/utils/cacheUtil';
+import { decrypt, encrypt} from '@/utils/encryption';
 
 const urlPrefix = globalData.urlPrefix;
 
@@ -65,7 +66,20 @@ http.interceptors.response.use(
     if (!response) {
       throw new Error('请求错误');
     }
-    // console.log(response)
+
+    let decData = null;
+    //如果开启加解密则需要解密
+    if(globalData.isEncrypt && !response.data.data && typeof response.data.data === 'string') {
+
+      decData = JSON.parse(decrypt(response.data));
+      
+      if (response.config.isOriginalData) {
+        return decData;
+      } else {
+        response.data = decData;
+      }
+    }
+
     // 自定义属性：isOriginalData 不进行任何处理，直接返回
     // 用于页面代码可能需要直接获取code，data，message这些信息时开启
     if (response.config.isOriginalData) {
