@@ -47,6 +47,7 @@ http.interceptors.request.use((config: AxiosRequestConfig) => {
     }
     config.headers[cache.UUID] = uuid;
     
+
     return config;
   },
   (error: AxiosError) => {
@@ -69,9 +70,8 @@ http.interceptors.response.use(
 
     let decData = null;
     //如果开启加解密则需要解密
-    if(globalData.isEncrypt && !response.data.data && typeof response.data.data === 'string') {
-
-      decData = JSON.parse(decrypt(response.data));
+    if(globalData.isEncrypt && response.data.result) {
+      decData = JSON.parse(decrypt(response.data.result));
       
       if (response.config.isOriginalData) {
         return decData;
