@@ -47,6 +47,9 @@ http.interceptors.request.use((config: AxiosRequestConfig) => {
     }
     config.headers[cache.UUID] = uuid;
     
+    // if (config.method === 'post' || config.method === 'put') {
+    //   config.data = encrypt(JSON.stringify(config.data))
+    // }
 
     return config;
   },
