@@ -987,15 +987,6 @@ let animatedValues = {
   autostartDelay: null,
 };
 
-const defaultPanoValues = {
-  pitch: { start: 0, end: 0 },
-  yaw: { start: 0, end: 0 },
-  zoom: { start: 50, end: 50 },
-  maxFov: { start: 90, end: 90 },
-  fisheye: { start: 1, end: 0 },
-  autostartDelay: 2000,
-};
-
 let panoValues = { ...animatedValues };
 
 function intro(pitch: number, yaw: number) {
@@ -1017,7 +1008,7 @@ function intro(pitch: number, yaw: number) {
     },
   }).then(() => {
     isInitPano = false;
-    panoValues = defaultPanoValues;
+    panoValues = panoSceneData.value[panoSceneSelectIndex.value];
   });
 }
 
@@ -1056,11 +1047,14 @@ function initPanoramaViewer() {
     },
     // panorama: 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/666eea2aa17940a71ec36ee8.jpg',
     // caption: 'Parc national du Mercantour <b>&copy; Damien Sorel</b>',
-    defaultPitch: panoValues.pitch.start,
-    defaultYaw: panoValues.yaw.start,
-    defaultZoomLvl: panoValues.zoom.start,
-    maxFov: panoValues.maxFov.start,
-    fisheye: panoValues.fisheye.start,
+    defaultPitch: sceneInfo.defaultPitch,
+    defaultYaw: sceneInfo.defaultYaw,
+    defaultZoomLvl: sceneInfo.defaultZoomLvl,
+    maxFov: sceneInfo.maxFov,
+    minFov: sceneInfo.minFov,
+    moveSpeed: 1.5,
+    zoomSpeed: 1.5,
+    fisheye: false,
     touchmoveTwoFingers: false,
     mousewheelCtrlKey: false, //无需ctrl + 鼠标滚动缩放
     navbar: false,
@@ -1114,7 +1108,7 @@ function panoramaEventListener() {
     () => {
       setTimeout(() => {
         if (isInitPano) {
-          intro(panoValues.pitch.end, panoValues.pitch.end);
+          // intro(panoValues.pitch.end, panoValues.pitch.end);
         }
         //如果是自动加载陀螺仪
         if(vrPanoramaSetting.value.gyroscopeSwitch && isMobile()) {
