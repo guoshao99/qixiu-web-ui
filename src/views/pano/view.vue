@@ -1,6 +1,15 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-  <div class="pano">
+
+  <div v-if="!isShowPano" class="password-container">
+    <div class="password-form">
+      <h3>输入密码查看详情</h3>
+      <input type="text" placeholder="请输入访问密码" v-model="accessPassword" maxlength="20" />
+      <button class="confirm" @click="checkPassword">确定</button>
+    </div>
+  </div>
+
+  <div class="pano" v-if="isShowPano">
     <div class="notice-container" v-if="panoSceneData[panoSceneSelectIndex]?.showCaptions">
        <div class="notice-text" :style="noticeTextStyle">
         {{ panoSceneData[panoSceneSelectIndex].captions || panoSceneData[panoSceneSelectIndex].sceneName }}
@@ -394,6 +403,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { vrPanoViewApi, vrPanoLikeApi } from '@/api/pano/VrPanoramaApi'
+import { checkPasswordSwitchApi, validPasswordApi } from '@/api/pano/VrPanoramaSettingApi'
 import { getOneByTypeLogoApi } from '@/api/pano/VrdefaultLogoApi'
 import { usePanoInfoState } from '@/store/modules/pano'
 import { isMobile, isIos } from '@/utils/is'
@@ -443,6 +453,9 @@ const panoTwoGroupSelectIndex = ref(0)
 
 const panoSceneData = ref([])
 const panoSceneSelectIndex = ref(0)
+
+const isShowPano = ref(false);
+const accessPassword = ref(null);
 
 //底部图标属性
 const showSceneSelect = ref(false)
@@ -495,11 +508,16 @@ const noticeTextStyle = ref(null);
 
 const swiperModules = ref([FreeMode]);
 
-onMounted(() => {
+onMounted(async () => {
   const route = useRoute();
   recordId.value = route.params.recordId;
 
-  initData()
+  const openPassword = await checkPasswordOpen()
+
+  if (!openPassword) {
+    initData();
+  }
+  
 
   if (isMobile()) {
     modalComponentPopup.position = 'bottom'
@@ -530,7 +548,28 @@ onMounted(() => {
   }
 })
 
+async function checkPasswordOpen(){
+  const openPassword = await checkPasswordSwitchApi(recordId.value);
+  isShowPano.value = !openPassword;
+  return openPassword;
+}
+
+async function checkPassword() {
+  if(!accessPassword.value) {
+    createMessage.error('请输入访问密码');
+    return;
+  }
+  const checkOk = await validPasswordApi(recordId.value, accessPassword.value);
+  if(checkOk) {
+    isShowPano.value = true;
+    initData();
+  } else {
+    createMessage.error('访问密码有误');
+  }
+}
+
 async function initData() {
+
   panoramaData.value = await vrPanoViewApi(recordId.value)
   vrPanorama.value = panoramaData.value.vrPanorama
   vrPanoramaScene.value = panoramaData.value.vrPanoramaScene
