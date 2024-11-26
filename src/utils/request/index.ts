@@ -8,6 +8,7 @@ import { globalData } from '@/setting/global';
 import { v4 as uuidv4} from 'uuid';
 import cache from '@/utils/cacheUtil';
 import { decrypt, encrypt} from '@/utils/encryption';
+import JSONBig from 'json-bigint';
 
 const urlPrefix = globalData.urlPrefix;
 
@@ -74,8 +75,9 @@ http.interceptors.response.use(
     let decData = null;
     //如果开启加解密则需要解密
     if(globalData.isEncrypt && response.data.result) {
-      decData = JSON.parse(decrypt(response.data.result));
-      
+      // decData = JSON.parse(decrypt(response.data.result));
+      decData = JSONBig.parse(decrypt(response.data.result));
+      console.log(decData)
       if (response.config.isOriginalData) {
         return decData;
       } else {
