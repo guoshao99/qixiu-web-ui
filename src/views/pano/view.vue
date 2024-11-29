@@ -1,7 +1,7 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
 
-  <div v-if="!isShowPano" class="password-container">
+  <div v-if="isAuthPassword" class="password-container">
     <div class="password-form">
       <h3>输入密码查看详情</h3>
       <input type="text" placeholder="请输入访问密码" v-model="accessPassword" maxlength="20" />
@@ -455,6 +455,7 @@ const panoSceneData = ref([])
 const panoSceneSelectIndex = ref(0)
 
 const isShowPano = ref(false);
+const isAuthPassword = ref(false);
 const accessPassword = ref(null);
 
 //底部图标属性
@@ -551,6 +552,7 @@ onMounted(() => {
 async function checkPasswordOpen(){
   const openPassword = await checkPasswordSwitchApi(recordId.value);
   isShowPano.value = !openPassword;
+  isAuthPassword.value = openPassword;
   return openPassword;
 }
 
@@ -1077,8 +1079,8 @@ function initPanoramaViewer() {
     }],
     panorama: {
       width: sceneInfo.width,
-      cols: sceneInfo.cols,
-      rows: sceneInfo.rows,
+      cols: sceneInfo.fileCols,
+      rows: sceneInfo.fileRows,
       baseUrl: `${panoCutBase}${panoBaseImage}`,
       tileUrl: (col: any, row: any) => {
         return `${panoCutBase}/piece_${row}_${col}.jpg`;
