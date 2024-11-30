@@ -564,6 +564,7 @@ async function checkPassword() {
   const checkOk = await validPasswordApi(recordId.value, accessPassword.value);
   if(checkOk) {
     isShowPano.value = true;
+    isAuthPassword.value = false;
     initData();
   } else {
     createMessage.error('访问密码有误');
