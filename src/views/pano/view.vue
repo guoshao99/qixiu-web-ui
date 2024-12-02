@@ -1252,7 +1252,7 @@ function setMarker(currMarker: Object) {
     size: { width: currMarker.width, height: currMarker.height },
     anchor: 'center center',
     tooltip: {
-      content: currMarker.title,
+      content: currMarker.showTitle ? currMarker.title : null,
       position: 'top center',
     },
     // style: {
@@ -1270,12 +1270,40 @@ function setMarker(currMarker: Object) {
     },
   };
 
+  //自定义dom
+  let pasterDiv = null;
+  if (MarkerWay.IMAGE_LAYER === currMarker.markerWay || MarkerWay.VIDEO_LAYER === currMarker.markerWay) {
+    pasterDiv = document.createElement('div');
+
+    // 创建图片元素
+    const img = document.createElement('img');
+    img.src = currMarker.markerWayValue;
+    // 设置图片样式以铺满 div
+    img.style.width = '100%';
+    img.style.height = '100%';
+
+    pasterDiv.style.width = currMarker.width + 'px';
+    pasterDiv.style.height = currMarker.height + 'px';
+    // pasterDiv.style.aspectRatio =  `${16/9}`;
+    pasterDiv.style.border = 'none';
+    pasterDiv.style.transform = `scale(${currMarker.scale / 100})`;
+    pasterDiv.appendChild(img);
+  }
+
+  
+
   if (currMarker.markerWay == MarkerWay.SYSTEM_ICON || currMarker.markerWay == MarkerWay.IMAGE) {
     mk.image = currMarker.markerWayValue;
   } else if (currMarker.markerWay == MarkerWay.TEXT) {
     mk.html = '<div>' + currMarker.markerWayValue + '</div>';
   } else if (currMarker.markerWay == MarkerWay.VIDEO) {
     mk.videoLayer = currMarker.markerWayValue || 'xgy.mp4';
+  } else if (currMarker.markerWay == MarkerWay.IMAGE_LAYER) {
+    mk.elementLayer = pasterDiv;
+  } else if (currMarker.markerWay == MarkerWay.VIDEO_LAYER) {
+    mk.elementLayer = pasterDiv;
+  } else if (currMarker.markerWay == MarkerWay.ELEMENT_LAYER) {
+    mk.elementLayer = pasterDiv;
   }
 
   return mk;
