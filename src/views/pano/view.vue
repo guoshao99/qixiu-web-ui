@@ -1273,24 +1273,8 @@ function setMarker(currMarker: Object) {
   //自定义dom
   let pasterDiv = null;
   if (MarkerWay.IMAGE_LAYER === currMarker.markerWay || MarkerWay.VIDEO_LAYER === currMarker.markerWay) {
-    pasterDiv = document.createElement('div');
-
-    // 创建图片元素
-    const img = document.createElement('img');
-    img.src = currMarker.markerWayValue;
-    // 设置图片样式以铺满 div
-    img.style.width = '100%';
-    img.style.height = '100%';
-
-    pasterDiv.style.width = currMarker.width + 'px';
-    pasterDiv.style.height = currMarker.height + 'px';
-    // pasterDiv.style.aspectRatio =  `${16/9}`;
-    pasterDiv.style.border = 'none';
-    pasterDiv.style.transform = `scale(${currMarker.scale / 100})`;
-    pasterDiv.appendChild(img);
+    pasterDiv = createCustomiDom(currMarker);
   }
-
-  
 
   if (currMarker.markerWay == MarkerWay.SYSTEM_ICON || currMarker.markerWay == MarkerWay.IMAGE) {
     mk.image = currMarker.markerWayValue;
@@ -1307,6 +1291,49 @@ function setMarker(currMarker: Object) {
   }
 
   return mk;
+}
+
+/**
+ * 自定义dom
+ * @param currMarker 热点对象
+ * @returns 贴片div
+ */
+function createCustomiDom(currMarker) {
+  //自定义dom
+  let pasterDiv = document.createElement('div');
+
+  pasterDiv.style.width = currMarker.width + 'px';
+  pasterDiv.style.height = currMarker.height + 'px';
+  // pasterDiv.style.aspectRatio =  `${16/9}`;
+  pasterDiv.style.border = 'none';
+  pasterDiv.style.transform = `scale(${currMarker.scale / 100})`;
+
+  if (MarkerWay.IMAGE_LAYER === currMarker.markerWay) {
+    // 创建图片元素
+    const img = document.createElement('img');
+    img.src = currMarker.markerWayValue;
+    img.style.width = '100%';
+    img.style.height = '100%';
+    pasterDiv.appendChild(img);
+  } else if (MarkerWay.VIDEO_LAYER === currMarker.markerWay) {
+    if (!currMarker.markerWayValue?.endsWith('.mp4')) {
+      const img = document.createElement('img');
+      img.src = currMarker.markerWayValue;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      pasterDiv.appendChild(img);
+    } else {
+      const video = document.createElement('video');
+      video.src = currMarker.markerWayValue;
+      video.style.width = '100%';
+      video.style.height = '100%';
+      video.autoplay = currMarker.pasterAutoPlay;
+      video.loop = currMarker.pasterLoopPlay;
+      pasterDiv.appendChild(video);
+    }
+  }
+
+  return pasterDiv;
 }
 
 function viewerDestroy() {
