@@ -1,5 +1,16 @@
 # vite5+vue3+ts+pinia+vue-router+axios
 
+## 星光云全景系统源码
+
+<h1 align="center">
+  系统简介CSDN：https://blog.csdn.net/qq_34523482/article/details/140058675
+  系统体验地址：https://vr.ailemon.cc/manager
+  账号：18175760278
+  密码：12345678
+  获取源码联系微信：2549789059
+</h1>
+
+
 # 介绍
 
 ## 引用 unocss 量子化提高 css 渲染速度

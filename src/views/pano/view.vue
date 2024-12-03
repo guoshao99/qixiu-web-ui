@@ -1,6 +1,15 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-  <div class="pano">
+
+  <div v-if="isAuthPassword" class="password-container">
+    <div class="password-form">
+      <h3>输入密码查看详情</h3>
+      <input type="text" placeholder="请输入访问密码" v-model="accessPassword" maxlength="20" />
+      <button class="confirm" @click="checkPassword">确定</button>
+    </div>
+  </div>
+
+  <div class="pano" v-if="isShowPano">
     <div class="notice-container" v-if="panoSceneData[panoSceneSelectIndex]?.showCaptions">
        <div class="notice-text" :style="noticeTextStyle">
         {{ panoSceneData[panoSceneSelectIndex].captions || panoSceneData[panoSceneSelectIndex].sceneName }}
@@ -394,6 +403,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { vrPanoViewApi, vrPanoLikeApi } from '@/api/pano/VrPanoramaApi'
+import { checkPasswordSwitchApi, validPasswordApi } from '@/api/pano/VrPanoramaSettingApi'
 import { getOneByTypeLogoApi } from '@/api/pano/VrdefaultLogoApi'
 import { usePanoInfoState } from '@/store/modules/pano'
 import { isMobile, isIos } from '@/utils/is'
@@ -443,6 +453,10 @@ const panoTwoGroupSelectIndex = ref(0)
 
 const panoSceneData = ref([])
 const panoSceneSelectIndex = ref(0)
+
+const isShowPano = ref(false);
+const isAuthPassword = ref(false);
+const accessPassword = ref(null);
 
 //底部图标属性
 const showSceneSelect = ref(false)
@@ -495,11 +509,16 @@ const noticeTextStyle = ref(null);
 
 const swiperModules = ref([FreeMode]);
 
-onMounted(() => {
+onMounted(async () => {
   const route = useRoute();
   recordId.value = route.params.recordId;
 
-  initData()
+  const openPassword = await checkPasswordOpen()
+
+  if (!openPassword) {
+    initData();
+  }
+  
 
   if (isMobile()) {
     modalComponentPopup.position = 'bottom'
@@ -530,7 +549,30 @@ onMounted(() => {
   }
 })
 
+async function checkPasswordOpen(){
+  const openPassword = await checkPasswordSwitchApi(recordId.value);
+  isShowPano.value = !openPassword;
+  isAuthPassword.value = openPassword;
+  return openPassword;
+}
+
+async function checkPassword() {
+  if(!accessPassword.value) {
+    createMessage.error('请输入访问密码');
+    return;
+  }
+  const checkOk = await validPasswordApi(recordId.value, accessPassword.value);
+  if(checkOk) {
+    isShowPano.value = true;
+    isAuthPassword.value = false;
+    initData();
+  } else {
+    createMessage.error('访问密码有误');
+  }
+}
+
 async function initData() {
+
   panoramaData.value = await vrPanoViewApi(recordId.value)
   vrPanorama.value = panoramaData.value.vrPanorama
   vrPanoramaScene.value = panoramaData.value.vrPanoramaScene
@@ -1038,8 +1080,8 @@ function initPanoramaViewer() {
     }],
     panorama: {
       width: sceneInfo.width,
-      cols: sceneInfo.cols,
-      rows: sceneInfo.rows,
+      cols: sceneInfo.fileCols,
+      rows: sceneInfo.fileRows,
       baseUrl: `${panoCutBase}${panoBaseImage}`,
       tileUrl: (col: any, row: any) => {
         return `${panoCutBase}/piece_${row}_${col}.jpg`;
@@ -1210,7 +1252,7 @@ function setMarker(currMarker: Object) {
     size: { width: currMarker.width, height: currMarker.height },
     anchor: 'center center',
     tooltip: {
-      content: currMarker.title,
+      content: currMarker.showTitle ? currMarker.title : null,
       position: 'top center',
     },
     // style: {
@@ -1228,15 +1270,72 @@ function setMarker(currMarker: Object) {
     },
   };
 
+  //自定义dom
+  let pasterDiv = null;
+  if (MarkerWay.IMAGE_LAYER === currMarker.markerWay || MarkerWay.VIDEO_LAYER === currMarker.markerWay) {
+    pasterDiv = createCustomiDom(currMarker);
+  }
+
   if (currMarker.markerWay == MarkerWay.SYSTEM_ICON || currMarker.markerWay == MarkerWay.IMAGE) {
     mk.image = currMarker.markerWayValue;
   } else if (currMarker.markerWay == MarkerWay.TEXT) {
     mk.html = '<div>' + currMarker.markerWayValue + '</div>';
   } else if (currMarker.markerWay == MarkerWay.VIDEO) {
     mk.videoLayer = currMarker.markerWayValue || 'xgy.mp4';
+  } else if (currMarker.markerWay == MarkerWay.IMAGE_LAYER) {
+    mk.elementLayer = pasterDiv;
+  } else if (currMarker.markerWay == MarkerWay.VIDEO_LAYER) {
+    mk.elementLayer = pasterDiv;
+  } else if (currMarker.markerWay == MarkerWay.ELEMENT_LAYER) {
+    mk.elementLayer = pasterDiv;
   }
 
   return mk;
+}
+
+/**
+ * 自定义dom
+ * @param currMarker 热点对象
+ * @returns 贴片div
+ */
+function createCustomiDom(currMarker) {
+  //自定义dom
+  let pasterDiv = document.createElement('div');
+
+  pasterDiv.style.width = currMarker.width + 'px';
+  pasterDiv.style.height = currMarker.height + 'px';
+  // pasterDiv.style.aspectRatio =  `${16/9}`;
+  pasterDiv.style.border = 'none';
+  pasterDiv.style.transform = `scale(${currMarker.scale / 100})`;
+
+  if (MarkerWay.IMAGE_LAYER === currMarker.markerWay) {
+    // 创建图片元素
+    const img = document.createElement('img');
+    img.src = currMarker.markerWayValue;
+    img.style.width = '100%';
+    img.style.height = '100%';
+    pasterDiv.appendChild(img);
+  } else if (MarkerWay.VIDEO_LAYER === currMarker.markerWay) {
+    if (!currMarker.markerWayValue?.endsWith('.mp4')) {
+      const img = document.createElement('img');
+      img.src = currMarker.markerWayValue;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      pasterDiv.appendChild(img);
+    } else {
+      const video = document.createElement('video');
+      video.src = currMarker.markerWayValue;
+      video.style.width = '100%';
+      video.style.height = '100%';
+      video.autoplay = currMarker.pasterAutoPlay;
+      video.loop = currMarker.pasterLoopPlay;
+      // video.controls = true;
+      // video.controlsList='nofullscreen nodownload'
+      pasterDiv.appendChild(video);
+    }
+  }
+
+  return pasterDiv;
 }
 
 function viewerDestroy() {
