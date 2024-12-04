@@ -1329,6 +1329,7 @@ function createCustomiDom(currMarker) {
       video.style.height = '100%';
       video.autoplay = currMarker.pasterAutoPlay;
       video.loop = currMarker.pasterLoopPlay;
+      video.style.objectFit = 'fill';
       // video.controls = true;
       // video.controlsList='nofullscreen nodownload'
       pasterDiv.appendChild(video);
