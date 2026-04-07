@@ -4,7 +4,7 @@
 
 <h1 align="center">
   系统简介CSDN：https://blog.csdn.net/qq_34523482/article/details/140058675
-  系统体验地址：https://vr.ailemon.cc/manager
+  星光云全景V2系统体验地址：https://vr.ailemon.cc/manager
   账号：18175760278
   密码：12345678
   获取源码联系微信：2549789059
@@ -18,24 +18,6 @@
 ## 按需自动加载 API 插件 unplugin-auto-import/vite
 
 ## 按需自动加载组件 unplugin-vue-components/vite
-
-## 文件导出 word、excel、pdf 导出插件：
-
-    import { Buffer } from 'buffer';
-    import xlsx from 'node-xlsx';
-
-    import docxtemplater from 'docxtemplater';
-    import PizZip from 'pizzip';
-    import JSZipUtils from 'jszip-utils';
-    import { saveAs } from 'file-saver';
-
-    import html2canvas from 'html2canvas';
-    import JsPDF from 'jspdf';
-
-## 文件预览 word、excel、pdf 预览插件：
-
-    word、excel、pdf 预览插件： https://www.npmjs.com/package/@vue-office/excel
-    yarn add @vue-office/docx @vue-office/excel vue-demi@0.14.6 @vue-office/pdf
 
 ## requirement
 
