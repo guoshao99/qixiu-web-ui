@@ -2,8 +2,6 @@
 
 ## 星光云全景系统源码
 
-## 星光云全景系统源码
-
 系统简介CSDN：https://blog.csdn.net/qq_34523482/article/details/140058675
 
 星光云全景V2系统体验地址：https://vr.ailemon.cc/manager
