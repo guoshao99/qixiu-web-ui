@@ -2,13 +2,15 @@
 
 ## 星光云全景系统源码
 
-<h3 align="center">
-  系统简介CSDN：https://blog.csdn.net/qq_34523482/article/details/140058675
-  星光云全景V2系统体验地址：https://vr.ailemon.cc/manager
-  账号：18175760278
-  密码：12345678
-  获取源码联系微信：2549789059
-</h3>
+## 星光云全景系统源码
+
+系统简介CSDN：https://blog.csdn.net/qq_34523482/article/details/140058675
+
+星光云全景V2系统体验地址：https://vr.ailemon.cc/manager
+
+账号：18175760278
+
+密码：12345678
 
 
 # 介绍
